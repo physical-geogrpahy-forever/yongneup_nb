@@ -233,8 +233,8 @@ def vegetation_maps():
                 ax.set_ylabel(rl, fontsize=8)
     v = [Patch(facecolor=col, label=n) for n, col, _ in VEG]
     e = [Patch(facecolor="#d9d9d9", label="두 모델 같음"), Patch(facecolor="#e31a1c", label="두 모델 다름"), CORE_HANDLE]
-    h = [v[0], e[0], v[1], e[1], v[2], e[2], v[3], v[4]]  # 첫 줄 식생유형, 둘째 줄 비교와 코어
-    fig.legend(handles=h, loc="lower center", ncol=5, bbox_to_anchor=(0.5, 0.0), handlelength=1.2, columnspacing=1.0)
+    fig.legend(handles=v, loc="lower center", ncol=5, bbox_to_anchor=(0.5, 0.045), handlelength=1.2, columnspacing=1.2)
+    fig.legend(handles=e, loc="lower center", ncol=3, bbox_to_anchor=(0.5, 0.0), handlelength=1.2, columnspacing=1.2)
     ts.save(fig, OUT, "식생유형지도")
 
 
