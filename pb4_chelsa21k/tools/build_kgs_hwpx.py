@@ -32,9 +32,18 @@ C_FIGCAP, C_TABCAP, C_TABCAP2 = "42", "44", "45"
 
 FIG_FILES = {1: ("유역.png", 160), 2: ("기후.png", 150), 3: ("모델구성_원고.png", 150),
              4: ("토성삼각도.png", 95), 5: ("평균시계열.png", 150), 6: ("토심_PFT7지도.png", 160)}
-FIG_CAPTION_FIX = {
-    1: "모델 유역. (a) 고도와 20 m 간격 등고선, (b) D8 흐름 방향으로 계산한 기여면적. 지형은 FABDEM V1-2(Hawker et al., 2022)를 30 m 격자로 보간한 것이다. 검은 선은 유출구로 흘러드는 656개 격자(59.0 ha)의 경계, 역삼각형은 유출구, A와 B는 Jang et al.(2011)과 Park et al.(2021)의 코어 지점이다.",
-    2: "CHELSA-TraCE21k(Karger et al., 2023) 용늪 격자의 연평균 기온과 연강수량.",
+FIG_CAPTION = {  # (제목, [설명 줄], 출처)
+    1: ("모델 유역",
+        ["(a) 고도와 20 m 간격 등고선, (b) D8 흐름 방향으로 계산한 기여면적. 검은 선은 유출구로 흘러드는 656개 격자(59.0 ha)의 경계, "
+         "역삼각형은 유출구, A와 B는 Jang et al.(2011)과 Park et al.(2021)의 코어 지점이다."],
+        "출처: FABDEM V1-2(Hawker et al., 2022)"),
+    2: ("용늪 격자의 연평균 기온과 연강수량", [], "출처: CHELSA-TraCE21k(Karger et al., 2023)"),
+    3: ("식생-토양-지형발달모델(VeSLEM)의 구성", [], None),
+    4: ("FAO-UNESCO의 토성 구분", ["조립질, 중립질, 세립질은 BIOME4의 토성 등급 1, 2, 3에 해당한다."], "출처: FAO-UNESCO(1974)"),
+    5: ("동적 지형 모델과 정적 지형 모델의 유역 평균 고도, 토심, NPP", ["(a) 평균 고도, (b) 평균 토심, (c) 평균 NPP"], None),
+    6: ("동적 지형 모델의 토심과 아한대 낙엽수(PFT7) 우점 격자",
+        ["(a) 0 ka 토심, (b) 3 ka의 아한대 낙엽수(PFT7) 우점 격자. A와 B는 Jang et al.(2011)과 Park et al.(2021)의 코어 지점이다."],
+        None),
 }
 TABLE_SOURCE = {1: "자료: Jang et al.(2011)", 2: "자료: Turek et al.(2023)", 4: "자료: Ni et al.(2010)"}
 TABLE_CAPTION_FIX = {4: "화분 분류군의 PFT 그룹"}
@@ -132,6 +141,8 @@ def parse_md():
         elif re.match(r"^그림 \d+\. ", l):
             n = int(re.match(r"^그림 (\d+)\.", l).group(1))
             blocks.append(("fig", n, l.split(". ", 1)[1]))
+            while i + 1 < len(lines) and lines[i + 1].strip():  # 캡션의 설명, 출처 줄
+                i += 1
         elif re.match(r"^표 \d+\. ", l):
             n = int(re.match(r"^표 (\d+)\.", l).group(1))
             cap = l.split(". ", 1)[1]
@@ -158,26 +169,57 @@ def eq_scripts():
     return {int(n): s.strip() for n, s in re.findall(r"\[식 (\d+)\]\n(.+)", txt)}
 
 
-def make_caption(kind, n, text, width, c_first, c_text):
-    """양식의 그림, 표 캡션(자동 번호) 요소."""
-    side = "BOTTOM" if kind == "PICTURE" else "TOP"
-    cap = etree.Element(f"{HP}caption", side=side, fullSz="0", width="8504", gap="850", lastWidth=str(width))
+def _subpar(cap, side, width):
     sub = etree.SubElement(cap, f"{HP}subList", id="", textDirection="HORIZONTAL", lineWrap="BREAK",
                            vertAlign="TOP", linkListIDRef="0", linkListNextIDRef="0", textWidth="0",
                            textHeight="0", hasTextRef="0", hasNumRef="0")
-    p = etree.SubElement(sub, f"{HP}p", id="0", paraPrIDRef=P_CELL_C if kind == "TABLE" else "12",
-                         styleIDRef="0", pageBreak="0", columnBreak="0", merged="0")
-    r = etree.SubElement(p, f"{HP}run", charPrIDRef=c_first)
-    t = etree.SubElement(r, f"{HP}t")
-    t.text = "그림 " if kind == "PICTURE" else "표 "
-    ctrl = etree.SubElement(r, f"{HP}ctrl")
+    return etree.SubElement(sub, f"{HP}p", id="0", paraPrIDRef="12", styleIDRef="0", pageBreak="0",
+                            columnBreak="0", merged="0")
+
+
+def _autonum(run, n, kind):
+    ctrl = etree.SubElement(run, f"{HP}ctrl")
     an = etree.SubElement(ctrl, f"{HP}autoNum", num=str(n), numType=kind)
     etree.SubElement(an, f"{HP}autoNumFormat", type="DIGIT", userChar="", prefixChar="", suffixChar="", supscript="0")
-    t2 = etree.SubElement(r, f"{HP}t")
-    t2.text = ". "
-    r2 = etree.SubElement(p, f"{HP}run", charPrIDRef=c_text)
-    t3 = etree.SubElement(r2, f"{HP}t")
-    t3.text = text
+
+
+def _t(run, text, line_break=False):
+    t = etree.SubElement(run, f"{HP}t")
+    t.text = text
+    if line_break:
+        etree.SubElement(t, f"{HP}lineBreak")
+    return t
+
+
+def figure_caption(n, width):
+    """양식의 그림 캡션: '그림 n. 제목'(42) + 강제 개행 + 설명과 출처(43), 제목 끝 마침표 없음."""
+    title, lines, source = FIG_CAPTION[n]
+    rest = list(lines) + ([source] if source else [])
+    cap = etree.Element(f"{HP}caption", side="BOTTOM", fullSz="0", width="8504", gap="850", lastWidth=str(width))
+    p = _subpar(cap, "BOTTOM", width)
+    r = etree.SubElement(p, f"{HP}run", charPrIDRef=C_FIGCAP)
+    _t(r, "그림 ")
+    _autonum(r, n, "PICTURE")
+    _t(r, ". " + title, line_break=bool(rest))
+    if rest:
+        r2 = etree.SubElement(p, f"{HP}run", charPrIDRef=C_SRC)
+        for k, line in enumerate(rest):
+            _t(r2, line, line_break=k < len(rest) - 1)
+    return cap
+
+
+def table_caption(n, title, width):
+    """양식의 표 캡션: '표 n. '(44) + 제목(45) + 빈 run(44), 끝 마침표 없음."""
+    cap = etree.Element(f"{HP}caption", side="TOP", fullSz="0", width="8504", gap="850", lastWidth=str(width))
+    p = _subpar(cap, "TOP", width)
+    r = etree.SubElement(p, f"{HP}run", charPrIDRef=C_TABCAP)
+    _t(r, "표 ")
+    _autonum(r, n, "TABLE")
+    _t(r, ". ")
+    r2 = etree.SubElement(p, f"{HP}run", charPrIDRef=C_TABCAP2)
+    _t(r2, title.rstrip("."))
+    r3 = etree.SubElement(p, f"{HP}run", charPrIDRef=C_TABCAP)
+    etree.SubElement(r3, f"{HP}t")
     return cap
 
 
@@ -198,7 +240,7 @@ def build_table(doc, n, caption, rows, source):
     el = tbl.element
     el.set("repeatHeader", "1")
     # 캡션: inMargin 앞(양식 순서: sz, pos, outMargin, caption, inMargin)
-    cap = make_caption("TABLE", n, caption, total, C_TABCAP, C_TABCAP2)
+    cap = table_caption(n, caption, total)
     inm = el.find(f"{HP}inMargin")
     if inm is not None:
         inm.addprevious(cap)
@@ -257,7 +299,7 @@ def build_figure(doc, n, caption):
                           alignment="CENTER", para_pr_id_ref=P_CENTER, char_pr_id_ref=C_BODY)
     el = pic.element
     w = el.find(f"{HP}sz").get("width")
-    cap = make_caption("PICTURE", n, FIG_CAPTION_FIX.get(n, caption), w, C_FIGCAP, C_FIGCAP)
+    cap = figure_caption(n, w)
     el.append(cap)
     return pic
 
