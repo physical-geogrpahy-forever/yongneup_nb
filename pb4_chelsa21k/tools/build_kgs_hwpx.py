@@ -262,8 +262,116 @@ def build_figure(doc, n, caption):
     return pic
 
 
+KO_TITLE = "고식생 복원을 위한 식생-토양-지형발달모델의 개발: 강원도 대암산 용늪 소유역을 사례로"
+EN_TITLE = ("Development of a Vegetation-Soil-Landscape Evolution Model for Palaeovegetation Reconstruction: "
+            "A Case Study of the Yongneup Catchment, Mt. Daeam, Gangwon Province")
+AUTHOR_KO, AUTHOR_EN = "우성재", "Seongjae Woo"
+AFFIL = "서울대학교 지리학과 석사과정(Master's Student, Department of Geography, Seoul National University, [이메일])"
+ABSTRACT_KO = ("본 연구는 지형발달에 따른 토심의 변화가 고식생 복원에 미치는 영향을 규명하고자 BIOME4와 Pelletier et al.(2013)의 "
+    "지형발달모델을 결합한 식생-토양-지형발달모델(VeSLEM)을 강원도 대암산 용늪의 소유역에 적용하였다. 지형과 토심이 함께 변화하는 "
+    "동적 지형 모델과 이를 고정한 정적 지형 모델을 21 ka부터 현재까지 모의한 결과, 동적 지형 모델에서 토심은 곡저 축에서 얇아지고 "
+    "사면 오목부에서 두꺼워졌으며, 곡저 축의 얇은 토양에서 아한대 낙엽수가 우점하는 격자가 나타났다. 고식생 기록과 비교한 결과, "
+    "Jang et al.(2011)의 화분대와 일치한 시점은 정적 지형 모델이 62개 중 19개, 동적 지형 모델이 62개 모두였으며, "
+    "Park et al.(2021)의 PFT 출현과의 정확도는 각각 0.536과 0.702로 나타났다. 이는 지형발달에 따른 토심의 공간적 분화가 "
+    "기후만으로는 재현되지 않는 국지적인 식생 분포를 모의하는 데 영향을 미칠 수 있음을 의미한다.")
+KEYWORDS_KO = "식생-토양-지형발달모델, 고식생 복원, 토심, BIOME4, 대암산 용늪"
+ABSTRACT_EN = ("This study examined how changes in soil depth caused by landscape evolution affect palaeovegetation reconstruction. "
+    "We coupled the equilibrium vegetation model BIOME4 with the landscape evolution model of Pelletier et al. (2013) through soil depth "
+    "to develop a Vegetation-Soil-Landscape Evolution Model (VeSLEM) and applied it to a 59.0 ha catchment containing the Yongneup moor "
+    "on Mt. Daeam, Korea, from 21 ka to the present. A dynamic landscape model, in which elevation and soil depth evolve, was compared "
+    "with a static landscape model, in which both are fixed. In the dynamic model, soil thinned along valley axes and thickened in "
+    "hillslope hollows, and boreal deciduous trees dominated the cells on thin valley-axis soils. Compared with the pollen zones of "
+    "Jang et al. (2011), the static and dynamic models matched 19 and 62 of 62 time steps, respectively, and their accuracies against "
+    "plant functional type presence derived from the pollen record of Park et al. (2021) were 0.536 and 0.702. These results suggest "
+    "that the spatial differentiation of soil depth through landscape evolution can produce local vegetation patterns that climate "
+    "alone does not reproduce. However, the difference arose in about 3% of the catchment, and birch pollen may have originated "
+    "outside the catchment.")
+KEYWORDS_EN = ("Vegetation-Soil-Landscape Evolution Model, palaeovegetation reconstruction, soil depth, BIOME4, "
+               "Yongneup moor")
+
+
+def _texts(run):
+    return [c for c in run if c.tag == f"{HP}t"]
+
+
+def _set_run_text(run, text):
+    ts = _texts(run)
+    for t in ts[1:]:
+        run.remove(t)
+    if ts:
+        for k in list(ts[0]):
+            ts[0].remove(k)
+        ts[0].text = text
+
+
+def _replace_runs(par_el, items):
+    """문단의 글 run을 지우고 (글자 모양, 글) 목록으로 다시 쓴다. ctrl만 든 run은 남긴다."""
+    lsa = par_el.find(f"{HP}linesegarray")
+    for r in par_el.findall(f"{HP}run"):
+        if not [c for c in r if c.tag == f"{HP}ctrl"]:
+            par_el.remove(r)
+    for cpr, text in items:
+        r = etree.Element(f"{HP}run", charPrIDRef=cpr)
+        t = etree.SubElement(r, f"{HP}t")
+        t.text = text
+        if lsa is not None:
+            lsa.addprevious(r)
+        else:
+            par_el.append(r)
+    if lsa is not None:
+        par_el.remove(lsa)
+
+
+def _ital_items(text, c_norm, c_ital):
+    out, p = [], 0
+    for m in re.finditer(r"et al\.", text):
+        out.append((c_norm, text[p:m.start()]))
+        out.append((c_ital, m.group(0)))
+        p = m.end()
+    out.append((c_norm, text[p:]))
+    return [x for x in out if x[1]]
+
+
+def front_matter(doc):
+    ps = doc.sections[0].paragraphs
+    # 국문 제목
+    p0 = ps[0].element
+    runs = p0.findall(f"{HP}run")
+    _set_run_text(runs[2], KO_TITLE)
+    # 저자와 각주: 연구비 각주 문단 삭제, 공동투고자와 그 각주 삭제
+    p1 = ps[1].element
+    r = p1.findall(f"{HP}run")[0]
+    children = list(r)
+    t_first = children[0]
+    t_first.text = AUTHOR_KO
+    ctrls = [c for c in children if c.tag == f"{HP}ctrl"]
+    fn = ctrls[0].find(f"{HP}footNote")
+    fps = list(fn.iter(f"{HP}p"))
+    fps[0].getparent().remove(fps[0])
+    aff_p = fps[1]
+    ts = list(aff_p.iter(f"{HP}t"))
+    ts[-1].text = AFFIL
+    for t in ts[:-1]:
+        if (t.text or "").strip():
+            t.text = ""
+    for c in children[children.index(ctrls[0]) + 1:]:
+        r.remove(c)
+    # 영문 제목, 영문 저자
+    p3 = ps[3].element
+    rr = p3.findall(f"{HP}run")
+    _set_run_text(rr[0], EN_TITLE)
+    p3.remove(rr[1])
+    _set_run_text(ps[4].element.findall(f"{HP}run")[0], AUTHOR_EN + "*")
+    # 요약, 주요어, Abstract, Key Words
+    _replace_runs(ps[6].element, [("13", "요약: ")] + _ital_items(ABSTRACT_KO, "17", "35"))
+    _replace_runs(ps[8].element, [("13", "주요어 : " + KEYWORDS_KO)])
+    _replace_runs(ps[10].element, [("13", "Abstract: "), ("40", ABSTRACT_EN)])
+    _replace_runs(ps[12].element, [("13", "Key Words : " + KEYWORDS_EN)])
+
+
 def main():
     doc = HwpxDocument.open(TEMPLATE)
+    front_matter(doc)
     s0 = doc.sections[0].paragraphs
     # 양식의 안내 본문(1. 서론 이후) 삭제, '1. 서론' 제목 문단(쪽 나눔)은 남긴다
     for p in list(s0)[26:]:
