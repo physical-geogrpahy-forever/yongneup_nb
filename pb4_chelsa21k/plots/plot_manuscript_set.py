@@ -266,6 +266,24 @@ def validation():
     ax.legend(handles=[Patch(fc=STA_C, label=STA_L), Patch(fc=DYN_C, label=DYN_L)], loc="upper right", ncol=2)
     ts.save(fig, OUT, "고식생검증")
 
+def series3():
+    """원고 그림 5: 유역 평균 (a) 고도, (b) 토심, (c) NPP."""
+    panels = (("mean_elevation_m", "평균 고도 (m)"), ("mean_soil_depth_m", "평균 토심 (m)"),
+              ("mean_npp", "평균 NPP (gC/m²/yr)"))
+    fig, axes = plt.subplots(3, 1, figsize=(ts.WIDTH, 0.8 * ts.WIDTH), sharex=True, constrained_layout=True)
+    for ax, (col, ylabel), letter in zip(axes, panels, "abc"):
+        for case, c, lab, z in (("model_dynamic", DYN_C, DYN_L, 3), ("model_static", STA_C, STA_L, 2)):
+            d = pd.read_csv(RUN / case / "summary_timeseries.csv", encoding="utf-8-sig").sort_values("ka_bp", ascending=False)
+            ax.plot(d["ka_bp"], d[col], color=c, lw=1.2, label=lab, zorder=z)
+        ax.set_ylabel(ylabel)
+        ax.ticklabel_format(axis="y", useOffset=False, style="plain")
+        ts.panel(ax, letter)
+    x_axis(axes[-1])
+    axes[-1].set_xlabel(XLABEL)
+    axes[0].legend(loc="upper left")
+    ts.save(fig, OUT, "평균시계열")
+
+
 def main():
     ts.setup()
     climate()
@@ -280,6 +298,7 @@ def main():
     map_board(None, "EEMT지도", "plasma", "EEMT (MJ/m²/yr)", "EEMT 차 (MJ/m²/yr)", arrays=cube_maps("eemt_node"))
     series("평균EEMT", "mean_eemt", "평균 EEMT (MJ/m²/yr)")
     validation()
+    series3()
 
 
 if __name__ == "__main__":
