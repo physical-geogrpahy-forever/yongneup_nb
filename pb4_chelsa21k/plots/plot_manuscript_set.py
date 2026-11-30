@@ -250,26 +250,20 @@ def validation():
         ("Park et al.(2021)\nPFT 정확도", park.loc["static", "accuracy"], park.loc["dynamic", "accuracy"], None, None),
         ("Park et al.(2021)\nPFT TSS", park.loc["static", "TSS"], park.loc["dynamic", "TSS"], None, None),
     ]
-    fig, ax = plt.subplots(figsize=(ts.WIDTH, 0.34 * ts.WIDTH), constrained_layout=True)
+    fig, ax = plt.subplots(figsize=(ts.WIDTH, 0.45 * ts.WIDTH), constrained_layout=True)
+    x = np.arange(len(rows))
+    w = 0.34
     for k, (name, a, b, la, lb) in enumerate(rows):
-        y = len(rows) - 1 - k
-        ax.annotate("", xy=(b, y), xytext=(a, y),
-                    arrowprops=dict(arrowstyle="-|>", color="#9e9e9e", lw=1.2, shrinkA=5, shrinkB=5, mutation_scale=9))
-        ax.plot(a, y, "o", ms=7, color=STA_C, zorder=3)
-        ax.plot(b, y, "o", ms=7, color=DYN_C, zorder=3)
-        ax.text(a, y + 0.22, la or f"{a:.3f}", ha="center", va="bottom", fontsize=7.5, color=STA_C)
-        ax.text(b, y + 0.22, lb or f"{b:.3f}", ha="center", va="bottom", fontsize=7.5, color=DYN_C)
-    ax.set_yticks(range(len(rows)), [r[0] for r in rows][::-1])
-    ax.tick_params(axis="y", length=0)
-    ax.spines["left"].set_visible(False)
-    ax.set_xlim(0, 1.05)
-    ax.set_ylim(-0.5, len(rows) - 0.3)
-    ax.set_xlabel("값 (1 = 완전 일치)")
-    ax.grid(axis="x", color="#e6e6e6", lw=0.6)
-    ax.set_axisbelow(True)
-    ax.plot([], [], "o", color=STA_C, label=STA_L)
-    ax.plot([], [], "o", color=DYN_C, label=DYN_L)
-    ax.legend(loc="lower left", bbox_to_anchor=(0.0, 1.0), ncol=2)
+        for xx, v, lab, c in ((k - w / 2, a, la, STA_C), (k + w / 2, b, lb, DYN_C)):
+            ax.bar(xx, v, w, color=c)
+            ax.text(xx, v + 0.015, lab or f"{v:.3f}", ha="center", va="bottom", fontsize=7.5)
+    ax.set_xticks(x, [r[0] for r in rows])
+    ax.set_xlim(-0.6, len(rows) - 0.4)
+    ax.set_ylim(0, 1.1)
+    ax.set_yticks(np.arange(0, 1.01, 0.2))
+    ax.set_ylabel("값 (1 = 완전 일치)")
+    from matplotlib.patches import Patch
+    ax.legend(handles=[Patch(fc=STA_C, label=STA_L), Patch(fc=DYN_C, label=DYN_L)], loc="upper right", ncol=2)
     ts.save(fig, OUT, "고식생검증")
 
 def main():
