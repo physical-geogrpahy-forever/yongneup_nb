@@ -1,0 +1,73 @@
+﻿용늪 논문 방법론 수식: 한글(HWP) 수식 편집기 스크립트
+
+사용법: 한글에서 [입력] > [개체] > [수식](Ctrl+N, M)을 열고, 아래 각 식의 스크립트 한 줄을 수식 편집기의 스크립트 입력창에 붙여 넣는다.
+식 번호 (1)-(18)은 스크립트에 넣지 않았다. 원고 양식대로 따로 붙이면 된다.
+{rm ...}은 로만체(정체), 나머지 영문 변수는 기울임체로 나온다.
+
+
+[식 1]
+{rm WHC} _{rm top} = 1000 int _{0} ^{min (H,` 0.3)} LEFT [ theta _{-10} ( xi ) - theta _{-1500} ( xi ) RIGHT ] `d xi ,~~~~~~ {rm WHC} _{rm bottom} = 1000 int _{0.3} ^{min ( max (H,` 0.3),` 1.5)} LEFT [ theta _{-10} ( xi ) - theta _{-1500} ( xi ) RIGHT ] `d xi
+
+[식 2]
+beta = (1 - r _{30} ) ^{1/30}
+
+[식 3]
+r _{rm top} = 1 - beta ^{min (d,` 30)} ,~~~~~~ r _{rm bottom} = beta ^{30} - beta ^{min (d,` 150)}
+
+[식 4]
+W _{r} = r _{rm top} `W _{1} + r _{rm bottom} `W _{2}
+
+[식 5]
+z = b + H
+
+[식 6]
+{partial b} over {partial t} = U - {P} over {cos theta }
+
+[식 7]
+{partial H} over {partial t} = {rho _{r}} over {rho _{s}} {P} over {cos theta } - E _{c} - E _{f}
+
+[식 8]
+P = P _{0} `e ^{-H cos theta / H _{0}} ,~~~~~~ P _{0} = a `e ^{b _{E} {rm EEMT}}
+
+[식 9]
+{rm EEMT} = E _{rm PPT} + E _{rm BIO} = sum _{m=1} ^{12} c _{w} ` max (T _{m} ,` 0) ` max (P _{m} - {rm AET} _{m} ,` 0) + {h _{rm BIO}} over {f _{rm C}} ` max ( {rm NPP} ,` 0)
+
+[식 10]
+bold q = - {k _{d} `H cos theta ` nabla z} over {1 - LEFT ( LEFT | nabla z RIGHT | / S _{c} RIGHT ) ^{2}}
+
+[식 11]
+k _{d} = c _{E} ` {rm EEMT} + c _{A} ` {rm AGB}
+
+[식 12]
+log _{10} {rm SLA} = 2.44 - 0.43 ` log _{10} L
+
+[식 13]
+{rm AGB} = {rm LAI} LEFT ( s + {L ^{0.43}} over {0.1 times 10 ^{2.44}} RIGHT )
+
+[식 14]
+E _{f} = K {A} over {w} LEFT | nabla z RIGHT | ,~~~~~~ K = {K _{0}} over {{rm EEMT}}
+
+[식 15]
+z' _{i} = min LEFT [ z _{i} ,~ min _{j} LEFT ( z _{j} + S _{c} `d _{ij} RIGHT ) RIGHT ]
+
+[식 16]
+q _{x,` i+1/2} = - bar {k} _{d} ` bar {H} {(z _{i+1} - z _{i} ) / DELTA x} over {1 - LEFT [ (z _{i+1} - z _{i} ) / ( DELTA x `S _{c} ) RIGHT ] ^{2}}
+
+[식 17]
+T _{rm min} = 0.006 `T _{c} ^{2} + 1.316 `T _{c} - 21.9
+
+[식 18]
+p = 101325 ` (1 - 2.25577 times 10 ^{-5} `z ) ^{5.25588}
+
+
+본문 속 수식 (문장 안에 수식 개체로 넣을 경우)
+
+토층 이용 가능 수분량(표 2 제목)     theta _{-10} - theta _{-1500}
+누적 뿌리분포식(Jackson et al., 1996)  Y = 1 - beta ^{d}
+기반암 노출 기준                     10 ^{-6} ` {rm m}
+발산(사면 물질이동)                   E _{c} = nabla cdot bold q
+사면각                               cos theta = (1 + S ^{2} ) ^{-1/2}
+기반암 풍화량                        P DELTA t / cos theta
+계산 간격 상한                       0.01 DELTA x ^{2} / (2 k _{d} )
+흐름의 유효 폭                       w = g A ^{1/2} ,~~ g = 0.005
+TSS (Allouche et al., 2006)          {rm TSS} = {rm 민감도} + {rm 특이도} - 1
