@@ -57,9 +57,9 @@ def x_axis(ax):
 
 def series(name, col, ylabel, loc="upper left"):
     fig, ax = plt.subplots(figsize=(ts.WIDTH, 0.5 * ts.WIDTH), constrained_layout=True)
-    for case, c, lab in (("model_dynamic", DYN_C, DYN_L), ("model_static", STA_C, STA_L)):
+    for case, c, lab, z in (("model_dynamic", DYN_C, DYN_L, 3), ("model_static", STA_C, STA_L, 2)):
         d = pd.read_csv(RUN / case / "summary_timeseries.csv", encoding="utf-8-sig").sort_values("ka_bp", ascending=False)
-        ax.plot(d["ka_bp"], d[col], color=c, lw=1.2, label=lab)
+        ax.plot(d["ka_bp"], d[col], color=c, lw=1.2, label=lab, zorder=z)
     ax.set_ylabel(ylabel)
     ax.set_xlabel(XLABEL)
     ax.ticklabel_format(axis="y", useOffset=False, style="plain")
@@ -85,6 +85,19 @@ def climate():
     ts.save(fig, OUT, "기후")
 
 
+def _frame(ax, land, r, c):
+    ax.contour(land.astype(float), levels=[0.5], colors=ts.INK, linewidths=0.6)
+    ax.plot(*YONGNEUP_CR, marker="*", ms=6, color="red", mec="white", mew=0.4, ls="none")
+    ax.set_xlim(c.min() - 1.5, c.max() + 1.5)
+    ax.set_ylim(r.max() + 1.5, r.min() - 1.5)
+    ax.set_aspect("equal")
+    ax.set_xticks([])
+    ax.set_yticks([])
+    for sp in ax.spines.values():
+        sp.set_visible(True)
+        sp.set_linewidth(0.6)
+
+
 def read(case, ka, var):
     with rasterio.open(SNAP / case / f"snapshot_{ka}ka" / f"{var}.tif") as s:
         a = s.read(1).astype(float)
@@ -92,9 +105,25 @@ def read(case, ka, var):
     return a
 
 
-def map_board(var, name, cmap, label, dlabel, vmin=None):
-    dyn = [read("model_dynamic", k, var) for k in AGES]
-    sta = [read("model_static", k, var) for k in AGES]
+def cube_maps(key):
+    d = np.load(FINAL / "FINAL_STATE_CUBE.npz")
+    t = d["times_ka"]
+    out = {}
+    for case in ("dynamic", "static"):
+        out[case] = []
+        for k in AGES:
+            i = int(np.argmin(abs(t - k)))
+            a = d[f"{case}__{key}"][i].astype(float)
+            out[case].append(np.where(d[f"{case}__land"][i], a, np.nan))
+    return out["dynamic"], out["static"]
+
+
+def map_board(var, name, cmap, label, dlabel, vmin=None, arrays=None):
+    if arrays is None:
+        dyn = [read("model_dynamic", k, var) for k in AGES]
+        sta = [read("model_static", k, var) for k in AGES]
+    else:
+        dyn, sta = arrays
     dif = [d - s for d, s in zip(dyn, sta)]
     land = np.isfinite(dyn[0])
     r = np.where(land.any(1))[0]
@@ -120,16 +149,7 @@ def map_board(var, name, cmap, label, dlabel, vmin=None):
         for j, (k, a) in enumerate(zip(AGES, arrs)):
             ax = fig.add_subplot(gs[i, j])
             im = ax.imshow(np.ma.masked_invalid(a), cmap=cmp, interpolation="nearest", **kw)
-            ax.contour(land.astype(float), levels=[0.5], colors=ts.INK, linewidths=0.6)
-            ax.plot(*YONGNEUP_CR, marker="*", ms=6, color="red", mec="white", mew=0.4, ls="none")
-            ax.set_xlim(*xlim)
-            ax.set_ylim(*ylim)
-            ax.set_aspect("equal")
-            ax.set_xticks([])
-            ax.set_yticks([])
-            for sp in ax.spines.values():
-                sp.set_visible(True)
-                sp.set_linewidth(0.6)
+            _frame(ax, land, r, c)
             if i == 0:
                 ax.set_title(f"{k} ka", fontsize=8)
             if j == 0:
@@ -167,6 +187,80 @@ def vegetation_ratio():
     ts.save(fig, OUT, "식생유형비율")
 
 
+def _veg_class(b):
+    out = np.full(b.shape, np.nan)
+    out[b == -1] = 4  # 기반암 노출
+    for i, (_, _, codes) in enumerate(VEG):
+        out[np.isin(b, list(codes))] = i
+    return out
+
+
+def vegetation_maps():
+    from matplotlib.colors import BoundaryNorm, ListedColormap
+    from matplotlib.patches import Patch
+    dyn = [_veg_class(read("model_dynamic", k, "biome4_native")) for k in AGES]
+    sta = [_veg_class(read("model_static", k, "biome4_native")) for k in AGES]
+    agree = [np.where(np.isfinite(d) & np.isfinite(s), (d == s).astype(float), np.nan) for d, s in zip(dyn, sta)]
+    land = np.isfinite(dyn[0])
+    r = np.where(land.any(1))[0]
+    c = np.where(land.any(0))[0]
+    vc = ListedColormap([col for _, col, _ in VEG]); vc.set_bad("white")
+    vn = BoundaryNorm(np.arange(-0.5, 5), 5)
+    ac = ListedColormap(["#e31a1c", "#1b9e77"]); ac.set_bad("white")
+    an = BoundaryNorm([-0.5, 0.5, 1.5], 2)
+    fig = plt.figure(figsize=(ts.WIDTH, 0.66 * ts.WIDTH))
+    gs = fig.add_gridspec(3, 5, left=0.06, right=0.99, bottom=0.12, top=0.94, wspace=0.06, hspace=0.18)
+    for i, (arrs, rl, cm, nm) in enumerate(((dyn, DYN_L, vc, vn), (sta, STA_L, vc, vn), (agree, "일치 여부", ac, an))):
+        for j, (k, a) in enumerate(zip(AGES, arrs)):
+            ax = fig.add_subplot(gs[i, j])
+            ax.imshow(np.ma.masked_invalid(a), cmap=cm, norm=nm, interpolation="nearest")
+            _frame(ax, land, r, c)
+            if i == 0:
+                ax.set_title(f"{k} ka", fontsize=8)
+            if j == 0:
+                ax.set_ylabel(rl, fontsize=8)
+    h = [Patch(facecolor=col, label=n) for n, col, _ in VEG] + [Patch(facecolor="#1b9e77", label="일치"), Patch(facecolor="#e31a1c", label="불일치")]
+    fig.legend(handles=h, loc="lower center", ncol=7, bbox_to_anchor=(0.5, 0.0), handlelength=1.2, columnspacing=1.0)
+    ts.save(fig, OUT, "식생유형지도")
+
+
+def validation():
+    jz = [("1대", "0/12", "12/12"), ("2대", "15/15", "15/15"), ("3대", "0/31", "31/31"), ("4대", "4/4", "4/4")]
+    jang = pd.read_csv(FINAL / "tools" / "biome_native" / "jang_native_vs_rule.csv", encoding="utf-8-sig")
+    jang = jang[(jang["classes"] == "원래 생물군계") & (jang["threshold"] == 0.01)].set_index("model")
+    park = pd.read_csv(FINAL / "tools" / "biome_native" / "park_native.csv", encoding="utf-8-sig")
+    park = park[park["case"] == "A 본 검증"].set_index("model")
+    groups = [("TBD", "온대\n낙엽활엽수"), ("BDE", "아한대\n낙엽수"), ("CON", "상록\n침엽수"),
+              ("TBE", "온대\n상록활엽수"), ("GRS", "초본"), ("DWD", "건조지\n목본")]
+    def frac(t):
+        a, b = t.split("/")
+        return int(a) / int(b)
+    fig, axes = plt.subplots(1, 2, figsize=(ts.WIDTH, 0.42 * ts.WIDTH), constrained_layout=True,
+                             gridspec_kw=dict(width_ratios=[4, 6]))
+    w = 0.38
+    zones = ["1대", "2대", "3대", "4대"]
+    x = np.arange(len(zones))
+    for off, case, col, lab in ((-w / 2, "dynamic", DYN_C, DYN_L), (w / 2, "static", STA_C, STA_L)):
+        axes[0].bar(x + off, [100 * frac(jang.loc[case, z]) for z in zones], w, color=col, label=lab)
+    axes[0].set_xticks(x, zones)
+    axes[0].set_ylabel("일치 시점 비율 (%)")
+    axes[0].set_ylim(0, 105)
+    x = np.arange(len(groups))
+    for off, case, col in ((-w / 2, "dynamic", DYN_C), (w / 2, "static", STA_C)):
+        vals = []
+        for g, _ in groups:
+            tp, fp, fn, tn = map(int, park.loc[case, g].split("/"))
+            vals.append(100 * (tp + tn) / 28)
+        axes[1].bar(x + off, vals, w, color=col)
+    axes[1].set_xticks(x, [n for _, n in groups])
+    axes[1].set_ylabel("일치 시점 비율 (%)")
+    axes[1].set_ylim(0, 105)
+    axes[0].legend(loc="upper center", bbox_to_anchor=(0.5, -0.12), ncol=2)
+    for ax, l in zip(axes, "ab"):
+        ts.panel(ax, l)
+    ts.save(fig, OUT, "고식생검증")
+
+
 def main():
     ts.setup()
     climate()
@@ -176,6 +270,11 @@ def main():
     series("평균토심", "mean_soil_depth_m", "평균 토심 (m)", loc=(0.3, 0.72))
     series("평균NPP", "mean_npp", "평균 NPP (gC/m²/yr)")
     vegetation_ratio()
+    vegetation_maps()
+    map_board(None, "NPP지도", "Greens", "NPP (gC/m²/yr)", "NPP 차 (gC/m²/yr)", vmin=0.0, arrays=cube_maps("npp_node"))
+    map_board(None, "EEMT지도", "plasma", "EEMT (MJ/m²/yr)", "EEMT 차 (MJ/m²/yr)", arrays=cube_maps("eemt_node"))
+    series("평균EEMT", "mean_eemt", "평균 EEMT (MJ/m²/yr)")
+    validation()
 
 
 if __name__ == "__main__":
