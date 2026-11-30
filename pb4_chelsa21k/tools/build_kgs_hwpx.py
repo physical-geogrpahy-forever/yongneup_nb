@@ -307,8 +307,10 @@ def build_figure(doc, n, caption):
 KO_TITLE = "고식생 모의를 위한 식생-토양-지형발달모델의 개발: 강원도 대암산 용늪 소유역을 사례로"
 EN_TITLE = ("Development of a Vegetation-Soil-Landscape Evolution Model for Palaeovegetation Simulation: "
             "A Case Study of the Yongneup Catchment, Mt. Daeam, Gangwon Province")
-AUTHOR_KO, AUTHOR_EN = "우성재", "Seongjae Woo"
-AFFIL = "서울대학교 지리학과 석사과정(Master's Student, Department of Geography, Seoul National University, [이메일])"
+AUTHORS_KO = ["우성재", "김대현"]
+AUTHORS_EN = "Seongjae Woo*·Daehyun Kim**"
+AFFILS = [("서울대학교 지리학과 석사과정(", "Department of Geography, Seoul National University, [이메일])"),
+          ("서울대학교 지리학과 교수", "(Department of Geography, Seoul National University, biogeokim@snu.ac.kr)")]
 ABSTRACT_KO = '고식생모델은 식물이 이용할 수 있는 수분량을 결정하는 토심을 고정된 입력으로 사용하여 지형발달에 따른 토심의 변화를 반영하지 못한다. 이에 본 연구에서는 BIOME4와 지형발달모델을 결합한 식생-토양-지형발달모델(VeSLEM)을 대암산 용늪의 소유역에 적용하였다. 지형과 토심이 변화하는 동적 지형 모델과 이를 고정한 정적 지형 모델을 21 ka부터 현재까지 모의한 결과, 동적 지형 모델에서는 곡저 축의 토심이 얇아졌으며, 이 얇은 토양에서 아한대 낙엽수가 우점하였다. Jang et al.(2011)의 화분대와 일치한 시점은 62개 중 정적 지형 모델 19개, 동적 지형 모델 62개였으며, Park et al.(2021)과의 정확도는 각각 0.536과 0.702였다. 이는 고식생 모의에서 토심의 변화를 고려할 필요가 있음을 의미한다.'
 KEYWORDS_KO = "식생-토양-지형발달모델, 고식생 모의, 토심, BIOME4, 대암산 용늪"
 ABSTRACT_EN = 'Palaeovegetation models use soil depth, which determines the water available to plants, as a fixed input and therefore cannot reflect changes in soil depth driven by landscape evolution. This study applied a Vegetation-Soil-Landscape Evolution Model (VeSLEM), which couples BIOME4 with a landscape evolution model, to a catchment of the Yongneup moor on Mt. Daeam, Gangwon Province, Korea. A dynamic landscape model, in which topography and soil depth evolve, and a static landscape model, in which both are fixed, were run from 21 ka to the present. In the dynamic model, soil thinned along the valley axes, and boreal deciduous trees dominated these thin soils. Of 62 time steps, the static and dynamic models matched the pollen zones of Jang et al. (2011) in 19 and 62, respectively, and their accuracies against plant functional type presence in the pollen record of Park et al. (2021) were 0.536 and 0.702. These results indicate that palaeovegetation simulation needs to consider changes in soil depth.'
@@ -364,30 +366,34 @@ def front_matter(doc):
     p0 = ps[0].element
     runs = p0.findall(f"{HP}run")
     _set_run_text(runs[2], KO_TITLE)
-    # 저자와 각주: 연구비 각주 문단 삭제, 공동투고자와 그 각주 삭제
+    # 저자와 각주: 연구비 각주 문단만 삭제하고 두 저자의 소속 각주를 채운다
     p1 = ps[1].element
     r = p1.findall(f"{HP}run")[0]
     children = list(r)
-    t_first = children[0]
-    t_first.text = AUTHOR_KO
+    tnodes = [c for c in children if c.tag == f"{HP}t"]
     ctrls = [c for c in children if c.tag == f"{HP}ctrl"]
-    fn = ctrls[0].find(f"{HP}footNote")
-    fps = list(fn.iter(f"{HP}p"))
-    fps[0].getparent().remove(fps[0])
-    aff_p = fps[1]
-    ts = list(aff_p.iter(f"{HP}t"))
-    ts[-1].text = AFFIL
-    for t in ts[:-1]:
-        if (t.text or "").strip():
-            t.text = ""
-    for c in children[children.index(ctrls[0]) + 1:]:
-        r.remove(c)
+    tnodes[0].text = AUTHORS_KO[0]
+    tnodes[1].text = "·" + AUTHORS_KO[1]
+    for k, ctrl in enumerate(ctrls[:2]):
+        fn = ctrl.find(f"{HP}footNote")
+        fps = list(fn.iter(f"{HP}p"))
+        if k == 0:
+            fps[0].getparent().remove(fps[0])
+            fps = fps[1:]
+        aff_p = fps[0]
+        aruns = aff_p.findall(f"{HP}run")
+        texts = [rn for rn in aruns if rn.get("charPrIDRef") in ("11", "12")]
+        ko_run = [rn for rn in texts if rn.get("charPrIDRef") == "11"][0]
+        en_run = [rn for rn in texts if rn.get("charPrIDRef") == "12"][0]
+        kt = ko_run.findall(f"{HP}t")[-1]
+        kt.text = (" " if (kt.text or "").startswith(" ") else "") + AFFILS[k][0]
+        en_run.findall(f"{HP}t")[-1].text = AFFILS[k][1]
     # 영문 제목, 영문 저자
     p3 = ps[3].element
     rr = p3.findall(f"{HP}run")
     _set_run_text(rr[0], EN_TITLE)
     p3.remove(rr[1])
-    _set_run_text(ps[4].element.findall(f"{HP}run")[0], AUTHOR_EN + "*")
+    _set_run_text(ps[4].element.findall(f"{HP}run")[0], AUTHORS_EN)
     # 요약, 주요어, Abstract, Key Words
     _replace_runs(ps[6].element, [("13", "요약: ")] + _ital_items(ABSTRACT_KO, "17", "35"))
     _replace_runs(ps[8].element, [("13", "주요어 : " + KEYWORDS_KO)])
