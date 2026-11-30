@@ -239,56 +239,37 @@ def vegetation_maps():
 
 
 def validation():
-    """화분 기록에서 출현한 식생과 모델의 해당 식생 격자 비율 (출현 기준선 표시)."""
-    d = np.load(FINAL / "FINAL_STATE_CUBE.npz")
-    t = d["times_ka"]
-    bio = pd.read_csv(BIOME, encoding="utf-8-sig")
-    obs = pd.read_csv(FINAL / "palaeo_validation" / "park_reference_scheme_obs_pct.csv", encoding="utf-8-sig")
-
-    fig, axes = plt.subplots(2, 1, figsize=(ts.WIDTH, 0.72 * ts.WIDTH), constrained_layout=True)
-
-    # (a) Jang et al.(2011): 활엽수림 격자 비율과 화분대
-    ax = axes[0]
-    zones = [(5.9, 4.8, "1대", "활엽수림"), (4.8, 3.4, "2대", "혼효림"),
-             (3.4, 0.39, "3대", "활엽수림"), (0.39, 0.0, "4대", "혼효림")]
-    for a, b, z, v in zones:
-        ax.axvspan(a, b, color="#2ca02c" if v == "활엽수림" else "#addd8e", alpha=0.25, lw=0)
-        ax.text((a + b) / 2, 1.02, f"{z}\n{v}", transform=ax.get_xaxis_transform(),
-                ha="center", va="bottom", fontsize=7)
-    for case, c, lab, zo in (("dynamic", DYN_C, DYN_L, 3), ("static", STA_C, STA_L, 2)):
-        sub = bio[(bio["model"] == case) & (bio["ka"] <= 5.95)]
-        veg = sub[sub["biome"] != 0].groupby("ka")["cells"].sum()
-        bl = sub[sub["biome"].isin([1, 2, 3, 4])].groupby("ka")["cells"].sum().reindex(veg.index, fill_value=0)
-        ax.plot(veg.index, 100 * bl / veg, color=c, lw=1.2, label=lab, zorder=zo, drawstyle="steps-mid")
-    ax.axhline(1, color=ts.INK, lw=0.7, ls="--", label="출현 기준 (1%)")
-    ax.set_xlim(5.9, 0)
-    ax.set_ylim(-0.3, 8)
-    ax.set_ylabel("활엽수림 격자 비율 (%)")
-    ax.set_xlabel("연대 (ka)")
-    ax.legend(loc="upper left", bbox_to_anchor=(1.01, 1.0))
-    ts.panel(ax, "a")
-
-    # (b) Park et al.(2021): 아한대 낙엽수 화분 비율과 PFT7 우점 격자 비율
-    ax = axes[1]
-    ax.bar(obs["ka"], obs["BDE"], width=0.07, color=ts.GRAY, alpha=0.6, label="아한대 낙엽수 화분 (자작나무속, 버드나무속)")
-    ax.axhline(0.5, color="#555555", lw=0.8, ls=":", label="화분 출현 기준 (0.5%)")
-    m = (t <= 3.25) & (t >= 0.45)
-    for case, c, lab, zo in (("dynamic", DYN_C, DYN_L, 3), ("static", STA_C, STA_L, 2)):
-        land = d[f"{case}__land"][m]
-        soil = d[f"{case}__soil_depth_m"][m]
-        veg = land & (soil > 1e-6)
-        p7 = (d[f"{case}__optpft_node"][m] == 7) & veg
-        ax.plot(t[m], 100 * p7.sum((1, 2)) / veg.sum((1, 2)), color=c, lw=1.2, marker="o", ms=2.5,
-                label=f"{lab} PFT7 우점 격자", zorder=zo)
-    ax.axhline(1, color=ts.INK, lw=0.7, ls="--", label="모델 출현 기준 (1%)")
-    ax.set_xlim(3.25, 0.45)
-    ax.set_ylim(-0.3, 8.5)
-    ax.set_ylabel("비율 (%)")
-    ax.set_xlabel("연대 (ka)")
-    h, l = ax.get_legend_handles_labels()
-    order = [l.index(x) for x in sorted(l, key=lambda x: ("화분" not in x, "기준" in x))]
-    ax.legend([h[i] for i in order], [l[i] for i in order], loc="upper left", bbox_to_anchor=(1.01, 1.0))
-    ts.panel(ax, "b")
+    """고식생 검증 요약: 정적 지형 모델(파랑)에서 동적 지형 모델(빨강)로의 변화."""
+    jang = pd.read_csv(FINAL / "tools" / "biome_native" / "jang_native_vs_rule.csv", encoding="utf-8-sig")
+    jang = jang[(jang["classes"] == "원래 생물군계") & (jang["threshold"] == 0.01)].set_index("model")["total"]
+    park = pd.read_csv(FINAL / "tools" / "biome_native" / "park_native.csv", encoding="utf-8-sig")
+    park = park[park["case"] == "A 본 검증"].set_index("model")
+    rows = [
+        ("Jang et al.(2011)\n화분대 일치율", jang["static"] / 62, jang["dynamic"] / 62,
+         f"{jang['static']}/62", f"{jang['dynamic']}/62"),
+        ("Park et al.(2021)\nPFT 정확도", park.loc["static", "accuracy"], park.loc["dynamic", "accuracy"], None, None),
+        ("Park et al.(2021)\nPFT TSS", park.loc["static", "TSS"], park.loc["dynamic", "TSS"], None, None),
+    ]
+    fig, ax = plt.subplots(figsize=(ts.WIDTH, 0.34 * ts.WIDTH), constrained_layout=True)
+    for k, (name, a, b, la, lb) in enumerate(rows):
+        y = len(rows) - 1 - k
+        ax.annotate("", xy=(b, y), xytext=(a, y),
+                    arrowprops=dict(arrowstyle="-|>", color="#9e9e9e", lw=1.2, shrinkA=5, shrinkB=5, mutation_scale=9))
+        ax.plot(a, y, "o", ms=7, color=STA_C, zorder=3)
+        ax.plot(b, y, "o", ms=7, color=DYN_C, zorder=3)
+        ax.text(a, y + 0.22, la or f"{a:.3f}", ha="center", va="bottom", fontsize=7.5, color=STA_C)
+        ax.text(b, y + 0.22, lb or f"{b:.3f}", ha="center", va="bottom", fontsize=7.5, color=DYN_C)
+    ax.set_yticks(range(len(rows)), [r[0] for r in rows][::-1])
+    ax.tick_params(axis="y", length=0)
+    ax.spines["left"].set_visible(False)
+    ax.set_xlim(0, 1.05)
+    ax.set_ylim(-0.5, len(rows) - 0.3)
+    ax.set_xlabel("값 (1 = 완전 일치)")
+    ax.grid(axis="x", color="#e6e6e6", lw=0.6)
+    ax.set_axisbelow(True)
+    ax.plot([], [], "o", color=STA_C, label=STA_L)
+    ax.plot([], [], "o", color=DYN_C, label=DYN_L)
+    ax.legend(loc="lower left", bbox_to_anchor=(0.0, 1.0), ncol=2)
     ts.save(fig, OUT, "고식생검증")
 
 def main():
