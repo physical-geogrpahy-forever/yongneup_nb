@@ -16,7 +16,7 @@ import thesis_style as ts
 OUT = Path(__file__).resolve().parent
 NAME = "fig_soil_texture_triangle"
 H = sqrt(3.0) / 2.0
-COLORS = {1: "#f2f2f2", 2: "#d9d9d9", 3: "#bfbfbf"}
+COLORS = {1: "#fff7bc", 2: "#fec44f", 3: "#ec7014"}
 
 
 def fao_class(sand: float, silt: float, clay: float) -> int:

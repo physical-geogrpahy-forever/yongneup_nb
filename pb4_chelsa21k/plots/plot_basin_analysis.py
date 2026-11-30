@@ -175,8 +175,11 @@ def main() -> None:
     fig, axes = plt.subplots(1, 2, figsize=(ts.WIDTH, 0.5 * ts.WIDTH), constrained_layout=True)
 
     ax = axes[0]
-    ax.imshow(hs, cmap="gray", extent=ext, origin="upper", vmin=0, vmax=1)
-    ax.imshow(veil, cmap="gray", vmin=0, vmax=1, alpha=0.45, extent=ext, origin="upper")
+    cmz = plt.get_cmap("viridis").copy()
+    cmz.set_bad("white")
+    zb = zc[bc & np.isfinite(zc)]  # 고도지도와 같은 색 범위(유역 격자 1-99백분위)
+    imz = ax.imshow(np.ma.masked_invalid(zc), cmap=cmz, vmin=np.percentile(zb, 1), vmax=np.percentile(zb, 99), extent=ext, origin="upper", interpolation="nearest")
+    ax.imshow(veil, cmap="gray", vmin=0, vmax=1, alpha=0.55, extent=ext, origin="upper")
     cs = ax.contour(zc, levels=np.arange(1100, 1320, 20), extent=ext, origin="upper",
                     colors=ts.INK, linewidths=0.35)
     for t in ax.clabel(cs, levels=[l for l in cs.levels if l % 40 == 0], fontsize=6, fmt="%d", inline=True):
@@ -184,9 +187,9 @@ def main() -> None:
     outline(ax, bc, ext, colors=ts.INK, linewidths=1.0)
     ts.scalebar(ax, ext[0] + 0.05, ext[2] + 0.05)
     ts.north(ax, ext[1] - 0.06, ext[3] - 0.04)
+    ts.colorbar(fig, imz, ax, "고도 (m)")
 
     ax = axes[1]
-    ax.imshow(hs, cmap="gray", extent=ext, origin="upper", vmin=0, vmax=1, alpha=0.35)
     area = np.where(bc, ac * RES * RES / 1e4, np.nan)
     im = ax.imshow(area, cmap="Blues", norm=LogNorm(vmin=0.09, vmax=60), extent=ext, origin="upper")
     outline(ax, bc, ext, colors=ts.INK, linewidths=1.0)

@@ -43,16 +43,28 @@ def main() -> None:
     fig, axes = plt.subplots(1, 2, figsize=(ts.WIDTH, 0.5 * ts.WIDTH), constrained_layout=True)
 
     ax = axes[0]
-    im = ax.imshow(sd0, cmap="YlOrBr", vmin=0, vmax=4, extent=ext, origin="upper",
+    # 색 범위는 토심지도(plot_manuscript_set.py)와 같게: 21-0 ka 다섯 시점 두 모델의 99백분위
+    import rasterio
+    snap = ROOT / "results" / "final_fab30_20261113" / "snapshot_maps"
+    vals = []
+    for case in ("model_dynamic", "model_static"):
+        for k in (21, 15, 10, 5, 0):
+            with rasterio.open(snap / case / f"snapshot_{k}ka" / "soil_depth_m.tif") as src:
+                a = src.read(1).astype(float)
+                vals.append(a[(a != src.nodata) & np.isfinite(a)])
+    vmax = float(np.percentile(np.concatenate(vals), 99))
+    cm = plt.get_cmap("YlOrBr").copy()
+    cm.set_bad("white")
+    im = ax.imshow(np.ma.masked_invalid(sd0), cmap=cm, vmin=0, vmax=vmax, extent=ext, origin="upper",
                    interpolation="nearest")
     ts.colorbar(fig, im, ax, "토심 (m)")
 
     ax = axes[1]
     base = np.where(land, np.where(pft7, 1.0, 0.0), np.nan)
-    ax.imshow(base, cmap=ListedColormap([ts.LIGHT, ts.INK]), vmin=0, vmax=1, extent=ext,
+    ax.imshow(base, cmap=ListedColormap(["#e0e0e0", "#2ca02c"]), vmin=0, vmax=1, extent=ext,
               origin="upper", interpolation="nearest")
-    ax.plot([], [], marker="s", ms=6, color=ts.INK, ls="none", label=f"PFT7 우점 격자 ({int(pft7.sum())}개)")
-    ax.plot([], [], marker="s", ms=6, color=ts.LIGHT, ls="none", label="그 밖의 격자")
+    ax.plot([], [], marker="s", ms=6, color="#2ca02c", ls="none", label=f"PFT7 우점 격자 ({int(pft7.sum())}개)")
+    ax.plot([], [], marker="s", ms=6, color="#e0e0e0", ls="none", label="그 밖의 격자")
     ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.02), ncol=2, handletextpad=0.4, columnspacing=1.2)
 
     for ax, letter in zip(axes, "ab"):
