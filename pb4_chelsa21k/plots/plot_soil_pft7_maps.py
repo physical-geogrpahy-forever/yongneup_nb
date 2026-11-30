@@ -34,20 +34,18 @@ def main() -> None:
     ny, nx = land.shape
     ext = [GRID_X0 / 1000, (GRID_X0 + nx * RES) / 1000, (GRID_Y0 - ny * RES) / 1000, GRID_Y0 / 1000]
 
-    # 그림 범위: 유역 둘레 2격자
+    # 그림 범위: 유역 둘레 5격자
     rows = np.where(land.any(1))[0]
     cols = np.where(land.any(0))[0]
-    xl = (ext[0] + (cols.min() - 2) * RES / 1000, ext[0] + (cols.max() + 3) * RES / 1000)
-    yl = (ext[3] - (rows.max() + 3) * RES / 1000, ext[3] - (rows.min() - 2) * RES / 1000)
+    xl = (ext[0] + (cols.min() - 5) * RES / 1000, ext[0] + (cols.max() + 6) * RES / 1000)
+    yl = (ext[3] - (rows.max() + 6) * RES / 1000, ext[3] - (rows.min() - 5) * RES / 1000)
 
     fig, axes = plt.subplots(1, 2, figsize=(ts.WIDTH, 0.5 * ts.WIDTH), constrained_layout=True)
 
     ax = axes[0]
     im = ax.imshow(sd0, cmap="YlOrBr", vmin=0, vmax=4, extent=ext, origin="upper",
                    interpolation="nearest")
-    cb = fig.colorbar(im, ax=ax, shrink=0.7, pad=0.02, aspect=25)
-    cb.set_label("토심 (m)")
-    cb.outline.set_linewidth(0.6)
+    ts.colorbar(fig, im, ax, "토심 (m)")
 
     ax = axes[1]
     base = np.where(land, np.where(pft7, 1.0, 0.0), np.nan)
@@ -55,26 +53,16 @@ def main() -> None:
               origin="upper", interpolation="nearest")
     ax.plot([], [], marker="s", ms=6, color=ts.INK, ls="none", label=f"PFT7 우점 격자 ({int(pft7.sum())}개)")
     ax.plot([], [], marker="s", ms=6, color=ts.LIGHT, ls="none", label="그 밖의 격자")
-    ax.legend(loc="lower left", handletextpad=0.4, borderaxespad=0.2)
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.02), ncol=2, handletextpad=0.4, columnspacing=1.2)
 
     for ax, letter in zip(axes, "ab"):
         ax.contour(land.astype(float), levels=[0.5], extent=ext, origin="upper",
-                   colors=ts.INK, linewidths=0.8)
-        for lab, (x, y) in CORES.items():
-            cx, cy = x / 1000, y / 1000
-            ax.plot(cx, cy, marker="o", ms=5, mfc="white", mec=ts.INK, mew=0.9, ls="none", zorder=5)
-            dx, ha = (0.03, "left") if lab == "A" else (-0.03, "right")
-            ax.text(cx + dx, cy, lab, ha=ha, va="center", zorder=6,
-                    bbox=dict(boxstyle="square,pad=0.1", fc="white", ec="none", alpha=0.8))
-        ax.set_xlim(*xl)
-        ax.set_ylim(*yl)
-        ax.set_aspect("equal")
-        ax.set_xticks([])
-        ax.set_yticks([])
-        for sp in ax.spines.values():
-            sp.set_visible(True)
-            sp.set_linewidth(0.6)
+                   colors=ts.INK, linewidths=1.0)
+        ts.cores(ax, {k: (x / 1000, y / 1000) for k, (x, y) in CORES.items()})
+        ts.map_frame(ax, xl, yl)
         ts.panel(ax, letter)
+    ts.scalebar(axes[0], xl[0] + 0.05, yl[0] + 0.05)
+    ts.north(axes[0], xl[1] - 0.06, yl[1] - 0.04)
 
     ts.save(fig, OUT_DIR, STEM)
 

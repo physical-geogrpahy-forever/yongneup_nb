@@ -36,7 +36,7 @@ def main() -> None:
         ts.panel(ax, letter)
     axes[0].ticklabel_format(axis="y", useOffset=False, style="plain")
     axes[0].legend(loc="upper left", handlelength=2.4)
-    axes[-1].set_xlabel("연대 (ka BP)")
+    axes[-1].set_xlabel("연대 (ka)")
     axes[-1].set_xlim(21, 0)
     axes[-1].set_xticks(np.arange(21, -0.1, -3))
     axes[-1].set_xticks(np.arange(21, -0.1, -1), minor=True)

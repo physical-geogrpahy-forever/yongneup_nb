@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="365.896063pt" height="209.967874pt" viewBox="0 0 365.896063 209.967874" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-11-30T13:41:37.504145</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 209.967874 
+L 365.896063 209.967874 
+L 365.896063 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 8.298425 91.946079 
+L 100.566142 91.946079 
+L 100.566142 8.286488 
+L 8.298425 8.286488 
+z
+" clip-path="url(#pc6387c34eb)" style="fill: #d9d9d9; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 125.829921 91.946079 
+L 226.885039 91.946079 
+L 226.885039 8.286488 
+L 125.829921 8.286488 
+z
+" clip-path="url(#pc6387c34eb)" style="fill: #ffffff; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 252.148819 91.946079 
+L 357.597638 91.946079 
+L 357.597638 8.286488 
+L 252.148819 8.286488 
+z
+" clip-path="url(#pc6387c34eb)" style="fill: #d9d9d9; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 252.148819 201.681386 
+L 357.597638 201.681386 
+L 357.597638 127.800189 
+L 252.148819 127.800189 
+z
+" clip-path="url(#pc6387c34eb)" style="fill: #ffffff; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 125.829921 201.681386 
+L 226.885039 201.681386 
+L 226.885039 127.800189 
+L 125.829921 127.800189 
+z
+" clip-path="url(#pc6387c34eb)" style="fill: #d9d9d9; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 100.566142 50.116283 
+Q 113.198031 50.116283 124.823691 50.116283 
+" clip-path="url(#pc6387c34eb)" style="fill: none; stroke: #000000; stroke-width: 0.9; stroke-linecap: round"/>
+    <path d="M 121.223691 48.316283 
+L 124.823691 50.116283 
+L 121.223691 51.916283 
+z
+" clip-path="url(#pc6387c34eb)" style="stroke: #000000; stroke-width: 0.9; stroke-linecap: round"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 226.885039 50.116283 
+Q 239.516929 50.116283 251.142588 50.116283 
+" clip-path="url(#pc6387c34eb)" style="fill: none; stroke: #000000; stroke-width: 0.9; stroke-linecap: round"/>
+    <path d="M 247.542588 48.316283 
+L 251.142588 50.116283 
+L 247.542588 51.916283 
+z
+" clip-path="url(#pc6387c34eb)" style="stroke: #000000; stroke-width: 0.9; stroke-linecap: round"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 304.873228 91.946079 
+Q 304.873228 109.873134 304.873228 126.793958 
+" clip-path="url(#pc6387c34eb)" style="fill: none; stroke: #000000; stroke-width: 0.9; stroke-linecap: round"/>
+    <path d="M 306.673228 123.193958 
+L 304.873228 126.793958 
+L 303.073228 123.193958 
+z
+" clip-path="url(#pc6387c34eb)" style="stroke: #000000; stroke-width: 0.9; stroke-linecap: round"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 252.148819 164.740787 
+Q 239.516929 164.740787 227.89127 164.740787 
+" clip-path="url(#pc6387c34eb)" style="fill: none; stroke: #000000; stroke-width: 0.9; stroke-linecap: round"/>
+    <path d="M 231.49127 166.540787 
+L 227.89127 164.740787 
+L 231.49127 162.940787 
+z
+" clip-path="url(#pc6387c34eb)" style="stroke: #000000; stroke-width: 0.9; stroke-linecap: round"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 176.35748 127.800189 
+Q 176.35748 109.873134 176.35748 92.952309 
+" clip-path="url(#pc6387c34eb)" style="fill: none; stroke: #000000; stroke-width: 0.9; stroke-linecap: round"/>
+    <path d="M 174.55748 96.552309 
+L 176.35748 92.952309 
+L 178.15748 96.552309 
+z
+" clip-path="url(#pc6387c34eb)" style="stroke: #000000; stroke-width: 0.9; stroke-linecap: round"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 8px; font-family: 'Noto Sans CJK KR', 'Noto Sans CJK JP'; text-anchor: middle" x="54.432283" y="21.845417" transform="rotate(-0 54.432283 21.845417)">입력 자료</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 7.5px; font-family: 'Noto Sans CJK KR', 'Noto Sans CJK JP'; text-anchor: middle" x="54.432283" y="37.70274" transform="rotate(-0 54.432283 37.70274)">월 기온, 월강수량</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 7.5px; font-family: 'Noto Sans CJK KR'; text-anchor: middle" x="54.432283" y="48.567622" transform="rotate(-0 54.432283 48.567622)">(CHELSA-TraCE21k)</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 7.5px; font-family: 'Noto Sans CJK KR', 'Noto Sans CJK JP'; text-anchor: middle" x="54.432283" y="59.432504" transform="rotate(-0 54.432283 59.432504)">일조율, 대기 중 CO2 농도</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 7.5px; font-family: 'Noto Sans CJK KR', 'Noto Sans CJK JP'; text-anchor: middle" x="54.432283" y="70.297386" transform="rotate(-0 54.432283 70.297386)">토층 이용 가능 수분량</text>
+   </g>
+   <g id="text_6">
+    <text style="font-weight: 700; font-size: 8px; font-family: 'Noto Sans CJK KR', 'Noto Sans CJK JP'; text-anchor: middle" x="176.35748" y="21.845417" transform="rotate(-0 176.35748 21.845417)">식생모델 (BIOME4)</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 7.5px; font-family: 'Noto Sans CJK KR', 'Noto Sans CJK JP'; text-anchor: middle" x="176.35748" y="37.70274" transform="rotate(-0 176.35748 37.70274)">토양수분보유능력 (식 1)</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 7.5px; font-family: 'Noto Sans CJK KR', 'Noto Sans CJK JP'; text-anchor: middle" x="176.35748" y="48.567622" transform="rotate(-0 176.35748 48.567622)">근권 토양수분 (식 2-4)</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 7.5px; font-family: 'Noto Sans CJK KR', 'Noto Sans CJK JP'; text-anchor: middle" x="176.35748" y="59.432504" transform="rotate(-0 176.35748 59.432504)">생물군계, 우점 PFT</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 7.5px; font-family: 'Noto Sans CJK KR', 'Noto Sans CJK JP'; text-anchor: middle" x="176.35748" y="70.297386" transform="rotate(-0 176.35748 70.297386)">NPP, LAI, 실제증발산량</text>
+   </g>
+   <g id="text_11">
+    <text style="font-weight: 700; font-size: 8px; font-family: 'Noto Sans CJK KR', 'Noto Sans CJK JP'; text-anchor: middle" x="304.873228" y="21.845417" transform="rotate(-0 304.873228 21.845417)">식생 생산성</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 7.5px; font-family: 'Noto Sans CJK KR', 'Noto Sans CJK JP'; text-anchor: middle" x="304.873228" y="37.70274" transform="rotate(-0 304.873228 37.70274)">EEMT (식 9)</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 7.5px; font-family: 'Noto Sans CJK KR', 'Noto Sans CJK JP'; text-anchor: middle" x="304.873228" y="48.567622" transform="rotate(-0 304.873228 48.567622)">AGB (식 12, 13)</text>
+   </g>
+   <g id="text_14">
+    <text style="font-weight: 700; font-size: 8px; font-family: 'Noto Sans CJK KR', 'Noto Sans CJK JP'; text-anchor: middle" x="304.873228" y="141.359118" transform="rotate(-0 304.873228 141.359118)">지형발달모델</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 7.5px; font-family: 'Noto Sans CJK KR'; text-anchor: middle" x="304.873228" y="157.216441" transform="rotate(-0 304.873228 157.216441)">(Pelletier et al., 2013)</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 7.5px; font-family: 'Noto Sans CJK KR', 'Noto Sans CJK JP'; text-anchor: middle" x="304.873228" y="168.081323" transform="rotate(-0 304.873228 168.081323)">기반암 풍화 (식 8)</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 7.5px; font-family: 'Noto Sans CJK KR', 'Noto Sans CJK JP'; text-anchor: middle" x="304.873228" y="178.946205" transform="rotate(-0 304.873228 178.946205)">사면 물질이동 (식 10, 11)</text>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 7.5px; font-family: 'Noto Sans CJK KR', 'Noto Sans CJK JP'; text-anchor: middle" x="304.873228" y="189.811087" transform="rotate(-0 304.873228 189.811087)">유수침식 (식 14), 융기</text>
+   </g>
+   <g id="text_19">
+    <text style="font-weight: 700; font-size: 8px; font-family: 'Noto Sans CJK KR', 'Noto Sans CJK JP'; text-anchor: middle" x="176.35748" y="141.359118" transform="rotate(-0 176.35748 141.359118)">지형 상태</text>
+   </g>
+   <g id="text_20">
+    <text style="font-size: 7.5px; font-family: 'Noto Sans CJK KR', 'Noto Sans CJK JP'; text-anchor: middle" x="176.35748" y="157.216441" transform="rotate(-0 176.35748 157.216441)">지표 고도, 기반암 고도</text>
+   </g>
+   <g id="text_21">
+    <text style="font-size: 7.5px; font-family: 'Noto Sans CJK KR', 'Noto Sans CJK JP'; text-anchor: middle" x="176.35748" y="168.081323" transform="rotate(-0 176.35748 168.081323)">토심 (식 5-7)</text>
+   </g>
+   <g id="text_22">
+    <text style="font-size: 7.5px; font-family: 'Noto Sans CJK KR', 'Noto Sans CJK JP'" transform="translate(308.168504 107.221767)">0.1 kyr 동안</text>
+    <text style="font-size: 7.5px; font-family: 'Noto Sans CJK KR', 'Noto Sans CJK JP'" transform="translate(308.168504 117.560634)">일정</text>
+   </g>
+   <g id="text_23">
+    <text style="font-size: 7.5px; font-family: 'Noto Sans CJK KR', 'Noto Sans CJK JP'" transform="translate(179.652756 107.803017)">다음 시점의</text>
+    <text style="font-size: 7.5px; font-family: 'Noto Sans CJK KR', 'Noto Sans CJK JP'" transform="translate(179.652756 117.132899)">고도, 토심</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pc6387c34eb">
+   <rect x="7.2" y="7.2" width="351.496063" height="195.567874"/>
+  </clipPath>
+ </defs>
+</svg>

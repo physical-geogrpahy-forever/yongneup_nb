@@ -1,4 +1,4 @@
-"""CHELSA-TraCE21k 용늪 격자의 연평균 기온과 연강수량 (21 ka BP-현재)."""
+"""CHELSA-TraCE21k 용늪 격자의 연평균 기온과 연강수량 (21 ka-현재)."""
 from pathlib import Path
 
 import matplotlib.pyplot as plt
@@ -32,7 +32,7 @@ def main() -> None:
     axes[0].set_ylabel("연평균 기온 (°C)")
     axes[1].plot(c["ka"], c["p"], color=ts.INK, lw=1.0)
     axes[1].set_ylabel("연강수량 (mm)")
-    axes[1].set_xlabel("연대 (ka BP)")
+    axes[1].set_xlabel("연대 (ka)")
     axes[1].set_xlim(21, 0)
     axes[1].set_xticks(np.arange(21, -0.1, -3))
     axes[1].set_xticks(np.arange(21, -0.1, -1), minor=True)

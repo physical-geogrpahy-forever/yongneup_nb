@@ -53,3 +53,46 @@ def save(fig, out_dir: Path, stem: str) -> None:
     fig.savefig(out_dir / f"{stem}.svg", bbox_inches="tight", facecolor="white")
     plt.close(fig)
     print(out_dir / f"{stem}.png")
+
+
+# 지도 공통 요소 (좌표 단위 km)
+import matplotlib.patheffects as _pe
+
+HALO = [_pe.withStroke(linewidth=2.2, foreground="white")]
+
+
+def scalebar(ax, x0, y0, length_km=0.2):
+    ax.plot([x0, x0 + length_km], [y0, y0], color=INK, lw=1.6, solid_capstyle="butt")
+    ax.text(x0 + length_km / 2, y0 + 0.025, f"{int(length_km * 1000)} m", ha="center", va="bottom")
+
+
+def north(ax, x, y):
+    ax.annotate("", xy=(x, y), xytext=(x, y - 0.12),
+                arrowprops=dict(arrowstyle="-|>", color=INK, lw=0.8, mutation_scale=9))
+    ax.text(x, y - 0.14, "N", ha="center", va="top")
+
+
+def cores(ax, pts):
+    """코어 지점 A, B (흰 원, 흰 테두리 글자)."""
+    for lab, (cx, cy) in pts.items():
+        ax.plot(cx, cy, marker="o", ms=5, mfc="white", mec=INK, mew=0.9, ls="none", zorder=5)
+        dx, ha = (0.03, "left") if lab == "A" else (-0.03, "right")
+        ax.text(cx + dx, cy, lab, ha=ha, va="center", zorder=6, path_effects=HALO)
+
+
+def map_frame(ax, xl, yl):
+    ax.set_xlim(*xl)
+    ax.set_ylim(*yl)
+    ax.set_aspect("equal")
+    ax.set_xticks([])
+    ax.set_yticks([])
+    for sp in ax.spines.values():
+        sp.set_visible(True)
+        sp.set_linewidth(0.6)
+
+
+def colorbar(fig, im, ax, label):
+    cb = fig.colorbar(im, ax=ax, shrink=0.7, pad=0.02, aspect=25)
+    cb.outline.set_linewidth(0.6)
+    cb.set_label(label)
+    return cb

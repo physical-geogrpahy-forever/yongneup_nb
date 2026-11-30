@@ -139,15 +139,6 @@ def outline(ax, mask, extent, **kw):
     ax.contour(mask.astype(float), levels=[0.5], extent=extent, origin="upper", **kw)
 
 
-def scalebar(ax, x0, y0, length_km=0.2):
-    ax.plot([x0, x0 + length_km], [y0, y0], color=ts.INK, lw=1.6, solid_capstyle="butt")
-    ax.text(x0 + length_km / 2, y0 + 0.025, f"{int(length_km * 1000)} m", ha="center", va="bottom")
-
-
-def north(ax, x, y):
-    ax.annotate("", xy=(x, y), xytext=(x, y - 0.12),
-                arrowprops=dict(arrowstyle="-|>", color=ts.INK, lw=0.8, mutation_scale=9))
-    ax.text(x, y - 0.14, "N", ha="center", va="top")
 
 
 def main() -> None:
@@ -179,7 +170,7 @@ def main() -> None:
     hs = LightSource(azdeg=315, altdeg=45).hillshade(zc[tuple(idx)], vert_exag=2.0, dx=RES, dy=RES)
     hs = np.ma.masked_where(~np.isfinite(zc), hs)
     veil = np.ma.masked_where(bc | ~np.isfinite(zc), np.ones_like(zc))
-    halo = [pe.withStroke(linewidth=2.2, foreground="white")]
+    halo = ts.HALO
 
     fig, axes = plt.subplots(1, 2, figsize=(ts.WIDTH, 0.5 * ts.WIDTH), constrained_layout=True)
 
@@ -191,8 +182,8 @@ def main() -> None:
     for t in ax.clabel(cs, levels=[l for l in cs.levels if l % 40 == 0], fontsize=6, fmt="%d", inline=True):
         t.set_path_effects(halo)
     outline(ax, bc, ext, colors=ts.INK, linewidths=1.0)
-    scalebar(ax, ext[0] + 0.05, ext[2] + 0.05)
-    north(ax, ext[1] - 0.06, ext[3] - 0.04)
+    ts.scalebar(ax, ext[0] + 0.05, ext[2] + 0.05)
+    ts.north(ax, ext[1] - 0.06, ext[3] - 0.04)
 
     ax = axes[1]
     ax.imshow(hs, cmap="gray", extent=ext, origin="upper", vmin=0, vmax=1, alpha=0.35)
