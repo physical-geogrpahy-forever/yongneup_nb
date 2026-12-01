@@ -37,7 +37,7 @@ FIG_CAPTION = {  # (제목, [설명 줄], 출처)
         ["(a) 고도와 20 m 간격 등고선, (b) D8 흐름 방향으로 계산한 기여면적. 검은 선은 유출구로 흘러드는 656개 격자(59.0 ha)의 경계, "
          "역삼각형은 유출구, A와 B는 Jang et al.(2011)과 Park et al.(2021)의 코어 지점이다."],
         "출처: FABDEM V1-2(Hawker et al., 2022)"),
-    2: ("용늪 격자의 연평균 기온과 연강수량", [], "출처: CHELSA-TraCE21k(Karger et al., 2023)"),
+    2: ("용늪 격자의 연평균기온과 연강수량", [], "출처: CHELSA-TraCE21k(Karger et al., 2023)"),
     3: ("식생-토양-지형발달모델(VeSLEM)의 구성", [], None),
     4: ("FAO-UNESCO의 토성 구분", ["조립질, 중립질, 세립질은 BIOME4의 토성 등급 1, 2, 3에 해당한다."], "출처: FAO-UNESCO(1974)"),
     5: ("동적 지형 모델과 정적 지형 모델의 유역 평균 고도, 토심, NPP", ["(a) 평균 고도, (b) 평균 토심, (c) 평균 NPP"], None),
@@ -313,7 +313,7 @@ AFFILS = [("서울대학교 지리학과 석사과정(",
            "Master Student, Department of Geography, Seoul National University), dntjdwo4990@snu.ac.kr"),
           ("서울대학교 지리학과 교수",
            "(Professor, Department of Geography, Seoul National University), biogeokim@snu.ac.kr")]
-ABSTRACT_KO = '고식생모델은 식물이 이용할 수 있는 수분량을 결정하는 토심을 고정된 입력으로 사용하여 지형발달에 따른 토심의 변화를 반영하지 못한다. 이에 본 연구에서는 BIOME4와 지형발달모델을 결합한 식생-토양-지형발달모델(VeSLEM)을 대암산 용늪의 소유역에 적용하였다. 지형과 토심이 변화하는 동적 지형 모델과 이를 고정한 정적 지형 모델을 21 ka부터 현재까지 모의한 결과, 동적 지형 모델에서는 곡저 축의 토심이 얇아졌으며, 이 얇은 토양에서 아한대 낙엽수가 우점하였다. Jang et al.(2011)의 화분대와 일치한 시점은 62개 중 정적 지형 모델 19개, 동적 지형 모델 62개였으며, Park et al.(2021)과의 정확도는 각각 0.536과 0.702였다. 이는 고식생 모의에서 토심의 변화를 고려할 필요가 있음을 의미한다.'
+ABSTRACT_KO = '고식생모델은 식물이 이용할 수 있는 수분량을 결정하는 토심을 고정된 입력으로 사용하여 지형발달에 따른 토심의 변화를 반영하지 못한다. 이에 본 연구에서는 BIOME4와 지형발달모델을 결합한 식생-토양-지형발달모델(VeSLEM)을 대암산 용늪의 소유역에 적용하였다. 지형과 토심이 변화하는 동적 지형 모델과 이를 고정한 정적 지형 모델을 21 ka부터 현재까지 모의한 결과, 동적 지형 모델에서는 곡지 축의 토심이 얇아졌으며, 이 얇은 토양에서 아한대 낙엽수가 우점하였다. Jang et al.(2011)의 화분대와 일치한 시점은 62개 중 정적 지형 모델 19개, 동적 지형 모델 62개였으며, Park et al.(2021)과의 정확도는 각각 0.536과 0.702였다. 이는 고식생 모의에서 토심의 변화를 고려할 필요가 있음을 의미한다.'
 KEYWORDS_KO = "식생-토양-지형발달모델, 고식생 모의, 토심, BIOME4, 대암산 용늪"
 ABSTRACT_EN = 'Palaeovegetation models use soil depth, which determines the water available to plants, as a fixed input and therefore cannot reflect changes in soil depth driven by landscape evolution. This study applied a Vegetation-Soil-Landscape Evolution Model (VeSLEM), which couples BIOME4 with a landscape evolution model, to a catchment of the Yongneup moor on Mt. Daeam, Gangwon Province, Korea. A dynamic landscape model, in which topography and soil depth evolve, and a static landscape model, in which both are fixed, were run from 21 ka to the present. In the dynamic model, soil thinned along the valley axes, and boreal deciduous trees dominated these thin soils. Of 62 time steps, the static and dynamic models matched the pollen zones of Jang et al. (2011) in 19 and 62, respectively, and their accuracies against plant functional type presence in the pollen record of Park et al. (2021) were 0.536 and 0.702. These results indicate that palaeovegetation simulation needs to consider changes in soil depth.'
 KEYWORDS_EN = ("Vegetation-Soil-Landscape Evolution Model, palaeovegetation simulation, soil depth, BIOME4, "

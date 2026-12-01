@@ -1,7 +1,7 @@
 """원고 그림 세트 (PB4Studio 표준 보고서 그림의 형식, 최종 실행 59.0 ha).
 
 원고(hwpx)의 그림과 같은 구성으로 최종 실행 결과를 다시 그린다.
-  기후            CHELSA-TraCE21k 연평균 기온과 연강수량
+  기후            CHELSA-TraCE21k 연평균기온과 연강수량
   고도지도        동적, 정적 지형 모델과 그 차이 (21, 15, 10, 5, 0 ka)
   토심지도        같은 구성
   평균고도, 평균토심, 평균NPP   유역 평균 시계열
@@ -87,7 +87,7 @@ def climate():
     ax2.spines["right"].set_visible(True)
     l1, = ax.plot(df["ka_bp"], t, color=DYN_C, lw=1.2, label="기온")
     l2, = ax2.plot(df["ka_bp"], p, color=STA_C, lw=1.2, label="강수량")
-    ax.set_ylabel("연평균 기온 (°C)")
+    ax.set_ylabel("연평균기온 (°C)")
     ax2.set_ylabel("연강수량 (mm)")
     ax.set_xlabel(XLABEL)
     x_axis(ax)
