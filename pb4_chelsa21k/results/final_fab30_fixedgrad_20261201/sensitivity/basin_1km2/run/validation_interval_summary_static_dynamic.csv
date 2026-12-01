@@ -1,0 +1,3 @@
+﻿case_label,primary_validation_method,n_palaeo_records,equal_record_mean_percent,median_record_percent,min_record_percent,max_record_percent,mean_temporal_coverage_percent
+정적모델,time_weighted_mean_basin_area_fraction_by_palaeo_interval,4,59.710580973985806,69.42116194797161,0.0,100.0,100.0
+동적모델,time_weighted_mean_basin_area_fraction_by_palaeo_interval,4,59.04927375530868,66.18659981698404,4.092360628012665,99.73153475925399,100.0
