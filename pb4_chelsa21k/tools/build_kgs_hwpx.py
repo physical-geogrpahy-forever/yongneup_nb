@@ -322,10 +322,9 @@ AFFILS = [("서울대학교 지리학과 석사과정(",
           ("서울대학교 지리학과 교수",
            "(Professor, Department of Geography, Seoul National University), biogeokim@snu.ac.kr")]
 ABSTRACT_KO = 'ㅇㅇ'
-KEYWORDS_KO = "식생-토양-지형발달모델, 고식생 모의, 토심, BIOME4, 대암산 용늪"
+KEYWORDS_KO = ""
 ABSTRACT_EN = 'ㅇㅇ'
-KEYWORDS_EN = ("vegetation-soil-landscape evolution model, palaeovegetation simulation, soil depth, BIOME4, "
-               "Yongneup moor")
+KEYWORDS_EN = ""
 
 
 def _texts(run):
