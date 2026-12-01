@@ -8,7 +8,7 @@ import pandas as pd
 import thesis_style as ts
 
 ROOT = Path(__file__).resolve().parents[1]
-RUN = ROOT / "results" / "final_fab30_20261113" / "reference_run"
+RUN = ROOT / "results" / "final_fab30_fixedgrad_20261201" / "reference_run"
 OUT_DIR = Path(__file__).resolve().parent
 STEM = "fig_mean_timeseries"
 

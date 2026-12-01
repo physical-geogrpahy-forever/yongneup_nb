@@ -9,7 +9,7 @@ from pyproj import Transformer
 import thesis_style as ts
 
 ROOT = Path(__file__).resolve().parents[1]
-CUBE = ROOT / "results" / "final_fab30_20261113" / "FINAL_STATE_CUBE.npz"
+CUBE = ROOT / "results" / "final_fab30_fixedgrad_20261201" / "FINAL_STATE_CUBE.npz"
 OUT_DIR = Path(__file__).resolve().parent
 STEM = "fig_soil_pft7_maps"
 
@@ -45,7 +45,7 @@ def main() -> None:
     ax = axes[0]
     # 색 범위는 토심지도(plot_manuscript_set.py)와 같게: 21-0 ka 다섯 시점 두 모델의 99백분위
     import rasterio
-    snap = ROOT / "results" / "final_fab30_20261113" / "snapshot_maps"
+    snap = ROOT / "results" / "final_fab30_fixedgrad_20261201" / "snapshot_maps"
     vals = []
     for case in ("model_dynamic", "model_static"):
         for k in (21, 15, 10, 5, 0):

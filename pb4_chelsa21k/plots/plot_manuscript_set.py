@@ -10,6 +10,7 @@
 
 사용법: python plot_manuscript_set.py
 """
+import os
 from pathlib import Path
 
 import matplotlib.pyplot as plt
@@ -26,7 +27,7 @@ CORE_HANDLE = Line2D([], [], marker="o", ms=4, mfc="white", mec="#000000", mew=0
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
-FINAL = ROOT / "results" / "final_fab30_20261113"
+FINAL = ROOT / "results" / os.environ.get("PB4_FINAL_DIR", "final_fab30_fixedgrad_20261201")
 SNAP = FINAL / "snapshot_maps"
 RUN = FINAL / "reference_run"
 BIOME = FINAL / "tools" / "biome_native" / "biome_native_cells.csv"
