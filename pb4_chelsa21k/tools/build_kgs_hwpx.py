@@ -53,7 +53,7 @@ FIG_CAPTION = {  # (제목, [설명 줄], 출처)
         ["21, 15, 10, 5, 0 ka의 식생유형(표 3)과 두 모델의 식생유형이 같은 격자와 다른 격자. 흰 원은 Jang et al.(2011)과 Park et al.(2021)의 코어 지점이다."],
         None),
 }
-TABLE_SOURCE = {1: "자료: Jang et al.(2011), Park et al.(2021)", 2: "자료: Turek et al.(2023)", 4: "자료: Ni et al.(2010)"}
+TABLE_SOURCE = {1: "자료: Jang et al.(2011)", 2: "자료: Park et al.(2021)", 4: "자료: Ni et al.(2010)"}
 TABLE_CAPTION_FIX = {4: "화분 분류군의 PFT 그룹"}
 
 # 본문 속 식 (문자열 -> 수식 스크립트). 앞뒤 글자는 그대로 둔다.
