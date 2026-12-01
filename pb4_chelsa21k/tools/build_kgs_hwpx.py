@@ -31,21 +31,29 @@ C_CELL, C_SRC = "26", "43"
 C_FIGCAP, C_TABCAP, C_TABCAP2 = "42", "44", "45"
 
 FIG_FILES = {1: ("유역.png", 160), 2: ("기후.png", 150), 3: ("모델구성_원고.png", 150),
-             4: ("토성삼각도.png", 95), 5: ("평균시계열.png", 150), 6: ("토심_PFT7지도.png", 160)}
+             4: ("토성삼각도.png", 95), 5: ("평균시계열.png", 150), 6: ("고도지도.png", 160),
+             7: ("토심지도.png", 160), 8: ("식생유형비율.png", 160), 9: ("식생유형지도.png", 160)}
 FIG_CAPTION = {  # (제목, [설명 줄], 출처)
     1: ("모델 유역",
         ["(a) 고도와 20 m 간격 등고선, (b) D8 흐름 방향으로 계산한 기여면적. 검은 선은 유출구로 흘러드는 656개 격자(59.0 ha)의 경계, "
          "역삼각형은 유출구, A와 B는 Jang et al.(2011)과 Park et al.(2021)의 코어 지점이다."],
         "출처: FABDEM V1-2(Hawker et al., 2022)"),
     2: ("용늪 격자의 연평균기온과 연강수량", [], "출처: CHELSA-TraCE21k(Karger et al., 2023)"),
-    3: ("식생-토양-지형발달모델(VeSLEM)의 구성", [], None),
+    3: ("식생-토양-지형발달모델의 구성", [], None),
     4: ("FAO-UNESCO의 토성 구분", ["조립질, 중립질, 세립질은 BIOME4의 토성 등급 1, 2, 3에 해당한다."], "출처: FAO-UNESCO(1974)"),
     5: ("동적 지형 모델과 정적 지형 모델의 유역 평균 고도, 토심, NPP", ["(a) 평균 고도, (b) 평균 토심, (c) 평균 NPP"], None),
-    6: ("동적 지형 모델의 토심과 아한대 낙엽수(PFT7) 우점 격자",
-        ["(a) 0 ka 토심, (b) 3 ka의 아한대 낙엽수(PFT7) 우점 격자. A와 B는 Jang et al.(2011)과 Park et al.(2021)의 코어 지점이다."],
+    6: ("동적 지형 모델과 정적 지형 모델의 고도와 그 차이",
+        ["21, 15, 10, 5, 0 ka의 고도와 두 모델의 차이(동적 지형 모델 − 정적 지형 모델). 흰 원은 Jang et al.(2011)과 Park et al.(2021)의 코어 지점이다."],
+        None),
+    7: ("동적 지형 모델과 정적 지형 모델의 토심과 그 차이",
+        ["21, 15, 10, 5, 0 ka의 토심과 두 모델의 차이(동적 지형 모델 − 정적 지형 모델). 흰 원은 Jang et al.(2011)과 Park et al.(2021)의 코어 지점이다."],
+        None),
+    8: ("동적 지형 모델과 정적 지형 모델의 식생유형 면적 비율", ["BIOME4의 생물군계를 표 3의 식생유형으로 묶었다."], None),
+    9: ("동적 지형 모델과 정적 지형 모델의 식생유형과 두 모델의 비교",
+        ["21, 15, 10, 5, 0 ka의 식생유형(표 3)과 두 모델의 식생유형이 같은 격자와 다른 격자. 흰 원은 Jang et al.(2011)과 Park et al.(2021)의 코어 지점이다."],
         None),
 }
-TABLE_SOURCE = {1: "자료: Jang et al.(2011)", 2: "자료: Turek et al.(2023)", 4: "자료: Ni et al.(2010)"}
+TABLE_SOURCE = {1: "자료: Jang et al.(2011), Park et al.(2021)", 2: "자료: Turek et al.(2023)", 4: "자료: Ni et al.(2010)"}
 TABLE_CAPTION_FIX = {4: "화분 분류군의 PFT 그룹"}
 
 # 본문 속 식 (문자열 -> 수식 스크립트). 앞뒤 글자는 그대로 둔다.
@@ -313,10 +321,10 @@ AFFILS = [("서울대학교 지리학과 석사과정(",
            "Master Student, Department of Geography, Seoul National University), dntjdwo4990@snu.ac.kr"),
           ("서울대학교 지리학과 교수",
            "(Professor, Department of Geography, Seoul National University), biogeokim@snu.ac.kr")]
-ABSTRACT_KO = '고식생모델은 식물이 이용할 수 있는 수분량을 결정하는 토심을 고정된 입력으로 사용하여 지형발달에 따른 토심의 변화를 반영하지 못한다. 이에 본 연구에서는 BIOME4와 지형발달모델을 결합한 식생-토양-지형발달모델(VeSLEM)을 대암산 용늪의 소유역에 적용하였다. 지형과 토심이 변화하는 동적 지형 모델과 이를 고정한 정적 지형 모델을 21 ka부터 현재까지 모의한 결과, 동적 지형 모델에서는 곡지 축의 토심이 얇아졌으며, 이 얇은 토양에서 아한대 낙엽수가 우점하였다. Jang et al.(2011)의 화분대와 일치한 시점은 62개 중 정적 지형 모델 19개, 동적 지형 모델 62개였으며, Park et al.(2021)과의 정확도는 각각 0.536과 0.702였다. 이는 고식생 모의에서 토심의 변화를 고려할 필요가 있음을 의미한다.'
+ABSTRACT_KO = '고식생모델은 식물이 이용할 수 있는 수분량을 결정하는 토심을 고정된 입력으로 사용하여 지형발달에 따른 토심의 변화를 반영하지 못한다. 이에 본 연구에서는 BIOME4와 지형발달모델을 결합한 식생-토양-지형발달모델을 대암산 용늪의 소유역에 적용하였다. 지형과 토심이 변화하는 동적 지형 모델과 이를 고정한 정적 지형 모델을 21 ka부터 현재까지 모의한 결과, 동적 지형 모델에서는 곡지 축의 얇은 토양에서 아한대 낙엽수가 우점하였다. Jang et al.(2011)과 Park et al.(2021)의 고식생 기록과의 정확도는 정적 지형 모델이 0.306과 0.536, 동적 지형 모델이 1.000과 0.702였다. 이는 지형발달에 따른 토심의 분화가 기후만으로는 나타나지 않는 국지적인 식생 분포를 만들며, 고식생 모의에서 토심과 지형의 변화를 함께 고려해야 함을 의미한다.'
 KEYWORDS_KO = "식생-토양-지형발달모델, 고식생 모의, 토심, BIOME4, 대암산 용늪"
-ABSTRACT_EN = 'Palaeovegetation models use soil depth, which determines the water available to plants, as a fixed input and therefore cannot reflect changes in soil depth driven by landscape evolution. This study applied a Vegetation-Soil-Landscape Evolution Model (VeSLEM), which couples BIOME4 with a landscape evolution model, to a catchment of the Yongneup moor on Mt. Daeam, Gangwon Province, Korea. A dynamic landscape model, in which topography and soil depth evolve, and a static landscape model, in which both are fixed, were run from 21 ka to the present. In the dynamic model, soil thinned along the valley axes, and boreal deciduous trees dominated these thin soils. Of 62 time steps, the static and dynamic models matched the pollen zones of Jang et al. (2011) in 19 and 62, respectively, and their accuracies against plant functional type presence in the pollen record of Park et al. (2021) were 0.536 and 0.702. These results indicate that palaeovegetation simulation needs to consider changes in soil depth.'
-KEYWORDS_EN = ("Vegetation-Soil-Landscape Evolution Model, palaeovegetation simulation, soil depth, BIOME4, "
+ABSTRACT_EN = 'Palaeovegetation models use soil depth, which determines the water available to plants, as a fixed input and therefore cannot reflect changes in soil depth driven by landscape evolution. This study applied a vegetation-soil-landscape evolution model, which couples BIOME4 with a landscape evolution model, to a catchment of the Yongneup moor on Mt. Daeam, Gangwon Province, Korea. A dynamic landscape model, in which topography and soil depth evolve, and a static landscape model, in which both are fixed, were run from 21 ka to the present. In the dynamic model, soil thinned along the valley axes, and boreal deciduous trees dominated these thin soils. The accuracies of the static and dynamic models against the pollen records of Jang et al. (2011) and Park et al. (2021) were 0.306 and 0.536, and 1.000 and 0.702, respectively. These results indicate that soil differentiation driven by landscape evolution produces local vegetation patterns that climate alone does not, and that palaeovegetation simulation needs to consider changes in soil depth and topography together with climate.'
+KEYWORDS_EN = ("vegetation-soil-landscape evolution model, palaeovegetation simulation, soil depth, BIOME4, "
                "Yongneup moor")
 
 
