@@ -108,7 +108,14 @@ def main() -> None:
     ax.text(0.50, -0.135, "모래 (%)", ha="center", va="center")
     ax.text(1.12, 0.45, "미사 (%)", rotation=-60, ha="center", va="center")
     ax.text(*point(80, 7), "조립질", ha="center", va="center", zorder=6)
-    ax.text(*point(38, 16), "중립질", ha="center", va="center", zorder=6)
+    ax.text(*point(22, 10), "중립질", ha="center", va="center", zorder=6)
+    import csv
+    rows = list(csv.DictReader(open(OUT.parent / "inputs_reference" / "soilgrids2_texture_yongneup.csv", encoding="utf-8")))
+    for r in rows:
+        assert fao_class(float(r["sand_pct"]), float(r["silt_pct"]), float(r["clay_pct"])) == 2
+    pts = [point(float(r["sand_pct"]), float(r["clay_pct"])) for r in rows]
+    ax.scatter([p[0] for p in pts], [p[1] for p in pts], s=9, color="#000000", zorder=7, label="용늪(0-200 cm)")
+    ax.legend(loc="upper right", frameon=False, fontsize=7, handletextpad=0.3)
     ax.text(*point(25, 58), "세립질", ha="center", va="center", zorder=6)
     ts.save(fig, OUT, NAME)
 
