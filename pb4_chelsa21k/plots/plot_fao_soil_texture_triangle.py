@@ -110,12 +110,29 @@ def main() -> None:
     ax.text(*point(80, 7), "조립질", ha="center", va="center", zorder=6)
     ax.text(*point(22, 10), "중립질", ha="center", va="center", zorder=6)
     import csv
-    rows = list(csv.DictReader(open(OUT.parent / "inputs_reference" / "soilgrids2_texture_yongneup.csv", encoding="utf-8")))
+    from matplotlib.patches import Polygon as Poly
+    with open(OUT.parent / "inputs_reference" / "soilgrids2_texture_basin.csv", encoding="utf-8") as f:
+        rows = list(csv.DictReader(line for line in f if not line.startswith("#")))
     for r in rows:
-        assert fao_class(float(r["sand_pct"]), float(r["silt_pct"]), float(r["clay_pct"])) == 2
-    pts = [point(float(r["sand_pct"]), float(r["clay_pct"])) for r in rows]
-    ax.scatter([p[0] for p in pts], [p[1] for p in pts], s=9, color="#000000", zorder=7, label="용늪(0-200 cm)")
-    ax.legend(loc="upper right", frameon=False, fontsize=7, handletextpad=0.3)
+        assert fao_class(float(r["sand_pct"]), 100 - float(r["sand_pct"]) - float(r["clay_pct"]), float(r["clay_pct"])) == 2
+    pts = sorted({point(float(r["sand_pct"]), float(r["clay_pct"])) for r in rows})
+
+    def cross(o, a, b):
+        return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0])
+
+    lower, upper = [], []
+    for q in pts:
+        while len(lower) >= 2 and cross(lower[-2], lower[-1], q) <= 0:
+            lower.pop()
+        lower.append(q)
+    for q in reversed(pts):
+        while len(upper) >= 2 and cross(upper[-2], upper[-1], q) <= 0:
+            upper.pop()
+        upper.append(q)
+    hull = lower[:-1] + upper[:-1]
+    ax.add_patch(Poly(hull, closed=True, facecolor="#4d4d4d", edgecolor="#000000", lw=0.6, zorder=7,
+                      label="모델 유역(0-200 cm)"))
+    ax.legend(loc="upper right", frameon=False, fontsize=7, handletextpad=0.4)
     ax.text(*point(25, 58), "세립질", ha="center", va="center", zorder=6)
     ts.save(fig, OUT, NAME)
 
