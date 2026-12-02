@@ -23,7 +23,7 @@ cnt = pd.read_csv(E / "yongneup_park2021_ync_pollen_counts.csv", encoding="utf-8
 tmap = pd.read_csv(E / "pft_taxon_map_yongneup.csv", encoding="utf-8-sig")[["taxon_code", "pft_group"]]
 cnt = cnt.merge(tmap, on="taxon_code"); cnt["ka"] = cnt.age_cal_bp / 1000
 N = int(pd.read_csv(R / "model_static" / "pft_model_cells_per_output_time.csv", encoding="utf-8-sig").n_cells.max())
-MC = math.ceil(0.01 * N)
+MC = 1  # 모델 출현 기준: 유역에 1개 격자 이상
 model = {m: pd.read_csv(R / f"model_{m}" / "pft_validation_per_output_time.csv", encoding="utf-8-sig")
          .set_index(["ka_bp", "pft_group"]).model_cells for m in ("static", "dynamic")}
 

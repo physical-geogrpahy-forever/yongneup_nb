@@ -29,14 +29,15 @@ def evaluate(zones,rule,excl=0.0):
         out[m]=(ok,n)
     return out
 pct=lambda f:(lambda v:max(1,math.ceil(f*v)))
+ONE=lambda v:1  # 본 검증의 모델 출현 기준: 유역에 1개 격자 이상
 rows=[]
 def add(name,res):
     rows.append(dict(scenario=name,static=f'{res["static"][0]}/{res["static"][1]}',dynamic=f'{res["dynamic"][0]}/{res["dynamic"][1]}'))
-add('3대 활엽수림 (본 검증)',evaluate(BASE,pct(0.01)))
-add('3,400-1,300 혼효림, 이후 활엽수림 (Jang 고찰)',evaluate([(5.9,4.8,[1]),(4.8,3.4,[2]),(3.4,1.3,[2]),(1.2,0.4,[1]),(0.3,0,[2])],pct(0.01)))
-add('3대 혼효림',evaluate([(5.9,4.8,[1]),(4.8,3.4,[2]),(3.4,0.4,[2]),(0.3,0,[2])],pct(0.01)))
-add('3대 활엽수림 또는 혼효림',evaluate([(5.9,4.8,[1]),(4.8,3.4,[2]),(3.4,0.4,[1,2]),(0.3,0,[2])],pct(0.01)))
-for e in (0.1,0.2,0.3): add(f'경계 ±{e} kyr 제외',evaluate(BASE,pct(0.01),e))
+add('3대 활엽수림 (본 검증)',evaluate(BASE,ONE))
+add('3,400-1,300 혼효림, 이후 활엽수림 (Jang 고찰)',evaluate([(5.9,4.8,[1]),(4.8,3.4,[2]),(3.4,1.3,[2]),(1.2,0.4,[1]),(0.3,0,[2])],ONE))
+add('3대 혼효림',evaluate([(5.9,4.8,[1]),(4.8,3.4,[2]),(3.4,0.4,[2]),(0.3,0,[2])],ONE))
+add('3대 활엽수림 또는 혼효림',evaluate([(5.9,4.8,[1]),(4.8,3.4,[2]),(3.4,0.4,[1,2]),(0.3,0,[2])],ONE))
+for e in (0.1,0.2,0.3): add(f'경계 ±{e} kyr 제외',evaluate(BASE,ONE,e))
 for k in (1,3,5,7,10,15,20,21,22): add(f'출현 기준 {k}개 격자',evaluate(BASE,lambda v,k=k:k))
 for f in (0.01,0.02,0.03,0.04,0.05): add(f'출현 기준 {int(f*100)}%',evaluate(BASE,pct(f)))
 R=pd.DataFrame(rows); R.to_csv('jang_native_sensitivity.csv',index=False,encoding='utf-8-sig'); print(R.to_string(index=False))

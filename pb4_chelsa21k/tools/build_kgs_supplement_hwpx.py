@@ -321,9 +321,9 @@ AFFILS = [("서울대학교 지리학과 석사과정(",
            "Master Student, Department of Geography, Seoul National University), dntjdwo4990@snu.ac.kr"),
           ("서울대학교 지리학과 교수",
            "(Professor, Department of Geography, Seoul National University), biogeokim@snu.ac.kr")]
-ABSTRACT_KO = '고식생모델은 식물이 이용할 수 있는 수분량을 결정하는 토심을 고정된 입력으로 사용하여 지형발달에 따른 토심의 변화를 반영하지 못한다. 이에 본 연구에서는 BIOME4와 지형발달모델을 결합한 식생-토양-지형발달모델을 대암산 용늪의 소유역에 적용하였다. 지형과 토심이 변화하는 동적 지형 모델과 이를 고정한 정적 지형 모델을 21 ka부터 현재까지 모의한 결과, 동적 지형 모델에서는 곡지 축의 얇은 토양에서 아한대 낙엽수가 우점하였다. Jang et al.(2011)과 Park et al.(2021)의 고식생 기록과의 정확도는 정적 지형 모델이 0.306과 0.536, 동적 지형 모델이 1.000과 0.702였다. 이는 지형발달에 따른 토심의 분화가 기후만으로는 나타나지 않는 국지적인 식생 분포를 만들며, 고식생 모의에서 토심과 지형의 변화를 함께 고려해야 함을 의미한다.'
+ABSTRACT_KO = 'ㅇㅇ'
 KEYWORDS_KO = "식생-토양-지형발달모델, 고식생 모의, 토심, BIOME4, 대암산 용늪"
-ABSTRACT_EN = 'Palaeovegetation models use soil depth, which determines the water available to plants, as a fixed input and therefore cannot reflect changes in soil depth driven by landscape evolution. This study applied a vegetation-soil-landscape evolution model, which couples BIOME4 with a landscape evolution model, to a catchment of the Yongneup moor on Mt. Daeam, Gangwon Province, Korea. A dynamic landscape model, in which topography and soil depth evolve, and a static landscape model, in which both are fixed, were run from 21 ka to the present. In the dynamic model, soil thinned along the valley axes, and boreal deciduous trees dominated these thin soils. The accuracies of the static and dynamic models against the pollen records of Jang et al. (2011) and Park et al. (2021) were 0.306 and 0.536, and 1.000 and 0.702, respectively. These results indicate that soil differentiation driven by landscape evolution produces local vegetation patterns that climate alone does not, and that palaeovegetation simulation needs to consider changes in soil depth and topography together with climate.'
+ABSTRACT_EN = 'ㅇㅇ'
 KEYWORDS_EN = ("vegetation-soil-landscape evolution model, palaeovegetation simulation, soil depth, BIOME4, "
                "Yongneup moor")
 

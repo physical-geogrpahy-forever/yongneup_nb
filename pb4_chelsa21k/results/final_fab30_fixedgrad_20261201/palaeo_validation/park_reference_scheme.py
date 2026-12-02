@@ -78,7 +78,7 @@ def obs_pct(include_alnus: bool, scheme: str) -> pd.DataFrame:
 
 
 def score(p: pd.DataFrame, thr: dict, min_cells: int = None) -> dict:
-    min_cells = PCT(1) if min_cells is None else min_cells
+    min_cells = 1 if min_cells is None else min_cells
     out = {}
     for m, mc in model.items():
         tot = dict(TP=0, FP=0, FN=0, TN=0)
@@ -117,7 +117,7 @@ for rule, mc in [("1개 격자", 1)] + [(f"{k}%", PCT(k)) for k in (1, 2, 3, 4, 
         sens.append({"model_rule": rule, "pollen_rule": "0.5%", "model": m, **v})
 for thr in (0.5, 1, 2, 5, 10):
     for m, v in score(p, {g: thr for g in G}).items():
-        sens.append({"model_rule": "1%", "pollen_rule": f"{thr}%", "model": m, **v})
+        sens.append({"model_rule": "1개 격자", "pollen_rule": f"{thr}%", "model": m, **v})
 sens = pd.DataFrame(sens)
 sens.round(3).to_csv(HERE / f"park_reference_scheme_sensitivity{SUFFIX}.csv", index=False, encoding="utf-8-sig")
 print(sens[["model_rule", "pollen_rule", "model", "accuracy", "TSS", "BDE", "TBE", "GRS", "CON"]].round(3).to_string(index=False))

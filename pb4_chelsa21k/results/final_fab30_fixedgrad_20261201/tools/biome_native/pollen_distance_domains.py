@@ -93,7 +93,7 @@ def evaluate(B,w,thr,wP=None):
             for t in tl(a,b):
                 bb,oo=B['data'][(m,t)]; vn=np.array([native(x,y) for x,y in zip(bb,oo)]); veg=(vn!=4)&(w>0)
                 share=100*w[veg&(vn==exp)].sum()/w[veg].sum()
-                ok+=int(share>=thr)
+                ok+=int(share>0 if thr==0 else share>=thr)
         tot=dict(TP=0,FP=0,FN=0,TN=0)
         wp=w if wP is None else wP
         for t in obs.index:
@@ -101,7 +101,7 @@ def evaluate(B,w,thr,wP=None):
             gs=[groups(x,y) for x,y in zip(bb,oo)]
             for g in G:
                 mask=np.array([g in s for s in gs])
-                mp=100*wp[veg&mask].sum()/wp[veg].sum()>=thr; op=obs.loc[t,g]>=0.5
+                sh=100*wp[veg&mask].sum()/wp[veg].sum(); mp=(sh>0) if thr==0 else (sh>=thr); op=obs.loc[t,g]>=0.5
                 tot['TP' if (mp and op) else 'FP' if mp else 'FN' if op else 'TN']+=1
         se=tot['TP']/(tot['TP']+tot['FN']); sp=tot['TN']/(tot['TN']+tot['FP'])
         res[m]=(ok,round((tot['TP']+tot['TN'])/168,3),round(se+sp-1,3))
@@ -117,8 +117,8 @@ for name,P in [('59 ha',P59),('1 km²',P1k)]:
             Jwithin300=int((dj<=300).sum()),Jwithin400=int((dj<=400).sum()),Pwithin300=int((dp<=300).sum()),Pwithin400=int((dp<=400).sum())))
         for R in (100,200,300,400,500,700,1000,99999):
             wj=(dj<=R).astype(float); wp=(dp<=R).astype(float)
-            for thr in (1,2):
-                r=evaluate(B,wj,thr,wp); rows.append(dict(basin=name,reference=core,domain=('유역 전체' if R==99999 else f'코어 {R} m 이내'),cells_J=int(wj.sum()),cells_P=int(wp.sum()),threshold=f'{thr}%',
+            for thr in (0,1,2):
+                r=evaluate(B,wj,thr,wp); rows.append(dict(basin=name,reference=core,domain=('유역 전체' if R==99999 else f'코어 {R} m 이내'),cells_J=int(wj.sum()),cells_P=int(wp.sum()),threshold=('1개 격자' if thr==0 else f'{thr}%'),
                     static_jang=r['static'][0],dynamic_jang=r['dynamic'][0],static_park=r['static'][1],dynamic_park=r['dynamic'][1],static_TSS=r['static'][2],dynamic_TSS=r['dynamic'][2]))
         for pw in (1,2):
             wj=np.maximum(dj,50.0)**-pw; wp=np.maximum(dp,50.0)**-pw
