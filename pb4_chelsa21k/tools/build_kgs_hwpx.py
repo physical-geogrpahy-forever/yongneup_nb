@@ -64,24 +64,24 @@ INLINE = [
     ("w = gA^(1/2), g = 0.005", "w = gA ^{1/2} ,~ g = 0.005"),
     ("PΔt/cosθ", "P DELTA t / cos theta"),
     ("0.01Δx²/(2kd)", "0.01 DELTA x ^{2} / (2k _{d} )"),
-    ("10⁻⁶ m", "10 ^{-6} `{rm m}"),
+    ("10⁻⁶ m", "10 ^{-6} `\"m\""),
     ("ρr/ρs", "rho _{r} / rho _{s}"),
     ("θ−10과 θ−1500", None),  # 아래 변수 처리
 ]
 # 방법 절의 아래첨자 변수
 VARS = [
-    ("WHCtop", "{rm WHC} _{rm top}"), ("WHCbottom", "{rm WHC} _{rm bottom}"),
+    ("WHCtop", "\"WHC\" _{\"top\"}"), ("WHCbottom", "\"WHC\" _{\"bottom\"}"),
     ("θ−1500", "theta _{-1500}"), ("θ−10", "theta _{-10}"),
-    ("rtop", "r _{rm top}"), ("rbottom", "r _{rm bottom}"), ("r30", "r _{30}"),
+    ("rtop", "r _{\"top\"}"), ("rbottom", "r _{\"bottom\"}"), ("r30", "r _{30}"),
     ("W1", "W _{1}"), ("W2", "W _{2}"), ("Wr", "W _{r}"),
     ("P0", "P _{0}"), ("H0", "H _{0}"), ("Ec", "E _{c}"), ("Ef", "E _{f}"), ("bE", "b _{E}"),
-    ("EPPT", "E _{rm PPT}"), ("EBIO", "E _{rm BIO}"), ("AETm", "{rm AET} _{m}"),
-    ("Tm", "T _{m}"), ("Pm", "P _{m}"), ("cw", "c _{w}"), ("hBIO", "h _{rm BIO}"), ("fC", "f _{rm C}"),
+    ("EPPT", "E _{\"PPT\"}"), ("EBIO", "E _{\"BIO\"}"), ("AETm", "\"AET\" _{m}"),
+    ("Tm", "T _{m}"), ("Pm", "P _{m}"), ("cw", "c _{w}"), ("hBIO", "h _{\"BIO\"}"), ("fC", "f _{\"C\"}"),
     ("k̄d", "bar {k} _{d}"), ("H̄", "bar {H}"), ("kd", "k _{d}"), ("Sc", "S _{c}"),
     ("cE", "c _{E}"), ("cA", "c _{A}"), ("K0", "K _{0}"), ("dij", "d _{ij}"), ("Tc", "T _{c}"),
     ("Δx", "DELTA x"),
 ]
-GLOBAL_VARS = [("CO2", "{rm CO} _{2}")]
+GLOBAL_VARS = [("CO2", "\"CO\" _{2}")]
 ITALIC = r"et al\.|Quercus mongolica|Pinus densiflora|Betula ermanii|Abies|Pinus|Quercus"
 
 
