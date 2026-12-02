@@ -1,4 +1,4 @@
-"""용늪 유역(FABDEM 30 m)과 유출구, D8 기여면적.
+"""용늪 유역(FABDEM 30 m)과 유역 출구, D8 상부유역면적.
 
 results/final_fab30_20261113/tools/build_fabdem_basin_grid.py와 같은 절차를 따른다.
   1. FABDEM V1-2(EPSG:5187, 27.4 m)를 최종 모델 격자에 맞춘 30 m 격자로 쌍선형 보간
@@ -199,11 +199,11 @@ def main() -> None:
     cb.ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}"))
     cb.ax.minorticks_off()
     cb.outline.set_linewidth(0.6)
-    cb.set_label("기여면적 (ha)")
+    cb.set_label("상부유역면적 (ha)")
 
     for ax, letter in zip(axes, "ab"):
         ax.plot(ox, oy, marker="v", ms=6, color=ts.INK, ls="none", zorder=5)
-        ax.text(ox + 0.03, oy + 0.03, "유출구", ha="left", va="bottom", zorder=6, path_effects=halo)
+        ax.text(ox + 0.03, oy + 0.03, "유역 출구", ha="left", va="bottom", zorder=6, path_effects=halo)
         for lab, (x, y) in CORES.items():
             cx, cy = x / 1000.0, y / 1000.0
             ax.plot(cx, cy, marker="o", ms=5, mfc="white", mec=ts.INK, mew=0.9, ls="none", zorder=5)
