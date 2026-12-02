@@ -48,7 +48,7 @@ def score(p, thr=0.5):
             per[g] = "{TP}/{FP}/{FN}/{TN}".format(**d)
             for a in k: k[a] += d[a]
         se, sp = k["TP"] / (k["TP"] + k["FN"]), k["TN"] / (k["TN"] + k["FP"])
-        out[m] = dict(acc=round((k["TP"] + k["TN"]) / 168, 3), TSS=round(se + sp - 1, 3), BDE=per["BDE"], GRS=per["GRS"], TBE=per["TBE"])
+        out[m] = dict(rec=round(se, 3), n=f"{k['TP']}/{k['TP']+k['FN']}", acc=round((k["TP"] + k["TN"]) / 168, 3), TSS=round(se + sp - 1, 3), BDE=per["BDE"], GRS=per["GRS"], TBE=per["TBE"])
     return out
 
 

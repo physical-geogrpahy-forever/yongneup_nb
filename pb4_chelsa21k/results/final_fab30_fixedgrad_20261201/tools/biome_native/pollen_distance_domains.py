@@ -104,7 +104,7 @@ def evaluate(B,w,thr,wP=None):
                 sh=100*wp[veg&mask].sum()/wp[veg].sum(); mp=(sh>0) if thr==0 else (sh>=thr); op=obs.loc[t,g]>=0.5
                 tot['TP' if (mp and op) else 'FP' if mp else 'FN' if op else 'TN']+=1
         se=tot['TP']/(tot['TP']+tot['FN']); sp=tot['TN']/(tot['TN']+tot['FP'])
-        res[m]=(ok,round((tot['TP']+tot['TN'])/168,3),round(se+sp-1,3))
+        res[m]=(ok,round((tot['TP']+tot['TN'])/168,3),round(se+sp-1,3),round(se,3),f"{tot['TP']}/{tot['TP']+tot['FN']}")
     return res
 P59,P1k=sys.argv[1],sys.argv[2]
 geo=[];rows=[]
@@ -119,12 +119,12 @@ for name,P in [('59 ha',P59),('1 km²',P1k)]:
             wj=(dj<=R).astype(float); wp=(dp<=R).astype(float)
             for thr in (0,1,2):
                 r=evaluate(B,wj,thr,wp); rows.append(dict(basin=name,reference=core,domain=('유역 전체' if R==99999 else f'코어 {R} m 이내'),cells_J=int(wj.sum()),cells_P=int(wp.sum()),threshold=('1개 격자' if thr==0 else f'{thr}%'),
-                    static_jang=r['static'][0],dynamic_jang=r['dynamic'][0],static_park=r['static'][1],dynamic_park=r['dynamic'][1],static_TSS=r['static'][2],dynamic_TSS=r['dynamic'][2]))
+                    static_jang=r['static'][0],dynamic_jang=r['dynamic'][0],static_park=r['static'][1],dynamic_park=r['dynamic'][1],static_TSS=r['static'][2],dynamic_TSS=r['dynamic'][2],static_rec=r['static'][3],dynamic_rec=r['dynamic'][3],static_n=r['static'][4],dynamic_n=r['dynamic'][4]))
         for pw in (1,2):
             wj=np.maximum(dj,50.0)**-pw; wp=np.maximum(dp,50.0)**-pw
             for thr in (1,2):
                 r=evaluate(B,wj,thr,wp); rows.append(dict(basin=name,reference=core,domain=f'거리 가중 1/d^{pw}',cells_J=n,cells_P=n,threshold=f'{thr}%',
-                    static_jang=r['static'][0],dynamic_jang=r['dynamic'][0],static_park=r['static'][1],dynamic_park=r['dynamic'][1],static_TSS=r['static'][2],dynamic_TSS=r['dynamic'][2]))
+                    static_jang=r['static'][0],dynamic_jang=r['dynamic'][0],static_park=r['static'][1],dynamic_park=r['dynamic'][1],static_TSS=r['static'][2],dynamic_TSS=r['dynamic'][2],static_rec=r['static'][3],dynamic_rec=r['dynamic'][3],static_n=r['static'][4],dynamic_n=r['dynamic'][4]))
 GE=pd.DataFrame(geo); GE.to_csv(HERE/'basin_geometry_vs_core.csv',index=False,encoding='utf-8-sig'); print(GE.T.to_string())
 R=pd.DataFrame(rows); R.to_csv(HERE/'pollen_distance_domains.csv',index=False,encoding='utf-8-sig')
 print(R[R.reference!='이전 기준점'].to_string(index=False))
