@@ -5,7 +5,8 @@
   고도지도        동적, 정적 지형 모델과 그 차이 (21, 15, 10, 5, 0 ka)
   토심지도        같은 구성
   평균고도, 평균토심, 평균NPP   유역 평균 시계열
-  식생유형비율    BIOME4 생물군계를 표 3의 다섯 식생유형으로 묶은 면적 비율
+  식생유형비율    BIOME4 생물군계의 면적 비율 (생물군계를 묶지 않고 그대로 표시)
+  식생유형지도    생물군계 지도와 두 모델의 생물군계 비교
 모델 구성 다이어그램은 원고의 그림을 그대로 쓴다(manuscript_figs/모델구성_원고.png).
 
 사용법: python plot_manuscript_set.py
@@ -51,12 +52,16 @@ def _cr(lon, lat):
 CORES_CR = [_cr(128 + 7 / 60 + 30.2 / 3600, 38 + 12 / 60 + 57.4 / 3600),    # Jang et al.(2011)
             _cr(128 + 7 / 60 + 25.1 / 3600, 38 + 12 / 60 + 54.40 / 3600)]   # Park et al.(2021) YN-C
 
-VEG = [  # 표 3의 식생유형, PB4Studio 표준 보고서 색
-    ("침엽수림", "#2c7fb8", {5, 8, 10, 11}),
-    ("활엽수림", "#2ca02c", {1, 2, 3, 4}),
-    ("혼효림", "#addd8e", {6, 7, 9}),
-    ("초본 및 개방식생", "#fdbf6f", set(range(12, 27))),
-    ("무식생", "#bdbdbd", {0, 27, 28}),
+VEG = [  # 최종 실행에서 나타난 BIOME4 생물군계(코드). 이름은 BIOME4 원본 코드의 영문 이름을 옮김
+    ("상록 타이가/산지림", "#08306b", {10}),
+    ("냉량 침엽수림", "#4292c6", {8}),
+    ("낙엽 타이가/산지림", "#807dba", {11}),
+    ("한랭 혼효림", "#41b6c4", {9}),
+    ("냉량 혼효림", "#addd8e", {7}),
+    ("온대 낙엽수림", "#238b45", {4}),
+    ("사막", "#fdbf6f", {21}),
+    ("나지", "#d9d9d9", {27}),
+    ("기반암 노출 격자", "#737373", {0, -1}),   # 생물군계가 아님(BIOME4 미계산). 표에서는 0, 지도에서는 -1
 ]
 
 
@@ -189,20 +194,21 @@ def vegetation_ratio():
             v = s[s["biome"].isin(codes)].groupby("ka")["cells"].sum().reindex(ka, fill_value=0)
             ys.append(100 * v.values / tot.reindex(ka).values)
         ax.stackplot(ka, ys, colors=[c for _, c, _ in VEG], labels=[n for n, _, _ in VEG], lw=0)
+        left = 100 - np.sum(ys, axis=0)
+        assert np.abs(left).max() < 1e-6, f"{case}: 분류되지 않은 생물군계 {np.abs(left).max():.3f}%"
         ax.set_ylim(0, 100)
         ax.set_ylabel("면적 비율 (%)")
         ax.set_title(title, fontsize=8)
         x_axis(ax)
     axes[-1].set_xlabel(XLABEL)
     h, l = axes[0].get_legend_handles_labels()
-    fig.legend(h, l, loc="lower center", ncol=5, bbox_to_anchor=(0.5, -0.01))
-    fig.subplots_adjust(left=0.09, right=0.98, bottom=0.17, top=0.95, hspace=0.3)
+    fig.legend(h, l, loc="lower center", ncol=5, bbox_to_anchor=(0.5, -0.01), handlelength=1.2, columnspacing=1.2)
+    fig.subplots_adjust(left=0.09, right=0.98, bottom=0.22, top=0.95, hspace=0.3)
     ts.save(fig, OUT, "식생유형비율")
 
 
 def _veg_class(b):
     out = np.full(b.shape, np.nan)
-    out[b == -1] = 4  # 기반암 노출
     for i, (_, _, codes) in enumerate(VEG):
         out[np.isin(b, list(codes))] = i
     return out
@@ -218,7 +224,7 @@ def vegetation_maps():
     r = np.where(land.any(1))[0]
     c = np.where(land.any(0))[0]
     vc = ListedColormap([col for _, col, _ in VEG]); vc.set_bad("white")
-    vn = BoundaryNorm(np.arange(-0.5, 5), 5)
+    vn = BoundaryNorm(np.arange(-0.5, len(VEG)), len(VEG))
     ac = ListedColormap(["#e31a1c", "#d9d9d9"]); ac.set_bad("white")
     an = BoundaryNorm([-0.5, 0.5, 1.5], 2)
     fig = plt.figure(figsize=(ts.WIDTH, 0.66 * ts.WIDTH))
@@ -232,9 +238,10 @@ def vegetation_maps():
                 ax.set_title(f"{k} ka", fontsize=8)
             if j == 0:
                 ax.set_ylabel(rl, fontsize=8)
-    v = [Patch(facecolor=col, label=n) for n, col, _ in VEG]
+    shown = set(np.unique(np.concatenate([x[np.isfinite(x)] for x in dyn + sta])).astype(int))
+    v = [Patch(facecolor=col, label=n) for i, (n, col, _) in enumerate(VEG) if i in shown]   # 지도에 나타난 생물군계만
     e = [Patch(facecolor="#d9d9d9", label="두 모델 같음"), Patch(facecolor="#e31a1c", label="두 모델 다름"), CORE_HANDLE]
-    fig.legend(handles=v, loc="lower center", ncol=5, bbox_to_anchor=(0.5, 0.045), handlelength=1.2, columnspacing=1.2)
+    fig.legend(handles=v, loc="lower center", ncol=len(v), bbox_to_anchor=(0.5, 0.045), handlelength=1.2, columnspacing=1.2)
     fig.legend(handles=e, loc="lower center", ncol=3, bbox_to_anchor=(0.5, 0.0), handlelength=1.2, columnspacing=1.2)
     ts.save(fig, OUT, "식생유형지도")
 
