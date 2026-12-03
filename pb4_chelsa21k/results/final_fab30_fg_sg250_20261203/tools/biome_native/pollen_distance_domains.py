@@ -25,9 +25,10 @@ def groups(b,o):
     if b==9 and o==7: return {'BDE','CON'}
     return DEF.get(b,set())
 def native(b,o):
-    if b in (5,8,10,11): return 0
-    if b in (1,2,3,4): return 1
-    if b in (6,7,9): return 2
+    # Jang et al.(2011) 대응 생물군계: 1 온대 낙엽활엽림(4), 2 냉량 혼효림(7), 0 그 밖의 산림 생물군계, 3 그 밖의 식생, 4 무식생
+    if b==4: return 1
+    if b==7: return 2
+    if b in (1,2,3,5,6,8,9,10,11): return 0
     if b==21: return 3 if o>0 else 4
     if b in (27,28) or b<0: return 4
     return 3
@@ -83,7 +84,7 @@ def load(P):
             data[(m,t)]=(b,o)
     return dict(z=z[land],dist=dist,dJ=dJ,dP=dP,inside=inside,data=data,up=upstream_area(z,ci,cj),core_rc=(ci,cj))
 def tl(a,b): return [round(x,1) for x in np.arange(b,a+1e-9,0.1)]
-ZONES=[(5.9,4.8,1),(4.8,3.4,2),(3.4,0.4,1),(0.3,0.0,2)]
+ZONES=[(5.9,4.8,[1,2]),(4.8,3.4,[2]),(3.4,0.4,[1,2]),(0.3,0.0,[2])]
 def evaluate(B,w,thr,wP=None):
     """w: 격자 가중치(0이면 제외). thr: 가중 비율 기준(%). 반환 Jang 맞은 수, Park 정확도와 TSS"""
     res={}
@@ -92,8 +93,8 @@ def evaluate(B,w,thr,wP=None):
         for a,b,exp in ZONES:
             for t in tl(a,b):
                 bb,oo=B['data'][(m,t)]; vn=np.array([native(x,y) for x,y in zip(bb,oo)]); veg=(vn!=4)&(w>0)
-                share=100*w[veg&(vn==exp)].sum()/w[veg].sum()
-                ok+=int(share>0 if thr==0 else share>=thr)
+                shares=[100*w[veg&(vn==e)].sum()/w[veg].sum() for e in exp]
+                ok+=int(all((s>0 if thr==0 else s>=thr) for s in shares))
         tot=dict(TP=0,FP=0,FN=0,TN=0)
         wp=w if wP is None else wP
         for t in obs.index:

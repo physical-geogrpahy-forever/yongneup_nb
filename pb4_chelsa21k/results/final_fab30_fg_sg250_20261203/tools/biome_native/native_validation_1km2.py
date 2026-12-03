@@ -19,9 +19,10 @@ for m in ['model_static','model_dynamic']:
     chk[m]=d
 print('cells',N,json.dumps(chk))
 def native(b,o):
-    if b in (5,8,10,11): return 0
-    if b in (1,2,3,4): return 1
-    if b in (6,7,9): return 2
+    # Jang et al.(2011) 대응 생물군계: 1 온대 낙엽활엽림(4), 2 냉량 혼효림(7), 0 그 밖의 산림 생물군계, 3 그 밖의 식생, 4 무식생
+    if b==4: return 1
+    if b==7: return 2
+    if b in (1,2,3,5,6,8,9,10,11): return 0
     if b==21: return 3 if o>0 else 4
     if b in (27,28) or b<0 or not np.isfinite(b): return 4
     return 3
@@ -45,7 +46,7 @@ for m in ['static','dynamic']:
 pd.DataFrame(share).fillna(0).to_csv(HERE/'biome_native_cells_1km2.csv',index=False)
 # Jang
 def tl(a,b): return [round(x,1) for x in np.arange(b,a+1e-9,0.1)]
-BASE=[(5.9,4.8,[1]),(4.8,3.4,[2]),(3.4,0.4,[1]),(0.3,0.0,[2])]
+BASE=[(5.9,4.8,[1,2]),(4.8,3.4,[2]),(3.4,0.4,[1,2]),(0.3,0.0,[2])]
 def ev(zones,rule,excl=0):
     r={}
     for m in ['static','dynamic']:
@@ -53,15 +54,12 @@ def ev(zones,rule,excl=0):
         for a,b,exp in zones:
             for t in tl(a,b):
                 if excl and min(abs(t-x) for x in [5.9,4.8,3.4,0.39])<=excl+1e-9: continue
-                c=cnt[(m,t)]; need=rule(c['valid']); n+=1; ok+=int(any(c[e]>=need for e in exp))
+                c=cnt[(m,t)]; need=rule(c['valid']); n+=1; ok+=int(all(c[e]>=need for e in exp))
         r[m]=f'{ok}/{n}'
     return r
 pct=lambda f:(lambda v:max(1,math.ceil(f*v)))
 rows=[]
 add=lambda s,r: rows.append(dict(scenario=s,**r))
-add('3대 활엽수림 (본 검증)',ev(BASE,pct(0.01)))
-add('3,400-1,300 혼효림, 이후 활엽수림',ev([(5.9,4.8,[1]),(4.8,3.4,[2]),(3.4,1.3,[2]),(1.2,0.4,[1]),(0.3,0,[2])],pct(0.01)))
-add('3대 혼효림',ev([(5.9,4.8,[1]),(4.8,3.4,[2]),(3.4,0.4,[2]),(0.3,0,[2])],pct(0.01)))
 for e in (0.1,0.2,0.3): add(f'경계 ±{e} kyr 제외',ev(BASE,pct(0.01),e))
 add('출현 기준 1개 격자',ev(BASE,lambda v:1))
 for f in (0.01,0.02,0.03,0.04,0.05): add(f'출현 기준 {int(f*100)}%',ev(BASE,pct(f)))
@@ -81,4 +79,4 @@ for f in (1,0.01,0.02,0.03,0.04,0.05):
         se=tot['TP']/(tot['TP']+tot['FN']); sp=tot['TN']/(tot['TN']+tot['FP'])
         pr.append(dict(model_rule='1개 격자' if f==1 else f'{int(f*100)}%',model=m,accuracy=round((tot['TP']+tot['TN'])/168,3),TSS=round(se+sp-1,3),**per))
 PR=pd.DataFrame(pr); PR.to_csv(HERE/'park_native_1km2.csv',index=False,encoding='utf-8-sig'); print(PR.to_string(index=False))
-z=[cnt[('dynamic',t)][1] for t in tl(3.4,0.4)]; print('3대 동적 활엽수림 격자',min(z),max(z),'유효 격자',cnt[('dynamic',1.0)]['valid'])
+z=[cnt[('dynamic',t)][1] for t in tl(3.4,0.4)]; print('화분대 III 동적 온대 낙엽활엽림 격자',min(z),max(z),'유효 격자',cnt[('dynamic',1.0)]['valid'])
