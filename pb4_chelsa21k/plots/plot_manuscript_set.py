@@ -65,6 +65,16 @@ VEG = [  # 최종 실행에서 나타난 BIOME4 생물군계(코드). 이름은 
 ]
 
 
+VEG_EN = {"상록 타이가/산지림": "evergreen taiga/montane forest", "냉온대 침엽수림": "cool conifer forest",
+          "낙엽 타이가/산지림": "deciduous taiga/montane forest", "아한대 혼효림": "cold mixed forest",
+          "냉온대 혼효림": "cool mixed forest", "온대 낙엽수림": "temperate deciduous forest",
+          "건조 관목림": "desert", "나지": "barren", "기반암 노출 격자": "bare bedrock"}
+
+
+def veg_label(n):
+    return f"{n} ({VEG_EN[n]})"
+
+
 def x_axis(ax):
     ax.set_xlim(21, 0)
     ax.set_xticks(np.arange(21, -0.1, -3))
@@ -193,7 +203,7 @@ def vegetation_ratio():
         for _, _, codes in VEG:
             v = s[s["biome"].isin(codes)].groupby("ka")["cells"].sum().reindex(ka, fill_value=0)
             ys.append(100 * v.values / tot.reindex(ka).values)
-        ax.stackplot(ka, ys, colors=[c for _, c, _ in VEG], labels=[n for n, _, _ in VEG], lw=0)
+        ax.stackplot(ka, ys, colors=[c for _, c, _ in VEG], labels=[veg_label(n) for n, _, _ in VEG], lw=0)
         left = 100 - np.sum(ys, axis=0)
         assert np.abs(left).max() < 1e-6, f"{case}: 분류되지 않은 생물군계 {np.abs(left).max():.3f}%"
         ax.set_ylim(0, 100)
@@ -202,8 +212,8 @@ def vegetation_ratio():
         x_axis(ax)
     axes[-1].set_xlabel(XLABEL)
     h, l = axes[0].get_legend_handles_labels()
-    fig.legend(h, l, loc="lower center", ncol=5, bbox_to_anchor=(0.5, -0.01), handlelength=1.2, columnspacing=1.2)
-    fig.subplots_adjust(left=0.09, right=0.98, bottom=0.22, top=0.95, hspace=0.3)
+    fig.legend(h, l, loc="lower center", ncol=3, bbox_to_anchor=(0.5, -0.01), handlelength=1.0, columnspacing=0.8, fontsize=7)
+    fig.subplots_adjust(left=0.09, right=0.98, bottom=0.25, top=0.95, hspace=0.3)
     ts.save(fig, OUT, "식생유형비율")
 
 
@@ -228,7 +238,7 @@ def vegetation_maps():
     ac = ListedColormap(["#e31a1c", "#d9d9d9"]); ac.set_bad("white")
     an = BoundaryNorm([-0.5, 0.5, 1.5], 2)
     fig = plt.figure(figsize=(ts.WIDTH, 0.66 * ts.WIDTH))
-    gs = fig.add_gridspec(3, 5, left=0.06, right=0.99, bottom=0.15, top=0.94, wspace=0.06, hspace=0.18)
+    gs = fig.add_gridspec(3, 5, left=0.06, right=0.99, bottom=0.2, top=0.94, wspace=0.06, hspace=0.18)
     for i, (arrs, rl, cm, nm) in enumerate(((dyn, DYN_L, vc, vn), (sta, STA_L, vc, vn), (agree, "두 모델 비교", ac, an))):
         for j, (k, a) in enumerate(zip(AGES, arrs)):
             ax = fig.add_subplot(gs[i, j])
@@ -239,9 +249,9 @@ def vegetation_maps():
             if j == 0:
                 ax.set_ylabel(rl, fontsize=8)
     shown = set(np.unique(np.concatenate([x[np.isfinite(x)] for x in dyn + sta])).astype(int))
-    v = [Patch(facecolor=col, label=n) for i, (n, col, _) in enumerate(VEG) if i in shown]   # 지도에 나타난 생물군계만
+    v = [Patch(facecolor=col, label=veg_label(n)) for i, (n, col, _) in enumerate(VEG) if i in shown]   # 지도에 나타난 생물군계만
     e = [Patch(facecolor="#d9d9d9", label="두 모델 같음"), Patch(facecolor="#e31a1c", label="두 모델 다름"), CORE_HANDLE]
-    fig.legend(handles=v, loc="lower center", ncol=len(v), bbox_to_anchor=(0.5, 0.045), handlelength=1.2, columnspacing=1.2)
+    fig.legend(handles=v, loc="lower center", ncol=3, bbox_to_anchor=(0.5, 0.045), handlelength=1.0, columnspacing=0.8, fontsize=7)
     fig.legend(handles=e, loc="lower center", ncol=3, bbox_to_anchor=(0.5, 0.0), handlelength=1.2, columnspacing=1.2)
     ts.save(fig, OUT, "식생유형지도")
 
@@ -277,7 +287,7 @@ def validation():
 def series3():
     """원고 그림 5: 유역 평균 (a) 고도, (b) 토심, (c) NPP."""
     panels = (("mean_elevation_m", "평균 고도 (m)"), ("mean_soil_depth_m", "평균 토심 (m)"),
-              ("mean_npp", "평균 NPP (gC/m²/yr)"))
+              ("mean_npp", "순일차생산량 (gC/m²/yr)"))
     fig, axes = plt.subplots(3, 1, figsize=(ts.WIDTH, 0.8 * ts.WIDTH), sharex=True, constrained_layout=True)
     for ax, (col, ylabel), letter in zip(axes, panels, "abc"):
         for case, c, lab, z in (("model_dynamic", DYN_C, DYN_L, 3), ("model_static", STA_C, STA_L, 2)):
