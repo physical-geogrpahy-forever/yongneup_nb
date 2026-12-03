@@ -1,6 +1,7 @@
 """동적 지형 모델의 0 ka 토심 분포와 3 ka의 PFT7 우점 격자, 두 코어 위치."""
 from pathlib import Path
 
+import os
 import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.colors import ListedColormap
@@ -9,7 +10,7 @@ from pyproj import Transformer
 import thesis_style as ts
 
 ROOT = Path(__file__).resolve().parents[1]
-CUBE = ROOT / "results" / "final_fab30_fixedgrad_20261201" / "FINAL_STATE_CUBE.npz"
+CUBE = ROOT / "results" / os.environ.get("PB4_FINAL_DIR", "final_fab30_fg_sg250_20261203") / "FINAL_STATE_CUBE.npz"
 OUT_DIR = Path(__file__).resolve().parent
 STEM = "fig_soil_pft7_maps"
 
@@ -45,7 +46,7 @@ def main() -> None:
     ax = axes[0]
     # 색 범위는 토심지도(plot_manuscript_set.py)와 같게: 21-0 ka 다섯 시점 두 모델의 99백분위
     import rasterio
-    snap = ROOT / "results" / "final_fab30_fixedgrad_20261201" / "snapshot_maps"
+    snap = ROOT / "results" / os.environ.get("PB4_FINAL_DIR", "final_fab30_fg_sg250_20261203") / "snapshot_maps"
     vals = []
     for case in ("model_dynamic", "model_static"):
         for k in (21, 15, 10, 5, 0):

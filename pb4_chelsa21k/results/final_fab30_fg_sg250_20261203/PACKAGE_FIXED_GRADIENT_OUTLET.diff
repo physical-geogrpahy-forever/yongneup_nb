@@ -1,0 +1,51 @@
+--- /tmp/fg/pelletier_geomorph.orig.py	2026-12-01 17:11:42.943830618 +0900
++++ /tmp/fg/pg_new.py	2026-12-01 17:35:25.649650352 +0900
+@@ -27,6 +27,9 @@
+ from __future__ import annotations
+ 
+ import heapq
++import os
++
++_FG_S0 = {}
+ from dataclasses import dataclass
+ from typing import Dict, List, Optional, Tuple
+ 
+@@ -1102,6 +1105,38 @@
+         b_new = np.where(fixed_baselevel_mask, b, b_new)
+         z_new = np.where(fixed_baselevel_mask, z_state, z_new)
+ 
++    # 고정 경사 유출구 경계 (환경변수 PB4_OUTLET_FIXED_GRADIENT = S0).
++    # 유출구 고도를 상류 주 하도 격자(기여면적이 가장 큰 인접 육지 격자)의
++    # 새 고도에서 S0 x 거리만큼 낮은 값으로 둔다. 레골리스 두께는 그대로 두고
++    # 기반암 고도를 맞춘다. 내부 격자의 과정률은 바꾸지 않는다.
++    _fg = os.environ.get("PB4_OUTLET_FIXED_GRADIENT", "").strip()
++    if _fg and np.any(fixed_baselevel_mask):
++        s0_env = _fg
++        nrows_, ncols_ = land.shape
++        for r, c in np.argwhere(fixed_baselevel_mask):
++            best = None
++            for dr in (-1, 0, 1):
++                for dc in (-1, 0, 1):
++                    if dr == 0 and dc == 0:
++                        continue
++                    rr, cc = int(r + dr), int(c + dc)
++                    if 0 <= rr < nrows_ and 0 <= cc < ncols_ and land[rr, cc] and not fixed_baselevel_mask[rr, cc]:
++                        a_nb = float(area_m2[rr, cc]) if np.isfinite(area_m2[rr, cc]) else -1.0
++                        if best is None or a_nb > best[0]:
++                            best = (a_nb, rr, cc, float(dx_m) * float(np.hypot(dr, dc)))
++            if best is None:
++                continue
++            key = (int(r), int(c))
++            if s0_env.lower() == "auto":
++                if key not in _FG_S0:
++                    _FG_S0[key] = (float(z_state[best[1], best[2]]) - float(z_state[r, c])) / best[3]
++                s0 = _FG_S0[key]
++            else:
++                s0 = float(s0_env)
++            z_out = float(z_new[best[1], best[2]]) - s0 * best[3]
++            z_new[r, c] = z_out
++            b_new[r, c] = z_out - float(h_new[r, c])
++
+     # 이전 버전의 ``max_abs_dz_per_step_m`` 사후축소는 제거했다. 그 방식은
+     # 물리적 1 kyr를 진행한 뒤 모든 과정량을 임의로 줄여 모의시간과 과정률을
+     # 불일치시켰다. 이제는 runner에서 시간간격 자체를 줄여 다시 계산한다.

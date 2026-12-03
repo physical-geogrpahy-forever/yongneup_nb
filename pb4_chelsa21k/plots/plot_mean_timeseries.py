@@ -1,6 +1,7 @@
 """유역 평균 고도, 토심, NPP의 시간 변화 (동적, 정적 지형 모델, 59.0 ha 유역)."""
 from pathlib import Path
 
+import os
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
@@ -8,7 +9,7 @@ import pandas as pd
 import thesis_style as ts
 
 ROOT = Path(__file__).resolve().parents[1]
-RUN = ROOT / "results" / "final_fab30_fixedgrad_20261201" / "reference_run"
+RUN = ROOT / "results" / os.environ.get("PB4_FINAL_DIR", "final_fab30_fg_sg250_20261203") / "reference_run"
 OUT_DIR = Path(__file__).resolve().parent
 STEM = "fig_mean_timeseries"
 

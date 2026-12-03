@@ -1,0 +1,14 @@
+{
+ "source": "https://files.isric.org/soilgrids/former/2017-03-10/data/BDRICM_M_250m_ll.tif",
+ "method": "HTTP range read of strips r0..r1, cols c0..c1 (uint8, DEFLATE, cm)",
+ "r0": 21964,
+ "r1": 21987,
+ "c0": 147885,
+ "c1": 147910,
+ "pixel_deg": 0.0020833330000009018,
+ "origin": [
+  -180.0,
+  83.99916720600001
+ ],
+ "retrieved": "2026-12-03"
+}
