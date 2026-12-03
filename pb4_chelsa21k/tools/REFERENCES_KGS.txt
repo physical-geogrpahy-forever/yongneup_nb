@@ -112,6 +112,7 @@ Srivastava, A., Yetemen, O., Saco, P. M., Rodriguez, J. F., Kumari, N. and Chun,
 Srivastava, A., Yetemen, O., Rodriguez, J. F., Kumari, N. and Saco, P. M., 2024, The imprint of coevolving semi-arid landscapes, soil, and vegetation on soil moisture and vegetation variability, *CATENA*, 242, 108125.
 Sugita, S., 1994, Pollen representation of vegetation in Quaternary sediments: theory and method in patchy vegetation, *Journal of Ecology*, 82, 881-897.
 Sugita, S., 2007, Theory of quantitative reconstruction of vegetation II: all you need is LOVE, *The Holocene*, 17(2), 243-257.
+Takahara, H., Sugita, S., Harrison, S. P., Miyoshi, N., Morita, Y. and Uchiyama, T., 2000, Pollen-based reconstructions of Japanese biomes at 0, 6000 and 18,000 14C yr BP, *Journal of Biogeography*, 27(3), 665-683.
 Temme, A. J. A. M., Schoorl, J. M., Claessens, L. and Veldkamp, A., 2022, Quantitative modeling of landscape evolution, in Shroder, J. F. (ed.), *Treatise on Geomorphology*, 2nd Edition, Elsevier, Amsterdam, 162-183.
 Texier, D., de Noblet, N., Harrison, S. P., Haxeltine, A., Jolly, D., Joussaume, S., Laarif, F., Prentice, I. C. and Tarasov, P., 1997, Quantifying the role of biosphere-atmosphere feedbacks in climate change: coupled model simulations for 6000 years BP and comparison with palaeodata for northern Eurasia and northern Africa, *Climate Dynamics*, 13(12), 865-882.
 Tucker, G. E. and Bras, R. L., 2000, A stochastic approach to modeling the role of rainfall variability in drainage basin evolution, *Water Resources Research*, 36(7), 1953-1964.

@@ -1,0 +1,9 @@
+﻿case,TBD,BDE,CON,TBE,GRS,DWD,TUS
+"Ni et al.(2010), 본 검증","Pla,Car,Ace,QueL,Fra,Jug,Til,Cas,Ulm,Cel,Fag,Cor,Mor,Carya,Rhu,Lon,Sam,Ros,Euo,Rha,Myr,Bet,Sal","Bet,Sal","Pin,Abi,Pic,Tsu,Cup","QueC,Ile,Bux,Cam,Euo,Rha,Myr","Poa,Poa37",Eph,
+"Ni et al.(2010), 이름 대응 규칙 적용","Pla,Car,Euo,Ace,QueL,Fra,Jug,Til,Cas,Ulm,Cel,Fag,Bet,Sal,Cor,Mor,Lon,Myr,Carya,Sam,Rha,Ros,Rhu,Lam","Bet,Sal","Pin,Abi,Pic,Tsu,Cup","Euo,QueC,Fra,Ile,Cam,Myr,Rha,Gal","Poa,Poa37",Eph,
+"Ni et al.(2010), 이름 대응 규칙 적용, 건조 관목에 Desert 관목 PFT 모두 대응","Pla,Car,Euo,Ace,QueL,Fra,Jug,Til,Cas,Ulm,Cel,Fag,Bet,Sal,Cor,Mor,Lon,Myr,Carya,Sam,Rha,Ros,Rhu,Lam","Bet,Sal","Pin,Abi,Pic,Tsu,Cup","Euo,QueC,Fra,Ile,Cam,Myr,Rha,Gal","Poa,Poa37","Eph,Rha,Art,Ast,AstC,Eup,Gal,Bra",
+"Ni et al.(2010), 이름 대응 규칙 적용, 극지 관목 포함","Pla,Car,Euo,Ace,QueL,Fra,Jug,Til,Cas,Ulm,Cel,Fag,Bet,Sal,Cor,Mor,Lon,Myr,Carya,Sam,Rha,Ros,Rhu,Lam","Bet,Sal","Pin,Abi,Pic,Tsu,Cup","Euo,QueC,Fra,Ile,Cam,Myr,Rha,Gal","Poa,Poa37",Eph,"Eri,Bet,Sal,Vib,Ros"
+Takahara et al.(2000),"Pla,Car,Euo,Ace,QueL,Fra,Jug,Til,Cas,Ulm,Ile,Cel,Vit,Fag,Bet,Sal,Cor,Myr,Vib,Ros,Rhu","Bet,Sal","Pin,Abi,Pic,Tsu,Cup","QueC,Ile,Cam,Myr","Poa,Poa37",,
+"Takahara et al.(2000), 극지 관목 포함","Pla,Car,Euo,Ace,QueL,Fra,Jug,Til,Cas,Ulm,Ile,Cel,Vit,Fag,Bet,Sal,Cor,Myr,Vib,Ros,Rhu","Bet,Sal","Pin,Abi,Pic,Tsu,Cup","QueC,Ile,Cam,Myr","Poa,Poa37",,"Bet,Sal"
+Prentice et al.(1996),"Car,Ace,QueL,Fra,Jug,Til,Cas,Ulm,Vit,Fag,Sal,Cor","Bet,Sal","Pin,Abi,Pic","QueC,Ile,Bux","Poa,Poa37",Eph,
+"Prentice et al.(1996), 극지 관목 포함","Car,Ace,QueL,Fra,Jug,Til,Cas,Ulm,Vit,Fag,Sal,Cor","Bet,Sal","Pin,Abi,Pic","QueC,Ile,Bux","Poa,Poa37",Eph,"Bet,Sal"

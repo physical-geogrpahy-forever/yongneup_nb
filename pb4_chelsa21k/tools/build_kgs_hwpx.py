@@ -463,8 +463,14 @@ def main():
     s1 = doc.sections[1].paragraphs
     for p in list(s1)[1:]:
         p.remove()
+    mdtext = MD.read_text(encoding="utf-8")
     for line in REFS.read_text(encoding="utf-8").split("\n"):
         if not line.strip():
+            continue
+        # 본문에 인용되지 않은 문헌(부록에만 인용된 문헌 등)은 넣지 않는다
+        au = line.split(",")[0].split("·")[0].split()[0]
+        yr = re.search(r", (\d{4})", line).group(1)
+        if not re.search(re.escape(au) + r".{0,40}?" + yr, mdtext, re.S):
             continue
         ko = bool(re.match(r"[가-힣\u4e00-\u9fff]", line))
         p = doc.add_paragraph("", section=1, para_pr_id_ref=P_REF_KO if ko else P_REF_EN, include_run=False)

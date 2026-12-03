@@ -14,7 +14,7 @@
 화분합: Park의 목본(A)+초본(B). 습원 국지 분류군(오리나무속: Jang et al., 2011; 산형과, 오이풀속:
   Jang et al., 2011, Park et al., 2021)과 수생, 사초과, 포자(Ni et al., 2010)는 뺀다. 터리풀속은 제외 근거가
   없어 화분합에 넣는다. 오리나무속을 넣은 경우와 모델, 화분 기준을 바꾼 경우를 민감도로 계산한다.
-모델: 유역 식생 격자의 1%(7격자) 이상. CON은 생육 가능(potential), 나머지는 우점 PFT(optpft).
+모델: 유역 식생 격자 1개 이상(민감도로 1-5%). CON은 생육 가능(potential), 나머지는 우점 PFT(optpft).
 사용법: python park_reference_scheme.py <패키지 embedded_data 폴더> [모의 결과 폴더(기본 ../reference_run)] [출력 접미사]
 """
 import sys

@@ -239,7 +239,7 @@ def build_table(doc, n, caption, rows, source):
     ncol = len(rows[0])
     nrow = len(rows) + (1 if source else 0)
     total = 48000
-    w = [max(text_width(r[c]) for r in rows) for c in range(ncol)]
+    w = [max(max(text_width(s) for s in r[c].split("<br>")) for r in rows) for c in range(ncol)]
     w = [min(max(x, 6), 60) for x in w]
     widths = [int(total * x / sum(w)) for x in w]
     widths[-1] = total - sum(widths[:-1])
@@ -279,7 +279,7 @@ def build_table(doc, n, caption, rows, source):
             tc.set("borderFillIDRef", bf)
             tc.find(f"{HP}cellSz").set("width", str(widths[ci]))
             txt = rows[ri][ci]
-            left = ri > 0 and text_width(txt) > 24
+            left = ri > 0 and ("<br>" in txt or text_width(txt) > 24)
             _cell_text(tc, txt, P_CELL_L if left else P_CELL_C, C_CELL)
     return par
 
@@ -291,9 +291,17 @@ def _cell_text(tc, text, ppr, cpr):
         p.remove(r)
     for ls in p.findall(f"{HP}linesegarray"):
         p.remove(ls)
+    parts = text.split("<br>")
     r = etree.SubElement(p, f"{HP}run", charPrIDRef=cpr)
     t = etree.SubElement(r, f"{HP}t")
-    t.text = text
+    t.text = parts[0]
+    prev = p
+    for part in parts[1:]:
+        # 표 칸 안의 줄바꿈: 같은 모양의 문단을 하나 더 만든다
+        q = copy.deepcopy(p)
+        q.find(f"{HP}run/{HP}t").text = part
+        prev.addnext(q)
+        prev = q
     tc.find(f"{HP}subList").set("vertAlign", "CENTER")
 
 
