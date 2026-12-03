@@ -193,11 +193,15 @@ def map_board(var, name, cmap, label, dlabel, vmin=None, arrays=None):
 
 
 def vegetation_ratio():
-    """원고 그림 8: (a) 동적 지형 모델, (b) (a)에서 냉온대 혼효림, 냉온대 침엽수림, 상록 타이가/산지림을 뺀 생물군계의 세로축 확대, (c) 정적 지형 모델.
-    정적 지형 모델은 15.9 ka 이후 모든 격자가 냉온대 혼효림이므로 확대 패널을 두지 않음."""
+    """원고 그림 8: (a) 동적 지형 모델, (b) 정적 지형 모델의 생물군계 면적 비율.
+    세로축을 BREAK에서 끊어 BREAK-100% 구간을 늘려 그림(비율이 작은 생물군계를 보이기 위함)."""
     d = pd.read_csv(BIOME, encoding="utf-8-sig")
-    major = {"냉온대 혼효림", "냉온대 침엽수림", "상록 타이가/산지림"}   # (b)에서 빼는 우점 생물군계(상록 타이가/산지림은 19.6 ka 한 시점)
-    def shares(case):
+    BREAK = 90
+    cols = [c for _, c, _ in VEG]
+    fig = plt.figure(figsize=(ts.WIDTH, 0.72 * ts.WIDTH))
+    gs = fig.add_gridspec(5, 1, height_ratios=[1.6, 0.55, 0.45, 1.6, 0.55], hspace=0.06)
+    fig.subplots_adjust(left=0.09, right=0.98, bottom=0.21, top=0.95)   # 축 이름 위치 계산 전에 배치를 고정
+    for k, ((case, title), letter) in enumerate(zip((("dynamic", DYN_L), ("static", STA_L)), "ab")):
         s = d[d["model"] == case]
         tot = s.groupby("ka")["cells"].sum()
         ka = np.sort(tot.index.values)[::-1]
@@ -205,32 +209,30 @@ def vegetation_ratio():
               for _, _, codes in VEG]
         left = 100 - np.sum(ys, axis=0)
         assert np.abs(left).max() < 1e-6, f"{case}: 분류되지 않은 생물군계 {np.abs(left).max():.3f}%"
-        return ka, ys
-    cols = [c for _, c, _ in VEG]
-    minor = [i for i, (n, _, _) in enumerate(VEG) if n not in major]
-    fig, axes = plt.subplots(3, 1, figsize=(ts.WIDTH, 0.8 * ts.WIDTH), sharex=True, gridspec_kw=dict(height_ratios=[1, 0.8, 1]))
-    ka, ys = shares("dynamic")
-    axes[0].stackplot(ka, ys, colors=cols, labels=[veg_label(n) for n, _, _ in VEG], lw=0)
-    axes[0].set_ylim(0, 100)
-    axes[0].set_title(DYN_L, fontsize=8)
-    zoom = np.sum([ys[i] for i in minor], axis=0)
-    top = 10
-    assert zoom.max() < top, f"확대 패널 상한 {top}% 초과: {zoom.max():.2f}%"
-    axes[1].stackplot(ka, [ys[i] for i in minor], colors=[cols[i] for i in minor], lw=0)
-    axes[1].set_ylim(0, top)
-    axes[1].set_title(f"{DYN_L}: 냉온대 혼효림, 냉온대 침엽수림, 상록 타이가/산지림을 제외한 생물군계 (세로축 확대)", fontsize=8)
-    ka, ys = shares("static")
-    axes[2].stackplot(ka, ys, colors=cols, lw=0)
-    axes[2].set_ylim(0, 100)
-    axes[2].set_title(STA_L, fontsize=8)
-    for ax, letter in zip(axes, "abc"):
-        ax.set_ylabel("면적 비율 (%)")
-        x_axis(ax)
-        ts.panel(ax, letter)
-    axes[-1].set_xlabel(XLABEL)
-    h, l = axes[0].get_legend_handles_labels()
+        # 끊긴 구간(BREAK 아래)에는 우점 생물군계 하나만 있어야 비율이 작은 생물군계가 모두 위쪽 구간에 보임
+        assert (np.max(ys, axis=0) >= BREAK).all(), f"{case}: 우점 생물군계가 {BREAK}% 미만인 시점이 있음"
+        top = fig.add_subplot(gs[3 * k])
+        bot = fig.add_subplot(gs[3 * k + 1], sharex=top)
+        for ax in (top, bot):
+            ax.stackplot(ka, ys, colors=cols, labels=[veg_label(n) for n, _, _ in VEG], lw=0)
+            x_axis(ax)
+        top.set_ylim(BREAK, 100)
+        top.set_yticks([95, 100])   # 절단 표시와 겹치지 않도록 절단 지점(90%)에는 눈금 글자를 두지 않음
+        bot.set_ylim(0, BREAK)
+        bot.set_yticks([0, 30, 60])
+        top.spines["bottom"].set_visible(False)
+        top.tick_params(axis="x", which="both", bottom=False, labelbottom=False)
+        for ax, y in ((top, 0), (bot, 1)):   # 축 절단 표시
+            ax.plot([-0.012, 0.012], [y - 0.035, y + 0.035], transform=ax.transAxes, color="k", lw=0.8, clip_on=False)
+        top.set_title(title, fontsize=8)
+        ts.panel(top, letter)
+        fig.text(0.03, (top.get_position().y1 + bot.get_position().y0) / 2, "면적 비율 (%)", rotation=90, ha="center", va="center", fontsize=8)
+        if k == 1:
+            bot.set_xlabel(XLABEL)
+        else:
+            bot.tick_params(labelbottom=False)
+    h, l = top.get_legend_handles_labels()
     fig.legend(h, l, loc="lower center", ncol=3, bbox_to_anchor=(0.5, -0.01), handlelength=1.0, columnspacing=0.8, fontsize=7)
-    fig.subplots_adjust(left=0.09, right=0.98, bottom=0.2, top=0.95, hspace=0.45)
     ts.save(fig, OUT, "식생유형비율")
 
 
