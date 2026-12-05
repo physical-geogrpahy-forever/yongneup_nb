@@ -9,6 +9,7 @@
     TBE(PFT3) <- wt.e.sb.t, wt.e.mb.t
     GRS(PFT8) <- g
     DWD(PFT10) <- ft.ml.lhs (마황속)
+  초본(GRS)과 건조 관목(DWD)은 패치의 우점 PFT로 보기 어려워 채점에서 뺀다(교목 그룹 4개, 112건).
   교목 PFT가 없고 벼과와 마황속도 아닌 분류군(진달래과, 가막살나무속, 포도속, 쑥속 등)은 채점하는 여섯 그룹에 해당하지 않는다.
 화분 기준: 모든 그룹 0.5%(Prentice et al., 1996; Ni et al., 2010).
 화분합: Park의 목본(A)+초본(B). 습원 국지 분류군(오리나무속: Jang et al., 2011; 산형과, 오이풀속:
@@ -29,7 +30,9 @@ SUFFIX = sys.argv[3] if len(sys.argv) > 3 else ""
 import math
 N_CELLS = int(pd.read_csv(R / "model_static" / "pft_model_cells_per_output_time.csv", encoding="utf-8-sig").n_cells.max())
 PCT = lambda f: math.ceil(f / 100 * N_CELLS)
-G = ["TBD", "BDE", "CON", "TBE", "GRS", "DWD"]
+# 30 m 격자를 하나의 패치로 보고 교목 PFT의 우점 여부만 채점한다. 초본(PFT8)과 건조 관목(PFT10)은
+# 숲 속 하층이나 교란 이후에 나타나 패치의 우점 PFT로 보기 어려우므로 뺀다.
+G = ["TBD", "BDE", "CON", "TBE"]
 T = np.round(np.arange(0.5, 3.21, 0.1), 1)
 
 # Ni et al. (2010) 표 1의 교목 PFT 배정을 채점 그룹으로 옮긴 것
@@ -91,7 +94,7 @@ def score(p: pd.DataFrame, thr: dict, min_cells: int = None) -> dict:
             for a in tot:
                 tot[a] += k[a]
         se, sp = tot["TP"] / (tot["TP"] + tot["FN"]), tot["TN"] / (tot["TN"] + tot["FP"])
-        out[m] = {"accuracy": (tot["TP"] + tot["TN"]) / 168, "sensitivity": se, "specificity": sp,
+        out[m] = {"accuracy": (tot["TP"] + tot["TN"]) / (len(G) * len(T)), "sensitivity": se, "specificity": sp,
                   "TSS": se + sp - 1, **tot, **per}
     return out
 
@@ -120,7 +123,7 @@ for thr in (0.5, 1, 2, 5, 10):
         sens.append({"model_rule": "1개 격자", "pollen_rule": f"{thr}%", "model": m, **v})
 sens = pd.DataFrame(sens)
 sens.round(3).to_csv(HERE / f"park_reference_scheme_sensitivity{SUFFIX}.csv", index=False, encoding="utf-8-sig")
-print(sens[["model_rule", "pollen_rule", "model", "accuracy", "TSS", "BDE", "TBE", "GRS", "CON"]].round(3).to_string(index=False))
+print(sens[["model_rule", "pollen_rule", "model", "accuracy", "TSS", "BDE", "TBE", "CON"]].round(3).to_string(index=False))
 pd.set_option("display.width", 250)
 print(res.round(3).to_string(index=False))
 print(p.round(2).to_string())
