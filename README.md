@@ -22,3 +22,7 @@ This repository now also preserves the current Yongneup **wetland ecology, palae
 - Model and process documentation: [pb4_chelsa21k/PB4_CHELSA21K_MODEL_AND_CLIMATE_KO.md](pb4_chelsa21k/PB4_CHELSA21K_MODEL_AND_CLIMATE_KO.md)
 - Raw 21–0 ka CHELSA-TraCE21k/EnviCloud climate data: `pb4_chelsa21k/data/`
 - PB4Studio CHELSA21K reproducibility package: `pb4_chelsa21k/model/`
+
+## 코드 안내
+
+각 코드 파일이 무엇을 하는지는 [`CODE_GUIDE_KO.md`](./CODE_GUIDE_KO.md)에 정리하였다.
