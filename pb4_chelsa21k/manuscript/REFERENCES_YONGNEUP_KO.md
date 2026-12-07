@@ -178,7 +178,7 @@ Pelletier, J. D., Broxton, P. D., Hazenberg, P., Zeng, X., Troch, P. A., Niu, G.
 
 Pelletier, J. D., Nichols, M. H. and Nearing, M. A., 2016b, The influence of Holocene vegetation changes on topography and erosion rates: a case study at Walnut Gulch Experimental Watershed, Arizona, Earth Surface Dynamics, 4(2), 471-488.
 
-Phillips, J. D., 2009, Soils as extended composite phenotypes, Geoderma, 149(1-2), 143-151.
+Phillips, J. D., 2009, Biological energy in landscape evolution, American Journal of Science, 309(4), 271-289.
 
 Poggio, L., de Sousa, L. M., Batjes, N. H., Heuvelink, G. B. M., Kempen, B., Ribeiro, E. and Rossiter, D., 2021, SoilGrids 2.0: producing soil information for the globe with quantified spatial uncertainty, SOIL, 7(1), 217-240.
 
