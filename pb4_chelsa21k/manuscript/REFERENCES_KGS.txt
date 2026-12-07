@@ -7,7 +7,6 @@
 Ahnert, F., 1976, Brief description of a comprehensive three-dimensional process-response model of landform development, *Zeitschrift für Geomorphologie*, Supplementband 25, 29-49.
 Allen, J. R. M., Hickler, T., Singarayer, J. S., Sykes, M. T., Valdes, P. J. and Huntley, B., 2010, Last glacial vegetation of northern Eurasia, *Quaternary Science Reviews*, 29(19-20), 2604-2618.
 Allen, J. R. M., Forrest, M., Hickler, T., Singarayer, J. S., Valdes, P. J. and Huntley, B., 2020, Global vegetation patterns of the past 140,000 years, *Journal of Biogeography*, 47(10), 2073-2090.
-Baker, W. L. and Mladenoff, D. J., 1999, Progress and future directions in spatial modeling of forest landscapes, in Mladenoff, D. J. and Baker, W. L. (eds.), *Spatial Modeling of Forest Landscape Change: Approaches and Applications*, Cambridge University Press, Cambridge, 333-349.
 Barnes, R., Lehman, C. and Mulla, D., 2014, Priority-flood: An optimal depression-filling and watershed-labeling algorithm for digital elevation models, *Computers & Geosciences*, 62, 117-127.
 Beck, H. E., Zimmermann, N. E., McVicar, T. R., Vergopolan, N., Berg, A. and Wood, E. F., 2018, Present and future Köppen-Geiger climate classification maps at 1-km resolution, *Scientific Data*, 5, 180214.
 Bereiter, B., Eggleston, S., Schmitt, J., Nehrbass-Ahles, C., Stocker, T. F., Fischer, H., Kipfstuhl, S. and Chappellaz, J., 2015, Revision of the EPICA Dome C CO2 record from 800 to 600 kyr before present, *Geophysical Research Letters*, 42(2), 542-549.
@@ -68,7 +67,6 @@ Li, C., Dallmeyer, A., Ni, J., Chevalier, M., Willeit, M., Andreev, A. A., Cao, 
 Li, S., Zhang, X., Lu, Z., Ni, J. and Lu, J., 2024, Progress of vegetation modelling and future research prospects, *Science China Earth Sciences*, 67(9), 2718-2738.
 McKenzie, N. J., Gallant, J. C. and Gregory, L. J., 2003, *Estimating Water Storage Capacities in Soil at Catchment Scales*, Technical Report 03/3, Cooperative Research Centre for Catchment Hydrology, Canberra.
 van der Meij, W. M., Temme, A. J. A. M., Wallinga, J. and Sommer, M., 2020, Modeling soil and landscape evolution - the effect of rainfall and land-use change on soil and landscape patterns, *SOIL*, 6(2), 337-358.
-Mladenoff, D. J., Host, G. E., Boeder, J. and Crow, T. R., 1996, LANDIS: A spatial model of forest landscape disturbance, succession, and management, in Goodchild, M. F., Steyaert, L. T., Parks, B. O., Johnston, C., Maidment, D., Crane, M. and Glendinning, S. (eds.), *GIS and Environmental Modeling: Progress and Research Issues*, GIS World Books, Fort Collins, 175-179.
 Montgomery, D. R. and Dietrich, W. E., 1989, Source areas, drainage density, and channel initiation, *Water Resources Research*, 25(8), 1907-1918.
 Nakamura, Y., Shitara, T., Krestov, P., Ishida, Y. and Suzuki, S., 2015, Distribution of Betula species in Japan, *Berichte der Reinhold-Tüxen-Gesellschaft*, 27, 35-48.
 Ni, J. and Herzschuh, U., 2011, Simulating biome distribution on the Tibetan Plateau using a modified global vegetation model, *Arctic, Antarctic, and Alpine Research*, 43(3), 429-441.
