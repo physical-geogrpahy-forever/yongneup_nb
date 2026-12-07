@@ -88,7 +88,8 @@ def score(p: pd.DataFrame, thr: dict, min_cells: int = None) -> dict:
         tot = dict(TP=0, FP=0, FN=0, TN=0)
         per = {}
         for g in G:
-            o = (p[g] >= thr[g]).values
+            # 기준 0%는 화분이 1립이라도 있으면 출현(Prentice et al., 1996의 0%)
+            o = (p[g] > 0).values if thr[g] == 0 else (p[g] >= thr[g]).values
             mo = np.array([mc[(t, g)] >= min_cells for t in p.index])
             k = dict(TP=int((o & mo).sum()), FP=int((~o & mo).sum()), FN=int((o & ~mo).sum()), TN=int((~o & ~mo).sum()))
             per[g] = "{TP}/{FP}/{FN}/{TN}".format(**k)
@@ -119,7 +120,8 @@ sens = []
 for rule, mc in [("1개 격자", 1)] + [(f"{k}%", PCT(k)) for k in (1, 2, 3, 4, 5)]:
     for m, v in score(p, half, mc).items():
         sens.append({"model_rule": rule, "pollen_rule": "0.5%", "model": m, **v})
-for thr in (0.5, 1, 2, 5, 10):
+# Prentice et al.(1996, 190쪽)이 비교한 일괄 기준 0, 0.5, 1, 2%
+for thr in (0, 0.5, 1, 2):
     for m, v in score(p, {g: thr for g in G}).items():
         sens.append({"model_rule": "1개 격자", "pollen_rule": f"{thr}%", "model": m, **v})
 # 온대 상록활엽수에만 Cao et al.(2015) 표 1의 상록 참나무(Cyclobalanopsis) 기준 4%(출현 확률 0.5)를 적용
