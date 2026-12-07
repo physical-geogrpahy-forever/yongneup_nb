@@ -18,7 +18,8 @@
 BIOME4 PFT 그룹 대응
   Ni: 네 성질(생활형, 잎 형태, 생물계절, 생물기후대)이 같은 PFT끼리(원고 방법).
   Takahara, Prentice: BIOME4와 같은 계열의 PFT 이름(wte, ts, ctc, bec, bs, g)으로 대응.
-  열대, 극지 PFT와 광엽초본, 사초, 히스 PFT는 대응시키지 않는다(본 검증의 범위). 극지 관목은 'TUS' 그룹으로 따로 계산한다.
+  열대, 극지 PFT와 광엽초본, 사초, 히스 PFT는 대응시키지 않는다(본 검증의 범위).
+  채점은 교목 PFT 그룹 4개만 하므로 벼과(GRS), 건조 관목(DWD), 극지 관목(TUS) 그룹은 배정표에만 남긴다.
 
 사용법: python park_pft_schemes.py <패키지 embedded_data 폴더> [모의 결과 폴더(기본 ../reference_run)] [출력 접미사]
 """
@@ -211,21 +212,25 @@ def model_cells():
 def score(p, mc, groups):
     res = {}
     for m in ("static", "dynamic"):
-        tp = den = 0
+        k = dict(TP=0, FP=0, FN=0, TN=0)
         per = {}
         for g in groups:
             o = (p[g] >= 0.5).values
             mo = np.array([mc[m][g].loc[t] >= 1 for t in p.index])
-            per[g] = f"{int((o & mo).sum())}/{int(o.sum())}"
-            tp += int((o & mo).sum()); den += int(o.sum())
-        res[m] = {"TP": tp, "n_obs": den, "recall": tp / den if den else np.nan, **per}
+            d = dict(TP=int((o & mo).sum()), FP=int((~o & mo).sum()), FN=int((o & ~mo).sum()), TN=int((~o & ~mo).sum()))
+            per[g] = "{TP}/{FP}/{FN}/{TN}".format(**d)
+            for a in k:
+                k[a] += d[a]
+        n = len(groups) * len(p.index)
+        res[m] = {"accuracy": (k["TP"] + k["TN"]) / n, "n": n, **k, **per}
     return res
 
 
 cnt, asg = assignments()
 asg.to_csv(HERE / f"park_pft_schemes_assignment{SUFFIX}.csv", index=False, encoding="utf-8-sig")
 mc = model_cells()
-BASE = ["TBD", "BDE", "CON", "TBE", "GRS", "DWD"]
+# 채점은 교목 PFT 그룹 4개(초본, 건조 관목, 극지 관목 제외; park_reference_scheme.py와 같음)
+BASE = ["TBD", "BDE", "CON", "TBE"]
 cases = []
 # 본 검증(원고 현행): Ni 배정, 물푸레나무속/물푸레나무과는 Fraxinus 행만, 회양목속은 Buxaceae 행으로 배정
 cur = {"TBD": ["Pla", "Car", "Ace", "QueL", "Fra", "Jug", "Til", "Cas", "Ulm", "Cel", "Fag", "Cor", "Mor", "Carya", "Rhu", "Lon", "Sam", "Ros", "Euo", "Rha", "Myr", "Bet", "Sal"],
@@ -233,15 +238,10 @@ cur = {"TBD": ["Pla", "Car", "Ace", "QueL", "Fra", "Jug", "Til", "Cas", "Ulm", "
        "GRS": ["Poa", "Poa37"], "DWD": ["Eph"]}
 cases.append(("Ni et al.(2010), 본 검증", cur, BASE))
 G = groups_of(asg, "ni", GROUP["ni"]); cases.append(("Ni et al.(2010), 이름 대응 규칙 적용", G, BASE))
-gm = dict(GROUP["ni"]); gm["DWD"] = NI_DESE_SHRUBS
-cases.append(("Ni et al.(2010), 이름 대응 규칙 적용, 건조 관목에 Desert 관목 PFT 모두 대응", groups_of(asg, "ni", gm), BASE))
-cases.append(("Ni et al.(2010), 이름 대응 규칙 적용, 극지 관목 포함", G, BASE + ["TUS"]))
 G = groups_of(asg, "takahara", GROUP["takahara"])
-cases.append(("Takahara et al.(2000)", G, [g for g in BASE if g != "DWD"]))
-cases.append(("Takahara et al.(2000), 극지 관목 포함", G, [g for g in BASE if g != "DWD"] + ["TUS"]))
+cases.append(("Takahara et al.(2000)", G, BASE))
 G = groups_of(asg, "prentice", GROUP["prentice"])
 cases.append(("Prentice et al.(1996)", G, BASE))
-cases.append(("Prentice et al.(1996), 극지 관목 포함", G, BASE + ["TUS"]))
 rows, members = [], []
 for name, G, groups in cases:
     p = observed(cnt, G)
@@ -254,4 +254,4 @@ res = pd.DataFrame(rows)
 res.round(3).to_csv(HERE / f"park_pft_schemes{SUFFIX}.csv", index=False, encoding="utf-8-sig")
 pd.DataFrame(members).to_csv(HERE / f"park_pft_schemes_members{SUFFIX}.csv", index=False, encoding="utf-8-sig")
 pd.set_option("display.width", 250)
-print(res[["case", "model", "TP", "n_obs", "recall"] + [g for g in BASE + ["TUS"] if g in res]].round(3).to_string(index=False))
+print(res[["case", "model", "accuracy", "TP", "FP", "FN", "TN"] + BASE].round(3).to_string(index=False))

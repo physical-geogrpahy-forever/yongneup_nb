@@ -18,7 +18,8 @@ OLD=(123245.19,624269.79)  # 이전 기준점(검증 자료의 용늪 지점)
 CORE_SET={'old':(OLD,OLD),'cores':(JANG,YNC)}
 CX,CY=OLD
 obs=pd.read_csv(HERE.parents[1]/'palaeo_validation'/'park_reference_scheme_obs_pct.csv',encoding='utf-8-sig').set_index('ka')
-G=['TBD','BDE','CON','TBE','GRS','DWD']
+# 채점은 교목 PFT 그룹 4개(초본, 건조 관목 제외; park_reference_scheme.py와 같음)
+G=['TBD','BDE','CON','TBE']
 DEF={7:{'TBD','CON'},9:{'TBD','CON'},6:{'TBE','TBD'},5:{'CON'},8:{'CON'},10:{'CON'},11:{'BDE'},21:{'DWD'}}
 def groups(b,o):
     if b==4: return {'BDE','TBD'} if o==7 else {'TBD'}
@@ -105,7 +106,8 @@ def evaluate(B,w,thr,wP=None):
                 sh=100*wp[veg&mask].sum()/wp[veg].sum(); mp=(sh>0) if thr==0 else (sh>=thr); op=obs.loc[t,g]>=0.5
                 tot['TP' if (mp and op) else 'FP' if mp else 'FN' if op else 'TN']+=1
         se=tot['TP']/(tot['TP']+tot['FN']); sp=tot['TN']/(tot['TN']+tot['FP'])
-        res[m]=(ok,round((tot['TP']+tot['TN'])/168,3),round(se+sp-1,3),round(se,3),f"{tot['TP']}/{tot['TP']+tot['FN']}")
+        n=len(G)*len(obs.index)
+        res[m]=(ok,round((tot['TP']+tot['TN'])/n,3),round(se+sp-1,3),round(se,3),f"{tot['TP']+tot['TN']}/{n}")
     return res
 P59,P1k=sys.argv[1],sys.argv[2]
 geo=[];rows=[]

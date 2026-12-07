@@ -7,7 +7,8 @@ from pathlib import Path
 import numpy as np, pandas as pd
 
 E = Path(sys.argv[1]); HERE = Path(__file__).resolve().parent; R = HERE.parent / "reference_run"
-G = ["TBD", "BDE", "CON", "TBE", "GRS", "DWD"]
+# 채점은 교목 PFT 그룹 4개(초본, 건조 관목 제외; park_reference_scheme.py와 같음)
+G = ["TBD", "BDE", "CON", "TBE"]
 T = np.round(np.arange(0.5, 3.21, 0.1), 1)
 NI = {
     "Pin": ["CON"], "Abi": ["CON"], "Pic": ["CON"], "Tsu": ["CON"], "Cup": ["CON"],
@@ -48,7 +49,7 @@ def score(p, thr=0.5):
             per[g] = "{TP}/{FP}/{FN}/{TN}".format(**d)
             for a in k: k[a] += d[a]
         se, sp = k["TP"] / (k["TP"] + k["FN"]), k["TN"] / (k["TN"] + k["FP"])
-        out[m] = dict(rec=round(se, 3), n=f"{k['TP']}/{k['TP']+k['FN']}", acc=round((k["TP"] + k["TN"]) / 168, 3), TSS=round(se + sp - 1, 3), BDE=per["BDE"], GRS=per["GRS"], TBE=per["TBE"])
+        out[m] = dict(acc=round((k["TP"] + k["TN"]) / (len(G) * len(T)), 3), n=f"{k['TP'] + k['TN']}/{len(G) * len(T)}", rec=round(se, 3), **k, **per)
     return out
 
 
@@ -60,6 +61,7 @@ cases = {
     "포자를 화분합에 포함": obs(groups=spore_groups),
     "터리풀속도 제외": obs(drop=("Aln", "Api", "San", "Fil")),
     "산형과, 오이풀속 포함": obs(drop=("Aln",)),
+    "오리나무속, 산형과, 오이풀속 포함": obs(drop=()),
     "버드나무속을 온대 낙엽수에만 배정": obs(assign=bet_only),
     "자작나무속, 버드나무속을 온대 낙엽수에만 배정": obs(assign=nb),
 }

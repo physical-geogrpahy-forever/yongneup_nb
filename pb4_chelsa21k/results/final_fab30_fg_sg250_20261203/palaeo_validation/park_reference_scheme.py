@@ -10,8 +10,9 @@
     GRS(PFT8) <- g
     DWD(PFT10) <- ft.ml.lhs (마황속)
   초본(GRS)과 건조 관목(DWD)은 패치의 우점 PFT로 보기 어려워 채점에서 뺀다(교목 그룹 4개, 112건).
-  교목 PFT가 없고 벼과와 마황속도 아닌 분류군(진달래과, 가막살나무속, 포도속, 쑥속 등)은 채점하는 여섯 그룹에 해당하지 않는다.
-화분 기준: 모든 그룹 0.5%(Prentice et al., 1996; Ni et al., 2010).
+  교목 PFT가 없는 분류군(벼과, 마황속, 진달래과, 가막살나무속, 포도속, 쑥속 등)은 채점하는 네 그룹에 해당하지 않는다.
+화분 기준: 모든 그룹 0.5%(Prentice et al., 1996; Ni et al., 2010; Chen et al., 2010).
+  민감도로 온대 상록활엽수에만 Cao et al.(2015)의 상록 참나무 기준 4%를 적용한 경우를 함께 계산한다.
 화분합: Park의 목본(A)+초본(B). 습원 국지 분류군(오리나무속: Jang et al., 2011; 산형과, 오이풀속:
   Jang et al., 2011, Park et al., 2021)과 수생, 사초과, 포자(Ni et al., 2010)는 뺀다. 터리풀속은 제외 근거가
   없어 화분합에 넣는다. 오리나무속을 넣은 경우와 모델, 화분 기준을 바꾼 경우를 민감도로 계산한다.
@@ -121,6 +122,9 @@ for rule, mc in [("1개 격자", 1)] + [(f"{k}%", PCT(k)) for k in (1, 2, 3, 4, 
 for thr in (0.5, 1, 2, 5, 10):
     for m, v in score(p, {g: thr for g in G}).items():
         sens.append({"model_rule": "1개 격자", "pollen_rule": f"{thr}%", "model": m, **v})
+# 온대 상록활엽수에만 Cao et al.(2015) 표 1의 상록 참나무(Cyclobalanopsis) 기준 4%(출현 확률 0.5)를 적용
+for m, v in score(p, {**half, "TBE": 4.0}).items():
+    sens.append({"model_rule": "1개 격자", "pollen_rule": "0.5%, 온대 상록활엽수 4%", "model": m, **v})
 sens = pd.DataFrame(sens)
 sens.round(3).to_csv(HERE / f"park_reference_scheme_sensitivity{SUFFIX}.csv", index=False, encoding="utf-8-sig")
 print(sens[["model_rule", "pollen_rule", "model", "accuracy", "TSS", "BDE", "TBE", "CON"]].round(3).to_string(index=False))
