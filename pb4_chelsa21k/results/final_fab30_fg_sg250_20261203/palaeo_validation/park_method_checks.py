@@ -53,7 +53,8 @@ def score(p, thr=0.5):
     return out
 
 
-nb = {k: (["TBD"] if k in ("Bet", "Sal", "Aln") else v) for k, v in NI.items()}
+# 자작나무속은 재배정하지 않는다: Park et al.(2021)은 자작나무속을 쑥속과 함께 추위에 강한 분류군으로 해석하였고,
+# 현재 용늪 주변 숲에도 사스래나무가 분포한다(Park et al., 2021).
 bet_only = {k: (["TBD"] if k == "Sal" else v) for k, v in NI.items()}
 spore_groups = ("A", "B", "F")
 cases = {
@@ -63,7 +64,6 @@ cases = {
     "산형과, 오이풀속 포함": obs(drop=("Aln",)),
     "오리나무속, 산형과, 오이풀속 포함": obs(drop=()),
     "버드나무속을 온대 낙엽수에만 배정": obs(assign=bet_only),
-    "자작나무속, 버드나무속을 온대 낙엽수에만 배정": obs(assign=nb),
 }
 rows = []
 for name, p in cases.items():
