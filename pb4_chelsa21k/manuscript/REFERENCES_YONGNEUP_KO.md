@@ -106,7 +106,7 @@ Hickler, T., Smith, B., Sykes, M. T., Davis, M. B., Sugita, S. and Walker, K., 2
 
 Hobley, D. E. J., Adams, J. M., Nudurupati, S. S., Hutton, E. W. H., Gasparini, N. M., Istanbulluoglu, E. and Tucker, G. E., 2017, Creative computing with Landlab: an open-source toolkit for building, coupling, and exploring two-dimensional numerical models of Earth-surface dynamics, Earth Surface Dynamics, 5(1), 21-46.
 
-Holdridge, L. R., 1964, Life Zone Ecology, Tropical Science Center, San José, Costa Rica.
+Holdridge, L. R., 1967, Life Zone Ecology, Revised edition, Tropical Science Center, San José, Costa Rica.
 
 Istanbulluoglu, E. and Bras, R. L., 2005, Vegetation-modulated landscape evolution: Effects of vegetation on landscape processes, drainage density, and topography, Journal of Geophysical Research: Earth Surface, 110(F2), F02012.
 
