@@ -1,0 +1,35 @@
+--- pkg/PB4Studio_v6.6.3_CHELSA21K/pb4studio/climate.py	2026-11-13 09:36:34.000000000 +0000
++++ awc/PB4Studio_v6.6.3_CHELSA21K/pb4studio/climate.py	2026-12-12 08:18:35.786775526 +0000
+@@ -22,6 +22,7 @@
+ from pathlib import Path
+ from typing import Dict, Iterable, List, Optional, Tuple
+ 
++import os
+ import numpy as np
+ import pandas as pd
+ import rasterio
+@@ -660,6 +661,15 @@
+         (0.60, 1.00, 198.0),
+         (1.00, 2.00, 179.0),
+     )
++    # 격자별 토양 이용 가능 수분량 (2026-12-12): SoilGrids 2.0 wv0010-wv1500
++    # (Turek et al., 2023)의 250 m 값을 30 m 격자 중심으로 쌍선형 보간한
++    # (6, nrows, ncols) 배열을 PB4_AWC_PROFILE_NPY로 주면 위의 한 지점 값 대신 쓴다.
++    _awc_npy = os.environ.get("PB4_AWC_PROFILE_NPY", "").strip()
++    if _awc_npy:
++        _grid = np.load(_awc_npy).astype("float64")
++        if _grid.shape != (len(profile),) + h.shape:
++            raise ValueError(f"AWC profile grid shape {_grid.shape} does not match soil grid {h.shape}")
++        profile = tuple((a, b, _grid[k]) for k, (a, b, _) in enumerate(profile))
+ 
+     def integrate(z0: float, z1: np.ndarray) -> np.ndarray:
+         total = np.zeros_like(h, dtype="float64")
+@@ -668,7 +678,7 @@
+             lo = np.maximum(float(a), z0)
+             hi = np.minimum(float(b), upper)
+             thickness = np.maximum(hi - lo, 0.0)
+-            total += thickness * float(awc_per_m)
++            total += thickness * awc_per_m
+         return total
+ 
+     top_end = np.minimum(h, 0.30)
