@@ -1,0 +1,69 @@
+﻿taxon_code,taxon_name,park_group,ni,takahara,prentice
+Pin,Pinus,A,eu.e.n.t,ec,bec;ec
+Abi,Abies,A,bo.e.n.t;c-te.e.n.t,bec;ctc1;ctc2,bec;ctc
+Pic,Picea,A,bo.e.n.t;c-te.e.n.t,bec,bec
+Tsu,Tsuga,A,c-te.e.n.t;wt.e.n.t,ctc1;ctc2,
+Cup,Cupressaceae,A,eu.e.n.lhs*;eu.e.n.t,ec,
+Pla,Platycarya,A,wt.cd.mb.t,ts3,
+Eph,Ephedra,A,ft.ml.lhs,,df
+Car,Carpinus,A,te-fa.cd.mb.t;te-fi.cd.mb.t;te.cd.mb.lhs,ts,ts1
+Euo,Euonymus,A,te-fi.cd.mb.t;te.cd.mb.lhs;wt.e.mb.lhs;wt.e.mb.t,ts,
+Ace,Acer,A,te-fi.cd.mb.t;te-ft.cd.mb.t;te.cd.mb.lhs,ts,ts
+QueL,Quercus (deciduous),A,te-fa.cd.mb.t;te-fi.cd.mb.t;te-ft.cd.mb.t;te.cd.mb.lhs,ts,ts
+QueC,Quercus (evergreen),A,wt.e.mb.lhs;wt.e.mb.t;wt.e.sb.lhs;wt.e.sb.t,wte,wte
+Eri,Rhododendron/Ericaceae,A,ar.cd.mb.eds;ar.cd.mb.pds;bo.cd.mb.lhs;bo.e.mb.lhs;di.sl.lhs;te.cd.mb.lhs;wt.e.mb.lhs,h,h
+Fra,Fraxinus/Oleaceae,A,te-di.lv*;te-fa.cd.mb.t;te-fi.cd.mb.t;te-ft.cd.mb.t;te.cd.mb.lhs;tr-di.lv;tr-m.dd.mb.t;tr.e.mb.lhs;tr.e.mb.t;tr.e.sb.t;wt.e.mb.lhs;wt.e.mb.t;wt.e.sb.lhs;wt.e.sb.t,ts,ts;ts2
+Jug,Juglans/Pterocarya,A,te-fi.cd.mb.t;wt.cd.mb.t,ts;ts1,ts2
+Til,Tilia,A,te-fi.cd.mb.t;te-ft.cd.mb.t;te.cd.mb.lhs,ts1,ts1
+Cas,Castanea,A,te-fi.cd.mb.t,ts2,ts2
+Ulm,Ulmus/Zelkova,A,te-fa.cd.mb.t;te-fi.cd.mb.t;te-ft.cd.mb.t;te.cd.mb.lhs;tr-m.dd.mb.t;tr.e.mb.t;wt.cd.mb.lhs;wt.cd.mb.t,ts;ts3,ts1
+Ile,Ilex,A,te.cd.mb.lhs;wt.e.mb.lhs;wt.e.mb.t;wt.e.sb.lhs;wt.e.sb.t,ts2;ts3;wte;wte1,wte1
+Cel,Celtis/Aphananthe,A,te-fa.cd.mb.t;te-fi.cd.mb.t;te.cd.mb.lhs;wt.cd.mb.lhs;wt.cd.mb.t,ts3,
+Bux,Buxus,A,,,wte1
+Vit,Vitis,A,te-di.lv*,ts,ts2
+Cam,Camellia,A,wt.e.mb.lhs;wt.e.mb.t,wte,
+Fag,Fagus,A,te-fi.cd.mb.t,ts0;ts1,ts1
+Bet,Betula,A,ar.cd.mb.eds;bo.cd.mb.lhs;bo.cd.mb.t;te-ft.cd.mb.t;te.cd.mb.lhs,aa;bs;ts,aa;bs
+Sal,Salix,A,ar.cd.mb.eds;ar.cd.mb.pds;ar.e.mb.eds;ar.e.mb.pds;bo.cd.mb.lhs;bo.cd.mb.t;te-fa.cd.mb.t;te-fi.cd.mb.t;te-ft.cd.mb.t;te.cd.mb.lhs,aa;bs;ts,aa;bs;ts
+Cor,Corylus,A,te-ft.cd.mb.t;te.cd.mb.lhs,ts,ts1
+Aln,Alnus,A,bo.cd.mb.lhs;bo.cd.mb.t;te-ft.cd.mb.t;te.cd.mb.lhs;wt.cd.mb.t,bs;ts,aa;bs;ts
+Mor,Morus,A,te-fa.cd.mb.t;te-fi.cd.mb.t;te.cd.mb.lhs;wt.cd.mb.lhs;wt.cd.mb.t,,
+Lon,Lonicera,A,te-di.lv*;te-fi.cd.mb.t;te-ft.cd.mb.t;te.cd.mb.lhs;wt.cd.mb.lhs;wt.e.mb.lhs,,
+Myr,Myrica,A,wt.cd.mb.t;wt.e.mb.lhs;wt.e.mb.t,ts1;wte,
+Carya,Carya,A,te-fi.cd.mb.t;wt.cd.mb.t,,
+Sam,Sambucus,A,te-fa.cd.mb.t;te-fi.cd.mb.t;te.cd.mb.lhs;wt.cd.mb.lhs;wt.cd.mb.t,,
+Vib,Viburnum,A,ar.cd.mb.lhs;bo.cd.mb.lhs;te.cd.mb.lhs;wt.e.mb.lhs,ts,
+Rha,Rhamnaceae,A,eu-m.dd.mb.lhs*;eu-x.dd.mb.lhs;te-di.lv*;te-fa.cd.mb.t;te.cd.mb.lhs;wt.cd.mb.lhs;wt.cd.mb.t;wt.e.mb.lhs;wt.e.mb.t;wt.e.sb.lhs;wt.e.sb.t,,
+Ros,Rosaceae,A,ar.cd.mb.eds;ar.cd.mb.pds;ar.e.mb.pds;te-di.lv*;te-dt.fb;te-fa.cd.mb.t;te-fi.cd.mb.t;te-ft.cd.mb.t;te.cd.mb.lhs;wt.cd.mb.lhs;wt.cd.mb.t,af;bf;tf;ts,
+Rhu,Rhus,A,te-fa.cd.mb.t;te.cd.mb.lhs;wt.cd.mb.lhs;wt.cd.mb.t,ts,
+Art,Artemisia,B,ar.fb;eu-m.dd.mb.lhs*;eu-x.dd.mb.lhs;te-di.fb*;te-dt.fb;tr-di.fb*;wt-di.fb*,af;bf;tf,sf
+Ast,Asteraceae subf Aster.,B,ar.fb;eu-m.dd.mb.lhs*;eu-x.dd.mb.lhs;rcfb;te-di.fb*;te-di.lv*;te-dt.fb;tr-di.fb*;wt-di.fb*,af;bf;tf,
+AstC,Asteraceae subf Cich.,B,ar.fb;eu-m.dd.mb.lhs*;eu-x.dd.mb.lhs;rcfb;te-di.fb*;te-di.lv*;te-dt.fb;tr-di.fb*;wt-di.fb*,af;bf;tf,
+Api,Apiaceae,B,,af;bf;tf,
+Sax,Saxifragaceae,B,,,
+Fil,Filipendula,B,,tf,
+Eup,Euphorbia,B,eu-m.dd.mb.lhs*;eu-x.dd.mb.lhs;ssuc;te-di.fb*;tr-di.fb*;wt-di.fb*,,
+Epi,Epilobium,B,,bf;tf,
+Cary,Caryophyllaceae,B,,af;bf;tf,
+Lam,Lamiaceae,B,ar.fb;eu-m.dd.mb.lhs*;te-di.fb*;te-dt.fb;te-fa.cd.mb.t;te.cd.mb.lhs;tr-di.fb*;wt-di.fb*,tf,
+Lil,Liliaceae/Hemerocallis,B,,af;bf;tf,
+Gal,Galium/Rubiaceae,B,eu-m.dd.mb.lhs*;eu-x.dd.mb.lhs;man*;te-di.c*;te-di.fb*;tr-di.c*;tr-di.fb*;tr-dt.lv;tr-m.dd.mb.t;tr-x.dd.mb.t;tr.e.mb.lhs;tr.e.mb.t;wt-di.fb*;wt.e.mb.lhs;wt.e.mb.t,,
+Pol,Polygonum,B,,af;bf;tf,
+Tha,Thalictrum,B,,af;bf;tf,
+Camp,Campanula,B,,,
+Plan,Plantago,B,,tf,
+Rum,Rumex,B,,bf;tf,
+Bra,Brassicaceae,B,ar.fb;eu-x.dd.mb.lhs;te-di.fb*;te-dt.fb;tr-di.fb*;wt-di.fb*,af;bf;tf,
+Poa,Poaceae (<37 μm),B,g,g,g
+Poa37,"Poaceae (>37, <40 μm)",B,g,g,g
+Hum,Humulus type,B,,tf,
+Ama,Amaranthaceae,B,te-di.c*;te-di.fb*;te-dt.fb;tr-di.c*;tr-di.fb*;wt-di.fb*,,
+San,Sanguisorba,B,,bf;tf,
+Per,Persicaria,B,,,
+Ran,Ranunculaceae,B,,af;bf;tf,
+Ger,Geranium,B,,af;bf;tf,
+Urt,Urtica,B,,,
+Gen,Gentianaceae,B,,,
+Hel,Heloniopsis,B,,,
+Oxa,Oxalis,B,,,
+All,Allium,B,,bf;tf,

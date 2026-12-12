@@ -1,0 +1,5 @@
+﻿case,TBD,BDE,CON,TBE
+"Ni et al.(2010), 본 검증","Pla,Car,Ace,QueL,Fra,Jug,Til,Cas,Ulm,Cel,Fag,Cor,Mor,Carya,Rhu,Lon,Sam,Ros,Euo,Rha,Myr,Bet,Sal","Bet,Sal","Pin,Abi,Pic,Tsu,Cup","QueC,Ile,Bux,Cam,Euo,Rha,Myr"
+"Ni et al.(2010), 이름 대응 규칙 적용","Pla,Car,Euo,Ace,QueL,Fra,Jug,Til,Cas,Ulm,Cel,Fag,Bet,Sal,Cor,Mor,Lon,Myr,Carya,Sam,Rha,Ros,Rhu,Lam","Bet,Sal","Pin,Abi,Pic,Tsu,Cup","Euo,QueC,Fra,Ile,Cam,Myr,Rha,Gal"
+Takahara et al.(2000),"Pla,Car,Euo,Ace,QueL,Fra,Jug,Til,Cas,Ulm,Ile,Cel,Vit,Fag,Bet,Sal,Cor,Myr,Vib,Ros,Rhu","Bet,Sal","Pin,Abi,Pic,Tsu,Cup","QueC,Ile,Cam,Myr"
+Prentice et al.(1996),"Car,Ace,QueL,Fra,Jug,Til,Cas,Ulm,Vit,Fag,Sal,Cor","Bet,Sal","Pin,Abi,Pic","QueC,Ile,Bux"

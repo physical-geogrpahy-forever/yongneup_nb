@@ -1,0 +1,11 @@
+--- pkg/PB4Studio_v6.6.3_CHELSA21K/fortran_src/biome4_original_4_2b2.f	2026-11-13 09:36:34.000000000 +0000
++++ frz/PB4Studio_v6.6.3_CHELSA21K/fortran_src/biome4_original_4_2b2.f	2026-12-12 09:00:10.241592172 +0000
+@@ -2398,7 +2398,7 @@
+        if (fvc.gt.0.) greendays=greendays+1
+ 
+ c------------------------------------------------------------------------
+-       if(dtemp(d).le.-10.) then
++       if(dtemp(d).le.0.) then
+         gc=0.
+         aet=0.
+         perc=0.

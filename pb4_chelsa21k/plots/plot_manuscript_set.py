@@ -33,7 +33,7 @@ SNAP = FINAL / "snapshot_maps"
 RUN = FINAL / "reference_run"
 BIOME = FINAL / "tools" / "biome_native" / "biome_native_cells.csv"
 CLIMATE = ROOT / "data" / "YONGNEUP_CHELSA_TRACE21k_ENVICLOUD_RAW_WIDE.csv"
-OUT = HERE / "manuscript_figs"
+OUT = Path(os.environ.get("PB4_FIG_OUT", HERE / "manuscript_figs"))
 
 DYN_C, STA_C = "firebrick", "royalblue"
 DYN_L, STA_L = "동적 지형 모델", "정적 지형 모델"

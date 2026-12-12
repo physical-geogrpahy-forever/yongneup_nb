@@ -38,4 +38,50 @@ PB4_AWC_PROFILE_NPY=<awc_profile_bilinear.npy> PB4_OUTLET_FIXED_GRADIENT=0.16833
 
 그 밖의 원고 수치(고도, 순삭박, 출구 하강, 토심 범위, 곡두부와 곡지 축 토심, PFT7 토심과 상부유역면적, EEMT)는 원고에 쓰는 자릿수에서 같다.
 
-민감도 실행(1 km² 유역, 결빙 0 °C, 단위시간 BIOME4)은 아직 이전 수분량으로 돌린 것이다.
+## 원고 그림 (`manuscript_figs/`)
+
+그림 5-9(평균시계열, 고도지도, 토심지도, 식생유형비율, 식생유형지도)를 이번 결과로 다시 그렸다. 원고 그림과 같은 스크립트를 쓴다.
+
+```
+PB4_FINAL_DIR=final_fab30_fg_sg250_awc_20261212 PB4_FIG_OUT=<출력 폴더> python plots/plot_manuscript_set.py
+```
+
+- `PB4_FIG_OUT`은 이번에 더한 환경변수다(없으면 이전처럼 `plots/manuscript_figs`).
+- 지도용 시점 래스터: `snapshot_maps/`(21, 15, 10, 5, 0 ka의 고도, 토심, 생물군계)
+- 생물군계 집계: `tools/biome_native/biome_native.py` → `biome_native_cells.csv`
+- 이번 실행에서는 `main()` 전체가 아니라 그림 5-9 함수만 불렀다. `validation()`이 읽는 `park_native.csv`는 이전 6그룹 채점 방식이라 현재 교목 PFT 4그룹 자료에서 돌지 않는다(원고 그림이 아님).
+
+## 민감도 실행 (`sensitivity/`, 모두 격자별 수분량)
+
+| 실행 | 패키지 변경 | 수분량 배열 | 시간 |
+|---|---|---|---|
+| 1 km² 유역 | 입력을 `../final_fab30_fg_sg250_20261203/sensitivity/basin_1km2/inputs`로 교체, 설정 `../final_fab30_20261113/sensitivity/basin_1km2/run/run_config_CHELSA21K.json`, 유역 출구 경사 auto | `sensitivity/basin_1km2/inputs/awc_profile_bilinear_1km2.npy` (41 x 49, 본 유역과 겹치는 36열은 차이 0) | 41분 |
+| 결빙 기준 0 °C | `sensitivity/frozen_soil_0C/biome4_frozen_0C.diff` | 본 실행과 같음 | 19분 |
+| 단위시간 BIOME4 | `sensitivity/substep_biome4/runner_substep_biome4.diff`, `PB4_SUBSTEP_BIOME4=1`, 동적만 | 본 실행과 같음 | 59분 |
+
+두 실행씩 동시에 돌렸다(2코어). 검증은 이전과 같은 스크립트로 하였다(`palaeo_validation/park_reference_scheme.py`, `park_pft_schemes.py`, `tools/biome_native/jang_native_sensitivity.py`, `native_validation_1km2.py`, `pollen_distance_domains.py`, `sensitivity/substep_biome4/compare_fg.py`). 단위시간 실행의 Park 검증은 정적 지형 모델을 본 실행 것으로 두고 돌렸다.
+
+### 본 실행(59.0 ha)의 부록 수치 변화 (이전 → 이번)
+- Park 정확도, 코어 반경 100 m: 동적 0.795(89/112) → 0.804(90/112). 1/d² 가중 2%: 0.795 → 0.804. 반경 100-1,000 m, 거리 가중 모두 0.804.
+- Park 기간 PFT7 격자와 YN-C 코어의 가장 가까운 거리: 28개 시점 모두 88 m 이내(이전 부록 문장은 200 m 이내).
+- 그 밖의 부록 결과(Jang 출현 기준과 비교 범위, 화분대 경계 제외, 화분 출현 기준, 습원 분류군과 포자 처리, PFT 배정 체계)는 같다(`park_method_checks.csv`, `park_pft_schemes*.csv` 이전과 같음).
+- 지형 단위시간: 2,978회 → 2,989회 (1.6-15.6년 같음)
+
+### 1 km² 유역
+- Jang 1개 격자-2% 19/62, 62/62(같음); 3% 35 → 37; 4-5% 19(같음)
+- 화분대 III 온대 낙엽수림 격자 24-36개, 식생 격자의 2.3-3.5%(같음); Park 기간 PFT7 격자 식생 격자의 2.3-3.4%(같음)
+- Park 동적 1개 격자-2% 0.804(같음); 3% 0.589(66/112) → 0.598(67/112)
+- 비교 범위: 반경 100 m와 1/d² 가중 2%에서 0.804 → 0.795(89/112), 반경 200-1,000 m와 1/d 가중은 0.804. Jang은 모든 범위에서 62/62.
+- PFT 배정 체계(`park_pft_schemes_1km2.csv`): 같음
+- `native_validation_1km2.py`의 Park 부분(6그룹 채점)은 현재 4그룹 자료에서 돌지 않아 Jang 부분만 썼다. Park은 `park_reference_scheme_*_1km2.csv`.
+
+### 결빙 기준 0 °C
+- Jang 62/62, 3% 38, 4% 29(모두 같음); Park 0.804, 3% 0.598(같음); PFT 배정 체계 같음
+- 동적 유역 평균 토심 차이 최대 0.0003 m → 0.0010 m(3.8 ka), 평균 고도 차이 최대 0.002 m
+
+### 단위시간 BIOME4 (`compare_per_time.csv`)
+- 지형 단위시간 1.6-12.5년(같음), 2,992회 → 2,979회
+- 유역 평균 고도 차이 최대 0.0003 → 0.0022 m(3.9 ka), 토심 0.0004 → 0.0011 m(17.0 ka), NPP 최대 2.8 gC/m²/yr(6.2 ka, 0.6%, 같음)
+- 우점 PFT가 다른 격자: 120개 시점, 평균 1.1개(0.17%), 최대 17개(12.8 ka) → 134개 시점, 평균 1.3개(0.20%), 최대 16개(12.8 ka)
+- 홀로세 온대 낙엽수림 격자: 100년마다 14-38개, 단위시간 13-39개
+- Jang 62/62, 3% 40 → 39; Park 0.804, 3% 0.616(69/112) → 0.607(68/112)
