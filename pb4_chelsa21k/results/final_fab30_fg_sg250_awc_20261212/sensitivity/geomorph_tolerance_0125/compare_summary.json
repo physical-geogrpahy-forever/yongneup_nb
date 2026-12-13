@@ -1,0 +1,41 @@
+{
+ "elev_mean_maxdiff_m": 0.0004542385770491819,
+ "elev_ka": 4.2,
+ "soil_mean_maxdiff_m": 0.00028981928425619863,
+ "soil_ka": 17.9,
+ "npp_mean_maxdiff": 0.6951219512195053,
+ "npp_ka": 14.7,
+ "cell_H_maxabs_m": 0.08483320474624634,
+ "cell_H_maxabs_ka": 4.6,
+ "cell_H_meanabs_max_m": 0.0004937707137021168,
+ "steps": 5954,
+ "steps_ref": 2989,
+ "dtmin_yr": 0.7812499999999998,
+ "dtmax_yr": 12.499999999999734,
+ "pft_diff_times": 77,
+ "pft_diff_frac": 0.0007585828227950526,
+ "pft_diff_max": 6,
+ "pft_diff_max_ka": 4.6,
+ "biome_diff_times": 76,
+ "biome_diff_max": 4,
+ "holo_b4": [
+  13,
+  38
+ ],
+ "holo_b4_ref": [
+  14,
+  38
+ ],
+ "park_pft7": [
+  17,
+  21
+ ],
+ "park_pft7_ref": [
+  18,
+  21
+ ],
+ "final_elev": 1217.0827210351858,
+ "final_elev_ref": 1217.0823126317512,
+ "final_H": 1.7972816983897204,
+ "final_H_ref": 1.7971519339492783
+}

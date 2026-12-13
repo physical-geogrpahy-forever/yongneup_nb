@@ -85,3 +85,23 @@ PB4_FINAL_DIR=final_fab30_fg_sg250_awc_20261212 PB4_FIG_OUT=<출력 폴더> pyth
 - 우점 PFT가 다른 격자: 120개 시점, 평균 1.1개(0.17%), 최대 17개(12.8 ka) → 134개 시점, 평균 1.3개(0.20%), 최대 16개(12.8 ka)
 - 홀로세 온대 낙엽수림 격자: 100년마다 14-38개, 단위시간 13-39개
 - Jang 62/62, 3% 40 → 39; Park 0.804, 3% 0.616(69/112) → 0.607(68/112)
+
+## 고도 변화 기준 민감도 (`sensitivity/geomorph_tolerance_0125/`, 2026-12-14)
+
+단위시간을 정하는 고도 변화 기준(`science.geomorph_fluvial_max_change_m`, 0.025 m)은 Pelletier et al.(2013)에 값이 없는 수치 허용오차이므로, 0.0125 m로 줄여 동적 지형 모델만 다시 모의하였다. 나머지 설정, 패키지, 환경변수(`PB4_AWC_PROFILE_NPY`, `PB4_OUTLET_FIXED_GRADIENT=0.16833`)는 본 실행과 같다. 정적 지형 모델은 이 기준과 관계없으므로 본 실행 것을 썼다.
+
+```
+PB4_AWC_PROFILE_NPY=<awc_profile_bilinear.npy> PB4_OUTLET_FIXED_GRADIENT=0.16833 python run_tol.py 0.0125 <출력>
+python compare_tol.py <출력> <작업 폴더>
+python ../../tools/biome_native/jang_native_sensitivity.py <작업 폴더>/cells_biome_pft_veg.csv.gz jang_native_sensitivity.csv
+python ../../palaeo_validation/park_reference_scheme.py <패키지 embedded_data> <model_static(본 실행)과 model_dynamic(이번 실행)을 둔 폴더> _tol0125
+```
+
+- 실행 시간 1,044초. 단위시간 0.8-12.5년, 5,954회(본 실행 1.6-15.6년, 2,989회)
+- 유역 평균 고도 차이 최대 0.00045 m(4.2 ka), 토심 차이 최대 0.00029 m, NPP 차이 최대 0.7 gC/m²/yr(14.7 ka)
+- 격자별 토심 차이 최대 0.085 m(4.6 ka): 4.7 ka 무렵 토양층이 빠르게 쌓인 1개 격자에서 그 시기가 한 시점 앞당겨짐(0.0125 m / 0.025 m: 4.7 ka 0.127/0.050, 4.6 ka 0.210/0.126, 3.9 ka 0.541/0.539 m). 0.05 m 초과는 13개 시점, 시점마다 1개 격자
+- 우점 PFT 차이: 77개 시점, 최대 6개 격자(4.6 ka), 전체 격자와 시점의 0.08%
+- 홀로세 온대 낙엽수림 격자 13-38개(본 실행 14-38개), Park 기간 PFT7 격자 17-21개(18-21개)
+- Jang: 1개 격자-2% 19/62, 62/62(같음); 3% 39 → 38; 4% 29, 5% 19(같음)
+- Park: 1개 격자-2% 0.554, 0.804(같음); 3% 0.607 → 0.598(67/112)
+- 부록 반영: `민감도 분석 부록 수정본 안 20261214` (⑤ 방법, ①②③ 결과, 표 1, 2, 5, 논의). 본문에는 넣지 않음.
