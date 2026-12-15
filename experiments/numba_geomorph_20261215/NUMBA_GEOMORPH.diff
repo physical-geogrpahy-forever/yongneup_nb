@@ -1,0 +1,87 @@
+--- pkg/orig_patched/pb4studio/pelletier_geomorph.py	2026-12-15 11:51:00.802589221 +0900
++++ pkg/PB4Studio_v6.6.3_CHELSA21K/pb4studio/pelletier_geomorph.py	2026-12-15 11:54:51.452443789 +0900
+@@ -112,6 +112,18 @@
+     (1, -1, np.sqrt(2.0)),  (1, 0, 1.0),   (1, 1, np.sqrt(2.0)),
+ ]
+ 
++# Compiled kernels (bit-identical to the loops below); opt in with PB4_NUMBA=1.
++_USE_NUMBA = os.environ.get("PB4_NUMBA", "0").strip() == "1"
++if _USE_NUMBA:
++    from . import _geomorph_numba as _gn
++
++
++def _open_mask(shape, cells) -> np.ndarray:
++    m = np.zeros(shape, dtype=np.bool_)
++    for r, c in cells:
++        m[int(r), int(c)] = True
++    return m
++
+ 
+ def snap_outlet_to_grid(
+     outlet_x: float,
+@@ -285,6 +297,20 @@
+     if not valid_open:
+         return np.where(land, z, np.nan), np.where(land, 0.0, np.nan), source_idx, valid_open
+ 
++    if _USE_NUMBA:
++        _gn.priority_flood(
++            z, land,
++            np.array([r for r, _ in valid_open], dtype=np.int64),
++            np.array([c for _, c in valid_open], dtype=np.int64),
++            filled, pathdist_cells, source_idx, visited,
++        )
++        missing = land & (~visited) & np.isfinite(z)
++        filled[missing] = z[missing]
++        pathdist_cells[missing] = 0.0
++        filled = np.where(land, filled, np.nan)
++        pathdist_cells = np.where(land, pathdist_cells, np.nan)
++        return filled, pathdist_cells, source_idx, valid_open
++
+     heap = []
+     counter = 0
+     for k, (r, c) in enumerate(valid_open):
+@@ -411,6 +437,20 @@
+     receiver_col = np.tile(np.arange(ncols)[None, :], (nrows, 1))
+     slope_to_receiver = np.zeros((nrows, ncols), dtype="float64")
+ 
++    if _USE_NUMBA:
++        receiver_row = np.ascontiguousarray(receiver_row, dtype=np.int64)
++        receiver_col = np.ascontiguousarray(receiver_col, dtype=np.int64)
++        _gn.d8_receivers(z_route, land, _open_mask(land.shape, valid_open), float(dx_m),
++                         receiver_row, receiver_col, slope_to_receiver)
++        valid = np.flatnonzero(land.ravel() & np.isfinite(z_route.ravel()))
++        order = valid[np.argsort(z_route.ravel()[valid])[::-1]]
++        area_m2 = np.zeros((nrows, ncols), dtype="float64")
++        area_m2[land] = float(dx_m) * float(dx_m)
++        _gn.d8_accumulate(np.ascontiguousarray(order, dtype=np.int64), ncols, receiver_row, receiver_col, area_m2)
++        area_m2 = np.where(land & np.isfinite(area_m2), area_m2, 0.0)
++        slope_to_receiver = np.where(land & np.isfinite(slope_to_receiver), slope_to_receiver, 0.0)
++        return area_m2, receiver_row, receiver_col, slope_to_receiver, z_route, sink_fill_depth
++
+     for r in range(nrows):
+         for c in range(ncols):
+             if not land[r, c] or not np.isfinite(z_route[r, c]):
+@@ -538,7 +578,9 @@
+     # Exact Euclidean lower envelope, evaluated in row blocks.
+     rr = coords[:, 0].astype("float64")
+     cc = coords[:, 1].astype("float64")
+-    for i0 in range(0, n, bs):
++    if _USE_NUMBA:
++        _gn.threshold_envelope(values, rr, cc, dx, sc, lowered_values)
++    for i0 in (range(0) if _USE_NUMBA else range(0, n, bs)):
+         i1 = min(i0 + bs, n)
+         dr = (rr[i0:i1, None] - rr[None, :]) * dx
+         dc = (cc[i0:i1, None] - cc[None, :]) * dx
+@@ -735,6 +777,12 @@
+     if not np.isfinite(p) or p <= 0.0:
+         raise ValueError("mfd_slope_exponent must be finite and > 0")
+ 
++    if _USE_NUMBA:
++        _gn.mfd_accumulate(np.ascontiguousarray(order, dtype=np.int64), np.ascontiguousarray(z),
++                           np.ascontiguousarray(land), _open_mask(land.shape, open_set),
++                           float(dx_m), p, area)
++        return np.where(land & np.isfinite(area), area, 0.0)
++
+     for idx in order:
+         r, c = int(idx // ncols), int(idx % ncols)
+         if (r, c) in open_set:
