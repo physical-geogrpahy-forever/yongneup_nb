@@ -2,11 +2,11 @@
 
 원고(hwpx)의 그림과 같은 구성으로 최종 실행 결과를 다시 그린다.
   기후            CHELSA-TraCE21k 연평균기온과 연강수량
-  고도지도        동적, 정적 지형 모델과 그 차이 (21, 15, 10, 5, 0 ka)
+  고도지도        동적, 정적 지형 모형과 그 차이 (21, 15, 10, 5, 0 ka)
   토심지도        같은 구성
   평균고도, 평균토심, 평균NPP   유역 평균 시계열
   식생유형비율    BIOME4 생물군계의 면적 비율 (생물군계를 묶지 않고 그대로 표시)
-  식생유형지도    생물군계 지도와 두 모델의 생물군계 비교
+  식생유형지도    생물군계 지도와 두 모형의 생물군계 비교
 모델 구성 다이어그램은 원고의 그림을 그대로 쓴다(manuscript_figs/모델구성_원고.png).
 
 사용법: python plot_manuscript_set.py
@@ -36,7 +36,7 @@ CLIMATE = ROOT / "data" / "YONGNEUP_CHELSA_TRACE21k_ENVICLOUD_RAW_WIDE.csv"
 OUT = Path(os.environ.get("PB4_FIG_OUT", HERE / "manuscript_figs"))
 
 DYN_C, STA_C = "firebrick", "royalblue"
-DYN_L, STA_L = "동적 지형 모델", "정적 지형 모델"
+DYN_L, STA_L = "동적 지형 모형", "정적 지형 모형"
 AGES = (21, 15, 10, 5, 0)
 XLABEL = "연대 (ka)"
 
@@ -145,7 +145,7 @@ def cube_maps(key):
     return out["dynamic"], out["static"]
 
 
-def map_board(var, name, cmap, label, dlabel, vmin=None, arrays=None):
+def map_board(var, name, cmap, label, dlabel, vmin=None, arrays=None, out=None):
     if arrays is None:
         dyn = [read("model_dynamic", k, var) for k in AGES]
         sta = [read("model_static", k, var) for k in AGES]
@@ -189,11 +189,11 @@ def map_board(var, name, cmap, label, dlabel, vmin=None, arrays=None):
             cb.set_label(dlabel)
         cb.outline.set_linewidth(0.6)
     fig.legend(handles=[CORE_HANDLE], loc="lower left", bbox_to_anchor=(0.05, -0.01))
-    ts.save(fig, OUT, name)
+    ts.save(fig, out or OUT, name)
 
 
 def vegetation_ratio():
-    """원고 그림 8: (a) 동적 지형 모델, (b) 정적 지형 모델의 생물군계 면적 비율.
+    """원고 그림 8: (a) 동적 지형 모형, (b) 정적 지형 모형의 생물군계 면적 비율.
     세로축을 BREAK에서 끊어 BREAK-100% 구간을 늘려 그림(비율이 작은 생물군계를 보이기 위함)."""
     d = pd.read_csv(BIOME, encoding="utf-8-sig")
     BREAK = 90
@@ -258,7 +258,7 @@ def vegetation_maps():
     an = BoundaryNorm([-0.5, 0.5, 1.5], 2)
     fig = plt.figure(figsize=(ts.WIDTH, 0.66 * ts.WIDTH))
     gs = fig.add_gridspec(3, 5, left=0.06, right=0.99, bottom=0.2, top=0.94, wspace=0.06, hspace=0.18)
-    for i, (arrs, rl, cm, nm) in enumerate(((dyn, DYN_L, vc, vn), (sta, STA_L, vc, vn), (agree, "두 모델 비교", ac, an))):
+    for i, (arrs, rl, cm, nm) in enumerate(((dyn, DYN_L, vc, vn), (sta, STA_L, vc, vn), (agree, "두 모형 비교", ac, an))):
         for j, (k, a) in enumerate(zip(AGES, arrs)):
             ax = fig.add_subplot(gs[i, j])
             ax.imshow(np.ma.masked_invalid(a), cmap=cm, norm=nm, interpolation="nearest")
@@ -269,14 +269,14 @@ def vegetation_maps():
                 ax.set_ylabel(rl, fontsize=8)
     shown = set(np.unique(np.concatenate([x[np.isfinite(x)] for x in dyn + sta])).astype(int))
     v = [Patch(facecolor=col, label=veg_label(n)) for i, (n, col, _) in enumerate(VEG) if i in shown]   # 지도에 나타난 생물군계만
-    e = [Patch(facecolor="#d9d9d9", label="두 모델 같음"), Patch(facecolor="#e31a1c", label="두 모델 다름"), CORE_HANDLE]
+    e = [Patch(facecolor="#d9d9d9", label="두 모형 같음"), Patch(facecolor="#e31a1c", label="두 모형 다름"), CORE_HANDLE]
     fig.legend(handles=v, loc="lower center", ncol=3, bbox_to_anchor=(0.5, 0.045), handlelength=1.0, columnspacing=0.8, fontsize=7)
     fig.legend(handles=e, loc="lower center", ncol=3, bbox_to_anchor=(0.5, 0.0), handlelength=1.2, columnspacing=1.2)
     ts.save(fig, OUT, "식생유형지도")
 
 
 def validation():
-    """고식생 검증 요약: 정적 지형 모델(파랑)에서 동적 지형 모델(빨강)로의 변화."""
+    """고식생 검증 요약: 정적 지형 모형(파랑)에서 동적 지형 모형(빨강)로의 변화."""
     jang = pd.read_csv(FINAL / "tools" / "biome_native" / "jang_native_vs_rule.csv", encoding="utf-8-sig")
     jang = jang[(jang["classes"] == "원래 생물군계") & (jang["threshold"] == 0.01)].set_index("model")["total"]
     park = pd.read_csv(FINAL / "tools" / "biome_native" / "park_native.csv", encoding="utf-8-sig")
@@ -331,7 +331,7 @@ def main():
     series("평균NPP", "mean_npp", "평균 NPP (gC/m²/yr)")
     vegetation_ratio()
     vegetation_maps()
-    map_board(None, "NPP지도", "Greens", "NPP (gC/m²/yr)", "NPP 차 (gC/m²/yr)", vmin=0.0, arrays=cube_maps("npp_node"))
+    map_board(None, "NPP지도", "Greens", "NPP (gC/m²/yr)", "NPP 차 (gC/m²/yr)", vmin=0.0, arrays=cube_maps("npp_node"), out=FINAL / "부록그림")
     map_board(None, "EEMT지도", "plasma", "EEMT (MJ/m²/yr)", "EEMT 차 (MJ/m²/yr)", arrays=cube_maps("eemt_node"))
     series("평균EEMT", "mean_eemt", "평균 EEMT (MJ/m²/yr)")
     validation()

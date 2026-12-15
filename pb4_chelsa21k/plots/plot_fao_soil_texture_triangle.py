@@ -116,7 +116,7 @@ def main() -> None:
         assert fao_class(float(r["sand_pct"]), 100 - float(r["sand_pct"]) - float(r["clay_pct"]), float(r["clay_pct"])) == 2
     pts = [point(float(r["sand_pct"]), float(r["clay_pct"])) for r in rows]
     ax.scatter([q[0] for q in pts], [q[1] for q in pts], s=2.5, linewidths=0, color="#000000",
-               alpha=0.8, zorder=7, label="모델 유역(0-200 cm)")
+               alpha=0.8, zorder=7, label="모형 유역(0-200 cm)")
     ax.legend(loc="upper right", frameon=False, fontsize=7, handletextpad=0.4, markerscale=2.5)
     ax.text(*point(25, 58), "세립질", ha="center", va="center", zorder=6)
     ts.save(fig, OUT, NAME)

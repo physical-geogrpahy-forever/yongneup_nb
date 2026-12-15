@@ -49,7 +49,7 @@ def panel(ax, letter: str) -> None:
 
 def save(fig, out_dir: Path, stem: str) -> None:
     out_dir.mkdir(parents=True, exist_ok=True)
-    fig.savefig(out_dir / f"{stem}.png", dpi=600, bbox_inches="tight", facecolor="white")
+    fig.savefig(out_dir / f"{stem}.png", dpi=int(__import__("os").environ.get("PB4_DPI", "600")), bbox_inches="tight", facecolor="white")
     fig.savefig(out_dir / f"{stem}.svg", bbox_inches="tight", facecolor="white")
     plt.close(fig)
     print(out_dir / f"{stem}.png")
