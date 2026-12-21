@@ -36,3 +36,24 @@
 ## 판정 (2026-12-21)
 - 경관 규모(stream power 변수)에서 입경별 플럭스를 따로 굴리는 erosion-deposition 모델은 아직 원문으로 확인하지 못함. SPACE, Yuan 2019, Guerit 2019는 대표 입경 하나의 V(또는 G).
 - 입경별 확장의 근거는 Davy and Lague 2009 식 (8) ξi = q/(d*i vS,i). vS,i는 입경 함수(Dietrich 1982 또는 Ferguson and Church 2004). 미사, 점토는 d* ≈ 1(Z < 0.1)이라 ξ = q/vS로 닫힘. 모래는 d*가 Rouse 수, 곧 전단 속도 u*에 따르므로 수심이 필요함. Pelletier 2013은 수심을 계산하지 않음: 남은 구멍.
+
+## Yuan, Braun, Guerit, Rouby, Cordonnier 2019, JGR Earth Surface 124: 1346–1365 (사용자 제공 PDF; https://doi.org/10.1029/2018JF004867)
+- 1349쪽 식 (9): "Lf = qw/(d* vs) = ... = p̃A/(WG), with G = d* vs/p0", "G is a dimensionless deposition coefficient, which is a function of the sediment concentration ratio in transport, the settling velocity of sediment, and the mean precipitation rate."
+- 1349쪽 식 (11): ∂h/∂t = U − Kf p̃^m A^m S^n + (G/(p̃A)) ∫A (U − ∂h/∂t) dA.
+- 1350쪽: "this modified SPL formulation is constructed by considering fluxes, and, therefore, it does not specifically consider the effect of grain size. However, the mathematical definition of G in (9) makes it related to the size of the sediments in transport through the settling velocity vs. In this work, we consider G = d* vs/p0 as a whole".
+- 1350쪽: 퇴적물로 덮인 곳은 Kfs, 기반암은 Kfb (h > hbase 여부로 전환).
+- 1351쪽: "if the value of the deposition coefficient G is null ... the new algorithm is identical to the basic FastScape algorithm". 수렴 조건 "converge unconditionally at least when G/p̃ ≤ 1". 흐름 방향은 최급경사 단일 방향(receiver).
+- 1354쪽: "the value of G/p̃ = 1 corresponds to the transition from detachment-limited to transported-limited behavior."
+- 1360쪽: "the model is built in fluxes and it does not account for grain-size distribution (i.e., the eroded material behaves as a single grain-size material). ... Multiple grain sizes can be incorporated into the model framework by splitting the flux into different loads associated with different deposition coefficients. This would also require to track grain size, which is not trivial to perform in Davy and Lague's (2009) flux-based formulation."
+- 코드: https://github.com/fastscape-lem/fastscapelib-fortran
+
+## Guerit et al. 2019, Geology 47(9): 853–856 (사용자 제공 HAL 원고; https://doi.org/10.1130/G46356.1)
+- 원고 5–6쪽 식 (4), (8): G = 1/(Pζ), 산지와 선상지 경계의 하천 경사로 G = SF^n/(SR^n − SF^n).
+- 원고 9쪽 이하(자연 68개): "ranges from ∼0 to 3.1"; "About 1/3 of the natural systems studied here show a G lower than 0.4 ... close to a pure DL mode"; "we propose that G > 0.4 indicates a system tending toward a TL mode."
+- 원고 11쪽: ζ = 1/(d* vs)인데 "The estimated values of ζ for the natural systems lead to unrealistic low settling velocities of maximum 10^-8 m/s. When measured from natural topography, the apparent scaling factor thus appears to be overestimated." 원인 후보로 형성 당시 강수의 과소평가, 강우의 간헐성.
+- 원고 9쪽: 같은 지역 안에서 암상 차이가 "differences in Kf and in grain sizes"를 낳을 수 있다고 언급.
+
+## 판정 (2026-12-21, 추가)
+- Pelletier 2013 유수 침식 Ef = K(A/w)|∇z|, w = gA^(1/2)은 K A^(1/2) S/g로, Yuan 2019 식 (11)에서 m = 0.5, n = 1, G = 0인 경우와 같은 꼴. 레골리스 K와 기반암 K/F의 전환은 Yuan의 Kfs, Kfb 전환과 대응. 따라서 Yuan 2019 식 (11)이 Pelletier와 충돌하지 않는 뼈대.
+- 입경별 G는 Yuan 2019가 구조만 제안(유량을 입경별로 나누고 각기 다른 G)했고 실제 구현과 값은 없음. Guerit 2019는 물리적 침강 속도로 계산한 G가 자연 지형과 맞지 않음을 보임. 따라서 입경별 G를 침강 속도로 직접 계산하는 것은 근거 없음.
+- 남은 확인 대상(입경 여러 개를 실제로 굴린 경관 모델): Gasparini 박사논문(MIT, CHILD), Guerit et al. EGU2017 초록(FastScape 다입경, 예비), Carretier et al. 2023 CIDRE(입경별 퇴적 확률), Wild et al. 2025 GravelScape(자갈 세립화). 우리 모델의 흐름 방향 방식(단일 또는 다중)이 Yuan 해법과 맞는지도 확인 필요.
