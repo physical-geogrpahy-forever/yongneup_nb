@@ -92,3 +92,12 @@ CV: https://geo.arizona.edu/sites/default/files/pelletier_cv_25.pdf
 - 1268–1269쪽, 식 (3): NPP_i = 3000/[1 + e^(1.315 − 0.119·MAT_i)]·(days_i/365), Peff가 있는 달만 합산. Enpp = NPP × 22.2 kJ g−1.
 - 1269쪽, 식 (4): Clay = PMI × Ein. 표 2 PMI(Drever and Clow 1995): 화강암 1.0, 반려암 5.0, 현무암 5.0, 안산암 2.3, 유문암 2.3. 변성암, 퇴적암은 기원이 섞여 있어 제외.
 - 판정: Shepard 2017 관계식의 EEMT(Rasmussen et al. 2011 전지구 지도)는 이 방식. 점토용 TPE는 이 식으로 따로 계산하고, 펠레티어 지형 계산의 EEMT는 그대로 둠.
+
+## 10. Pelletier 2012, ESPL 37: 37–51 (사용자 제공 전문, https://doi.org/10.1002/esp.2187)
+- 1쪽 초록: "fluvial and slope‐wash modification of soil‐mantled landscapes is best represented by a combination of transport‐limited and detachment‐limited conditions with the relative importance of each approximately equal to the ratio of sand and rock fragments to silt and clay in the eroding soil."
+- 4쪽: Walnut Gulch Lucky Hills 3, 4 유역에서 전체 이동량의 76 %, 63 %가 하상 운반(bed load), 표층 토양의 모래와 암편은 82 %.
+- 5쪽: Rouse 수 계산으로 부유 운반에서 하상 운반으로 바뀌는 곳이 미사와 모래 경계 부근. "Clearly more data are needed to conclude that the ratio of bed load to suspended load ... is approximately equal to the ratio of sand and rock fragments to silt and clay."
+- 3쪽: 한쪽 조건이 충분히 우세하면 끝점 모델(DL 또는 TL 하나)을 지질 시간 규모에 쓰는 편이 나을 수 있음.
+- 8쪽: DL 모델 식 (8), TL 모델 식 (9)–(10)을 따로 제시. 두 조건을 섞는 하나의 식은 없음.
+- 12–13쪽: CONUS 토양자료(Miller and White 1998)로 비율 R(모래+암편 : 미사+점토)을 지도화. R < 0.5는 DL 우세, R > 2는 TL 우세, 그 사이는 섞임.
+- Pelletier et al. 2013(프로젝트 원문 기록 751쪽 식 16)은 레골리스 유수 침식을 DL 끝점 모델로 둠.
