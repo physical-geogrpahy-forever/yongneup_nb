@@ -92,3 +92,9 @@
   3. 병렬: 한 영역은 한 실행. 유역별 병렬 대신 G 민감도 실행 4개와 다른 영역(영서 유역 등)을 동시에 돌려 코어를 씀. 실행 시간은 시험으로 실측.
   4. 영서 유역(용늪 포함)은 서해로 흐르므로 별도 영역. 태백산맥 주 분수계는 두 영역의 닫힌 경계로 고정됨.
   5. G를 Guerit 방법으로 잴 선상지가 해안 영역 안에 없을 가능성이 높아 민감도 실행이 기본이 됨.
+
+## 9. 해안 전체가 유출구일 때 퇴적 항이 필요한가 (2026-12-21)
+- Yuan 2019 1352–1353쪽: 정상 상태 경사, 하천 종단 고도, 반응 시간이 모두 (1 + G/p̃)^(1/n)배가 되며 "the effect of sediment deposition (on most morphometric measures and scales) can be included in the SPL erosion coefficient Kf by simply redefining this constant in the following way: K′f = Kf/(1 + G/p̃)" (식 32), "the value of the constant G cannot be easily derived from the concavity of rivers, the total relief of river channels, or the response time".
+- Yuan 2019 1356쪽: 순퇴적이 없는 융기 지역에서도 "the reduction in erosion rate due to sediment deposition ... is key to capture landscape evolution".
+- 판정: 출구가 해안 전체여도 퇴적 항은 하천 안에서 침식을 줄이는 쪽으로 작동하므로 사라지지 않음. 그러나 침식만 일어나는 산지에서는 그 효과가 침식계수를 줄인 것과 구별되지 않음(식 32). 퇴적 항이 따로 필요한 곳은 흙이 실제로 쌓이는 하곡 바닥, 해안 평야, 석호이며, 이곳의 토성과 흙 나이가 학위논문의 토성 장부와 검증에 직접 걸림.
+- 새 충돌 항목: 현 모델의 K0(0.02)는 퇴적 항 없이 쓰는 값. G > 0을 그대로 더하면 퇴적 효과를 이중으로 넣을 수 있음(식 32). G 민감도 실행에서는 K0를 (1 + G)배로 올려 산지 정상 상태 기복을 맞춘 조합과 그대로 둔 조합을 구분해야 함.
