@@ -101,3 +101,8 @@ CV: https://geo.arizona.edu/sites/default/files/pelletier_cv_25.pdf
 - 8쪽: DL 모델 식 (8), TL 모델 식 (9)–(10)을 따로 제시. 두 조건을 섞는 하나의 식은 없음.
 - 12–13쪽: CONUS 토양자료(Miller and White 1998)로 비율 R(모래+암편 : 미사+점토)을 지도화. R < 0.5는 DL 우세, R > 2는 TL 우세, 그 사이는 섞임.
 - Pelletier et al. 2013(프로젝트 원문 기록 751쪽 식 16)은 레골리스 유수 침식을 DL 끝점 모델로 둠.
+
+## 11. 토성에 따른 운반 조건: 펠레티어의 실제 적용 방식
+- Pelletier, Nichols, Nearing 2016, ESurf 4: 471–488, 8쪽: "Pelletier (2012) addressed the geomorphic conditions under which transport-limited vs. detachment-limited conditions are likely to occur, taking into account data for the relative proportion of sediment transported as bed-material load vs. wash load ... He concluded that among these two end-member models, WGEW is most accurately considered to be transport limited." 그 결과 Ef = (1/ε0)∇·qs (식 2), 총 침식 E = (1/ε0)∂qs/∂x − D∇²z (식 3).
+- Pelletier et al. 2013(애리조나 화강암 산지)은 DL 끝점, Pelletier et al. 2016(Walnut Gulch, 표층 모래+암편 82 %)은 TL 끝점. 즉 펠레티어는 연구 지역마다 Pelletier 2012의 토성 기준으로 두 끝점 가운데 하나를 고름. 두 조건을 섞는 식은 펠레티어 논문에서 찾지 못함.
+- 확인했으나 해당 없음: Abramson, Pelletier 외(광산 복원지 침식 모델 RITCH, Rillgen2D, https://papers.acg.uwa.edu.au/d/2215_76_Chataut/76_Chataut.pdf)는 피복 자갈(armour) d50을 쓰고 토양 토성은 다루지 않음. "How to build an erosionally resistant hillslope"(GSA Special Paper, CV에 in review)는 공개본을 찾지 못함.
