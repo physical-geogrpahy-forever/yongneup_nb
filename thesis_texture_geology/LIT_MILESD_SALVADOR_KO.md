@@ -35,3 +35,16 @@
 - 충돌: 화학적 풍화와 점토 생성(흙 질량 손실).
 - 모암별 설정값: 두 논문 모두 없음. MILESD는 광물을 다루지 않고 지질 차이를 앞으로 할 일로 남김. Salvador-Blanes는 광물 조성으로 지질을 넣는 틀을 주지만 광물별 부서짐 저항 R0에 출처가 없음.
 - 물리적 풍화 상수 k1, c1, c2: 자료에 맞춘 값이 아니라 Salvador-Blanes의 기본 시나리오를 재현하도록 고른 값. Salvador-Blanes의 기본값도 자료에 맞춘 것이 아님.
+
+## 5. Román-Sánchez, Temme, Willgoose, van den Berg, Gura, Vanwalleghem 2021, Geoderma 383: 114753
+링크: https://doi.org/10.1016/j.geoderma.2020.114753 (사용자 제공 PDF 전문 대조)
+
+- 자료(3–5쪽, 표 1, 2): 스페인 Sierra Morena 풍화 단면 8개(석영암 2, 편암 3, 편마암 2, 셰일 1), 36개 층의 입도. 고운 입자 경계는 0.0063, 0.063, 0.63, 2 mm(6쪽: "following the World Reference Base"). USDA 경계(0.002, 0.05 mm)와 다름.
+- 방법(6쪽): 아래층 입도를 시작값으로 위층 입도를 모의. "Models were run with 1000-time steps between the down and the up-soil layer, which was assumed 10 ka of soil evolution". 모형 12개는 입자가 쪼개지는 모양(몇 조각, 어떤 크기)만 다름(표 3). 부서지는 속도는 맞추지 않음.
+- 결과(12쪽): "Each of these four factors are significant determinants of model performance" / "there are also examples where several models perform almost equally well". 표 5에서 대부분 층의 NSE가 여러 모형에서 0.99 안팎으로 비슷함.
+- 결론(14쪽): "At a basic level, we can claim that the mechanisms of weathering are a function of lithology." 단 편암은 단면마다 다른 범주(Sch1 fragmentation, Sch2 spallation), 셰일은 층마다 다른 범주.
+- 화강암: 없음. 같은 지역 화강암은 Román-Sánchez et al. 2019a, Geoderma 352: 228–240.
+
+## 6. 판정 (5까지 종합)
+- Salvador-Blanes 2007 → MILESD 2013 → Lorica 2016 → Román-Sánchez 2021로 이어지는 문헌에 모암별 물리적 풍화 속도나 공급 입도의 수치는 없음.
+- Román-Sánchez 2021은 모암에 따라 부서지는 모양이 다르다는 것만 보였고, 속도는 10 ka로 가정함. MILESD 식의 상수로 옮길 수치가 아님.
