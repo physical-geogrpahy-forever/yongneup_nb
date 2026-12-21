@@ -70,3 +70,11 @@ CV: https://geo.arizona.edu/sites/default/files/pelletier_cv_25.pdf
 
 ### Prescott, Pelletier, Chataut, Ananthanarayan 2025, ESurf 13: 239–256 (https://doi.org/10.5194/esurf-13-239-2025)
 - 15쪽: "MFD predicts contributing areas that are similar to those of analytic solutions for idealized cases and of the shallow-water equation solver FLO-2D for more complex landforms." 새 알고리즘 IDS는 하상과 수면 경사가 크게 다를 때를 위한 것.
+
+## 7. Pelletier 2013의 EEMT와 우리 코드 대조 (원문: 프로젝트 문서 CITATION_FULLTEXT_FULL_KO.md의 Pelletier et al. 2013 절)
+- 744쪽 [9]–[10]: EEMT = EPPT + EBIO, EPPT = ΔT·Cw·Peff (1), EBIO = NPP·hBIO (2), Peff = PPT − ET. NPP, ET 지도가 없는 곳을 위해 Chorover et al. 2011의 회귀식(지형 미기후로 보정한 기온 T, 연강수 P, VPD)을 씀(식 3).
+- 752–753쪽 [37], [41]: 수치모델 한 번의 모의 안에서 EEMT는 영역 전체에 균일. 즉 Pelletier 2013 수치모델에는 격자별 지형 EEMT가 없음.
+- 우리 코드(climate.py 784–829행): 식 (1), (2)를 BIOME4의 격자별 NPP와 월 AET로 직접 계산. 지형 보정 없음. 원고에 이미 밝힌 차이.
+- Shepard 2017의 점토 관계식(표 2)은 Rasmussen et al. 2011의 0.5° 전지구 EEMT(지형 보정 없음)로 세운 것(3쪽 2.2절). 지형 보정 EEMT(Rasmussen et al. 2015)는 Marshall Gulch 적용에만 씀.
+- 판정: 펠레티어 모델과 토성 계산에 같은 EEMT 하나(우리 모델 EEMT)를 쓰면 충돌 없음. 지형 보정 EEMT는 Pelletier 2013에도 없으므로 넣지 않음.
+- 남은 확인: Rasmussen et al. 2011(Biogeochemistry 102: 15–29, https://doi.org/10.1007/s10533-010-9476-8)의 전지구 EEMT가 Peff를 무엇으로 계산했는지. 우리 모델은 강수 − AET. 관계식을 세운 EEMT와 기준이 다르면 TPE 값의 크기가 어긋남.
