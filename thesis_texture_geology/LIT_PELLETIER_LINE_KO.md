@@ -19,5 +19,15 @@
 - 결과(8쪽): 풍화에 강한 암석(화강암, 회장암, Mount Lowe 관입암) 시료와 나머지(편암, 편마암 포함)의 잔차 평균 차이: "the null hypothesis ... cannot be rejected (t = 0.21)."
 - 판정: 펠레티어 자신의 후속 연구에서도 모암에 따른 토양 생성 속도 차이는 통계적으로 확인되지 않음. 화강암과 편마암에 같은 풍화 계수를 쓰는 기존 판단과 맞음.
 
-## 3. 아직 확인 못 한 것
-- Pelletier and Rasmussen 2009a(Water Resources Research 45: W09417, https://doi.org/10.1029/2008WR007319)에서 토양 체류 시간(residence time)을 토심에서 어떻게 계산하는지. Shepard 2017에는 식이 없음.
+## 3. Shepard 2017 전문 대조로 추가 확인 (사용자 제공 PDF)
+- 체류 시간(4쪽): "mean residence time (MRT) was calculated as MRT = h/E, where h is soil depth (m) and E is erosion rate (m yr−1) (Pelletier and Rasmussen, 2009b)". Pelletier and Rasmussen 2009b = Lithosphere 1: 73–80, https://doi.org/10.1130/L3.1
+- TPE(2–3쪽): "EEMT multiplied by the age of the soil system, i.e., EEMT×t". EEMT 자료는 Rasmussen et al. 2011 전지구 지도(New et al. 1999 기후, 0.5°).
+- TPE 단위: 본문(2, 3쪽)은 J m−2, 그림 4 축은 kJ m−2. 표 2의 log10 TPE 평균 8.69와 본문의 EEMT 범위(2235 ~ 200 000 kJ m−2 yr−1, 3쪽), 연대 범위(10년 ~ 4.35 Myr)를 함께 보면 kJ m−2이어야 성립함(J이면 평균 연대가 수십 년이 됨).
+- 표 2(7쪽) 매개변수: 깊이가중 점토(제곱근 변환) µ = 3.66, σ = 2.12, ρ = 0.73; TPE(log10) µ = 8.69, σ = 1.30 (n = 405). 조건부 평균 식 6, 분산 식 7.
+- 면적당 점토 질량(4쪽, 식 8): (ρb)(h)(µ/100)(1 − RF%/100), ρb = 1500 kg m−3로 가정.
+- 경사지 적용(7–8쪽): 깊이가중 점토를 직접 비교하면 r2 = 0.26, 면적당 점토 질량으로 바꾸면 r2 = 0.81, 펠레티어 토심 모델과 결합한 Marshall Gulch에서 r2 = 0.74.
+- 모재(12쪽): "Refining the current approach would require normalization of soil to the particle size distribution of the soil parent material."
+
+## 4. 우리 모델과의 대응
+- 우리 모델 EEMT(pb4studio/climate.py 784–829행): Eppt = cw·ΔT·Peff, Ebio = NPP·hbio, 단위 MJ m−2 yr−1. Rasmussen 계열 같은 식. Shepard의 kJ 단위로 바꾸려면 ×1000.
+- 확인 필요: 퇴적 격자(E ≤ 0)에서 MRT = h/E가 정의되지 않음. Shepard의 결합 적용지는 침식 사면.
