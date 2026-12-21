@@ -44,3 +44,29 @@ CV: https://geo.arizona.edu/sites/default/files/pelletier_cv_25.pdf
 | 넓은 격자의 흐름 경로 계산 | Prescott, Pelletier, Chataut, Ananthanarayan 2025, ESurf 13: 239–256, doi:10.5194/esurf-13-239-2025 | 미확인 |
 | 고기후에서 TPE | Shepard, Pelletier, Schaap, Rasmussen 2018, GRL 45: 11147–11153, doi:10.1029/2018GL078583 | 초록만: 토양 연대가 궤도 주기 간격으로 보존됨. 방법 자료는 아님 |
 | 퇴적 격자의 체류 시간 | 펠레티어 계열에 해당 논문 없음. Shepard 2017이 인용한 Yoo et al. 2007(JGR 112, F02013), Almond et al. 2007(JGR 112, F03S17) | 미확인 |
+
+## 6. 체류 시간, EEMT, 지형 구분, 흐름 경로 (사용자 제공 PDF와 공개 PDF 대조, 2026-12-21)
+
+### Almond, Roering, Hales 2007, JGR 112, F03S17 (https://doi.org/10.1029/2006JF000568)
+- 정의(1쪽): "The mean of this age distribution is defined as the residence time". 나이 분포는 입자가 토양에 들어온 뒤 지난 시간(2쪽).
+- 사면 한 지점의 흙(2쪽): "comprising the flux of colluvial material with an age distribution determined by the transit times of individual soil particles" / "we then define the residence time as the flux-weighted average of the component transit times [Bolin and Rodhe, 1973]."
+- 수렴부(7쪽): 사면의 생성-이동 평형과 달리 "sites of episodic accumulation of a thick colluvial infill, and subsequent evacuation". 이 연구는 수렴부를 분석에서 뺌(16쪽).
+
+### Yoo, Amundson, Heimsath, Dietrich, Brimhall 2007, JGR 112, F02013 (https://doi.org/10.1029/2005JF000402)
+- 5쪽 식 (19): 총 체류 시간 T_Rt = ρhΔx / Qs(x+Δx), "the time required to remove the materials in a soil box ... via soil transport out of the box".
+- 5쪽 식 (20e): 1/T_Rt = 1/T_R↑ + 1/T_R→ (생성에 따른 체류 시간과 위쪽에서 들어오는 이동에 따른 체류 시간의 조합). 식 (14): T_R↑ = ρs hs / E (생성만 있을 때).
+- 5쪽: "the total soil residence time is largely determined by the greater of the two mass fluxes (soil production rate versus soil transport rate)".
+
+### Rasmussen, Pelletier, Troch, Swetnam, Chorover 2015, Vadose Zone Journal 14 (https://doi.org/10.2136/vzj2014.07.0102)
+- 1쪽: EEMT(MJ m−2 yr−1)를 지형(사면 방향, 지역 물 재분배)과 식생을 반영해 계산. 6–7쪽: 지형 반영 일사량으로 기온 보정, 물 재분배는 질량 보존 습윤지수(MCWI), F = Peff − SR.
+- 우리 모델 EEMT(climate.py 818행): Peff = 강수 − AET(BIOME4), 지형에 따른 물 재분배와 사면 방향 일사 보정 없음.
+
+### Pelletier et al. 2016, JAMES 8: 41–65 (https://doi.org/10.1002/2015MS000526)
+- 4쪽: 고지와 저지를 지질도(퇴적층, 마이오세 이후, 미구분 신생대)와 지형 분석으로 구분. 고지 안에서 사면(흐름이 갇히지 않음)과 골짜기 바닥(흐름이 갇힘)을 구분.
+- 4쪽: "upland valley bottoms, while erosional over long time scales, can be areas of significant deposition over short time scales".
+
+### Pelletier, Nichols, Nearing 2016, ESurf 4: 471–488 (https://doi.org/10.5194/esurf-4-471-2016)
+- 8쪽: 하천과 면상 침식을 운반 제한 조건으로 둠, Ef = (1/ε0)∇·qs, ε0 = 0.56 (용적밀도 1500 kg m−3, 입자밀도 2700 kg m−3). 토성, 모암 처리는 없음.
+
+### Prescott, Pelletier, Chataut, Ananthanarayan 2025, ESurf 13: 239–256 (https://doi.org/10.5194/esurf-13-239-2025)
+- 15쪽: "MFD predicts contributing areas that are similar to those of analytic solutions for idealized cases and of the shallow-water equation solver FLO-2D for more complex landforms." 새 알고리즘 IDS는 하상과 수면 경사가 크게 다를 때를 위한 것.
