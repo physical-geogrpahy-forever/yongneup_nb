@@ -78,3 +78,11 @@ CV: https://geo.arizona.edu/sites/default/files/pelletier_cv_25.pdf
 - Shepard 2017의 점토 관계식(표 2)은 Rasmussen et al. 2011의 0.5° 전지구 EEMT(지형 보정 없음)로 세운 것(3쪽 2.2절). 지형 보정 EEMT(Rasmussen et al. 2015)는 Marshall Gulch 적용에만 씀.
 - 판정: 펠레티어 모델과 토성 계산에 같은 EEMT 하나(우리 모델 EEMT)를 쓰면 충돌 없음. 지형 보정 EEMT는 Pelletier 2013에도 없으므로 넣지 않음.
 - 남은 확인: Rasmussen et al. 2011(Biogeochemistry 102: 15–29, https://doi.org/10.1007/s10533-010-9476-8)의 전지구 EEMT가 Peff를 무엇으로 계산했는지. 우리 모델은 강수 − AET. 관계식을 세운 EEMT와 기준이 다르면 TPE 값의 크기가 어긋남.
+
+## 8. Rasmussen et al. 2011, Biogeochemistry 102: 15–29 (사용자 제공 전문, https://doi.org/10.1007/s10533-010-9476-8)
+- 17쪽, 식 (1): EEMT = EBIO + EPPT. EPPT는 "heat influx to soil from precipitation minus evapotranspiration and surface runoff" (Arkley 1963).
+- 18쪽, 식 (3): W = P − SR = ET + F + BIO. 20쪽: EPPT = F·cw·ΔT, F는 "mass flux of precipitation to base flow", ΔT = 기온 − 273 K, 영하이면 EPPT = 0.
+- 실제 자료 계산: 18쪽 표 1 각주 b "Data based on global climate dataset of New et al. (1999) and calculated according to Rasmussen et al. (2005)", 23쪽 그림 2 "EEMT calculated on a monthly time scale following Rasmussen et al. (2005)". 즉 Shepard 2017이 쓴 전지구 EEMT의 실제 계산식은 Rasmussen et al. 2005(Soil Sci. Soc. Am. J. 69: 1266–1274)에 있음.
+- 프로젝트 기록(FULL_REVISION_PROPOSAL_20261208_KO.md, Rasmussen and Tabor 2007 판정): Rasmussen and Tabor 2007은 Peff = P − ETp(잠재증발산)로 정의.
+- 25쪽(모암): P0 = a·e^(b·EEMT)에서 "a and b are fitting parameters that vary with lithology and thereby capture geochemical variation in lithology". 값은 화강암(Riebe et al. 2004 자료)만 있음.
+- 판정: Shepard 관계식의 EEMT는 월 단위, 강수 − 잠재증발산 기준으로 계산된 것으로 보임(Rasmussen 2005 원문 확인 필요). 우리 모델 EEMT는 강수 − 실제증발산이라 같은 곳에서 더 크게 나옴.
