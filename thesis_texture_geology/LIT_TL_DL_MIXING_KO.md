@@ -72,3 +72,16 @@
 - 유수 수송은 Yuan 2019 식 (11)을 뼈대로 하되 G는 대표값 하나(벌크). G = 0이면 현재 Pelletier 2013 구현과 같음.
 - 토성: 퇴적되는 흙의 토성은 상류에서 들어온 흙의 토성 비율을 그대로 따름(입경 선택성 없음). 입경 선택 수송은 경관 규모 근거가 없어 한계로 명시.
 - 남은 구현 문제 두 가지: (1) Yuan의 퇴적 항은 상류 흙 흐름의 합과 같은 기여면적 A를 써야 하는데, 우리 모델은 면적은 MFD, 경사는 D8임. 흙 흐름을 어느 방향망으로 보낼지 정해야 함. (2) 우리 모델은 명시적 계산, Yuan은 음해법(G/p̃ ≤ 1이면 무조건 수렴). 명시적 계산에서 퇴적 항의 안정 조건 확인 필요.
+
+## fastscapelib-fortran 원본 코드 대조 (https://github.com/fastscape-lem/fastscapelib-fortran, 커밋 45f9036, 2024-11-07, GPL-3.0)
+- src/StreamPowerLaw.f90 `StreamPowerLaw` (기본, 다중 방향): 퇴적 항 `elev=ht+(dh-(ht-hp))*g*dx*dy/a`. dh(상류 순침식 누적)는 `dh(ijr)=dh(ijr)+dh(ijk)*mwrec(k,ijk)`로 MFD 가중치를 따라 하류로 보냄. Gauss-Seidel 반복, `if (maxval(g).lt.tiny(g)) err=0.d0`(G = 0이면 반복 없음).
+- src/FlowRouting.f90 `FlowAccumulation`: `a=dx*dy*precip` 후 `a(mrec(k,ijk))=a(mrec(k,ijk))+a(ijk)*mwrec(k,ijk)`. 곧 기여면적과 흙 흐름이 같은 MFD 가중치로 누적됨.
+- `find_mult_rec`: 가중치 = (경사)^p 정규화; p < 0이면 p = 0.5 + 0.6·평균경사.
+- docs/api.adoc: "`p` :: slope exponent for multi-direction flow; the distribution of flow among potential receivers ... is proportional to local slope to power `p`"; "`p = 10.d0` (equivalent to `p` = infinity) corresponds to single direction flow". "`g` :: bedrock dimensionless deposition/transport coefficient"; "`gsed` :: sediment dimensionless deposition/transport coefficient"; 기반암과 퇴적물 구분은 "deposited sediment thickness is less than 1 meter" 기준. "When `g > 0`, the algorithm requires that Gauss-Seidel iterations ... (from 1 when `g` is near 0 to 20 when `g` is near 1)."
+- C++ 판 fastscapelib(커밋 b85cc6b, 2025-06-25)의 eroders(spl.hpp, diffusion_adi.hpp)에는 퇴적 계수 항이 없음.
+
+## 판정 (2026-12-21, 구현 방향)
+- 방향망 문제 해결: 흙 흐름을 기여면적과 같은 Freeman MFD 가중치(우리 모델 지수 1.1, fastscapelib의 p = 1.1과 같은 규칙)로 하류에 보내면 Yuan 식 (11)의 A와 상류 흙 흐름 합이 일치함. fastscapelib 기본 해법이 이 방식.
+- fastscapelib을 통째로 쓰지 않음: 침식 항이 수신 셀별 (a·w)^m/l로 Pelletier 2010 식 (32)의 A/w와 다르고, 흙/기반암 구분이 퇴적층 1 m 기준 전환이라 Pelletier 2013의 "흙 먼저, 남는 힘/F로 기반암" 구조와 다름. Yuan 식 (11)의 퇴적 항만 논문 식에서 직접 구현(GPL 코드 복사 없음).
+- G는 기반암(g)과 퇴적물(gsed) 두 값까지 원본에 있음. 입경별 값은 없음.
+- 계산 방식: Yuan과 fastscapelib의 반복은 침식을 음해법으로 풀기 때문에 필요함. 우리 모델은 침식을 명시적으로 계산하므로, 상류에서 하류 순서로 셀마다 SPACE 식 (31)과 같은 국지 해를 쓰는 한 번의 통과로 풀 수 있는지 확인이 필요(SPACE 식 (31)이 근거 후보). 시간 간격 안정성은 계산으로 확인해야 하는 미확인 항목.
