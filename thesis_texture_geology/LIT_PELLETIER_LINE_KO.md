@@ -31,3 +31,16 @@
 ## 4. 우리 모델과의 대응
 - 우리 모델 EEMT(pb4studio/climate.py 784–829행): Eppt = cw·ΔT·Peff, Ebio = NPP·hbio, 단위 MJ m−2 yr−1. Rasmussen 계열 같은 식. Shepard의 kJ 단위로 바꾸려면 ×1000.
 - 확인 필요: 퇴적 격자(E ≤ 0)에서 MRT = h/E가 정의되지 않음. Shepard의 결합 적용지는 침식 사면.
+
+## 5. 펠레티어 연구 목록(CV 2025판)에서 확장 문제와 맞는 논문
+CV: https://geo.arizona.edu/sites/default/files/pelletier_cv_25.pdf
+
+| 확장 문제 | 논문 | 상태 |
+|---|---|---|
+| 토성(점토) | Shepard, Schaap, Pelletier, Rasmussen 2017, SOIL 3: 67–82 | 원문 대조 끝 (1, 3절) |
+| 지질과 토양 생성 속도 | Pelletier 2017, ESurf 5: 479–492 | 원문 대조 끝 (2절) |
+| 30 m 격자의 지형 반영 EEMT | Rasmussen, Pelletier, Troch, Swetnam, Chorover 2015, Vadose Zone Journal 14, doi:10.2136/vzj2014.07.0102 | 미확인 |
+| 넓은 지역(북한 포함) 토심, 골짜기와 저지 퇴적층 두께 | Pelletier et al. 2016, JAMES 8: 41–65, doi:10.1002/2015MS000526 (자료: https://doi.org/10.3334/ORNLDAAC/1304) | 자료 안내서만 확인: 사면과 골짜기 바닥은 등고선 곡률로 구분, 저지는 지질도의 퇴적층(마이오세 이후)으로 구분, 골짜기 바닥 퇴적층 두께는 양쪽 사면이 지하에서 V자로 이어진다고 보고 계산 |
+| 넓은 격자의 흐름 경로 계산 | Prescott, Pelletier, Chataut, Ananthanarayan 2025, ESurf 13: 239–256, doi:10.5194/esurf-13-239-2025 | 미확인 |
+| 고기후에서 TPE | Shepard, Pelletier, Schaap, Rasmussen 2018, GRL 45: 11147–11153, doi:10.1029/2018GL078583 | 초록만: 토양 연대가 궤도 주기 간격으로 보존됨. 방법 자료는 아님 |
+| 퇴적 격자의 체류 시간 | 펠레티어 계열에 해당 논문 없음. Shepard 2017이 인용한 Yoo et al. 2007(JGR 112, F02013), Almond et al. 2007(JGR 112, F03S17) | 미확인 |
