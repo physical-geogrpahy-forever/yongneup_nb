@@ -57,3 +57,18 @@
 - Pelletier 2013 유수 침식 Ef = K(A/w)|∇z|, w = gA^(1/2)은 K A^(1/2) S/g로, Yuan 2019 식 (11)에서 m = 0.5, n = 1, G = 0인 경우와 같은 꼴. 레골리스 K와 기반암 K/F의 전환은 Yuan의 Kfs, Kfb 전환과 대응. 따라서 Yuan 2019 식 (11)이 Pelletier와 충돌하지 않는 뼈대.
 - 입경별 G는 Yuan 2019가 구조만 제안(유량을 입경별로 나누고 각기 다른 G)했고 실제 구현과 값은 없음. Guerit 2019는 물리적 침강 속도로 계산한 G가 자연 지형과 맞지 않음을 보임. 따라서 입경별 G를 침강 속도로 직접 계산하는 것은 근거 없음.
 - 남은 확인 대상(입경 여러 개를 실제로 굴린 경관 모델): Gasparini 박사논문(MIT, CHILD), Guerit et al. EGU2017 초록(FastScape 다입경, 예비), Carretier et al. 2023 CIDRE(입경별 퇴적 확률), Wild et al. 2025 GravelScape(자갈 세립화). 우리 모델의 흐름 방향 방식(단일 또는 다중)이 Yuan 해법과 맞는지도 확인 필요.
+
+## 여러 입경을 실제로 굴린 경관 모델 (2026-12-21 확인)
+- Gasparini 2003 MIT 박사논문 "Equilibrium and Transient Morphologies of River Networks: Discriminating Among Fluvial Erosion Models" (https://dspace.mit.edu/handle/1721.1/29755; 스크립트 접근 405, WebFetch로 본문 구절 확인, 쪽 번호 없음): 3.3절 "In all cases we consider only two grain sizes." 3.2절 "All equations given here refer to bedload transport; suspended load transport will not be discussed." 수송식은 Meyer-Peter Müller(Komar hiding), Wilcock sand-gravel. 운반 제한 전제. 예시 입경 123 mm와 71 mm, 자갈 40 mm. 학술지판: Gasparini, Tucker, Bras 2004, ESPL 29: 401–421, https://doi.org/10.1002/esp.1031.
+- Carretier et al. 2023 CIDRE V2.0 (GMD 16: 6741–6755, https://doi.org/10.5194/gmd-16-6741-2023): 2016판처럼 개별 입자를 추적하는 방식(우주기원 핵종 농도), 흙의 흐름 자체는 입경 구분 없음.
+- Wild et al. 2025 GravelScape (ESurf 13: 875, 889): FastScape와 Yuan 2019 위에 Fedele and Paola 2007의 자갈 세립화 모델을 얹음. 자갈만 다룸.
+- Guerit et al. EGU2017-12896: FastScape 다입경 예비 작업 초록뿐.
+
+## 우리 모델(PB4Studio v6.6.3) 유수 침식 구현 확인
+- pelletier_geomorph.py 948–978행: 경사는 D8 receiver 경사(slope_to_recv), A/w는 Pelletier 2010 식 (32)의 Freeman MFD 기여면적(지수 1.1). 침식은 명시적 계산 e_potential = (K0/EEMT)·(A/w)·S·dt, 레골리스 먼저 깎고 남는 양을 bedrock_erosion_resistance(F)로 나눠 기반암 침식.
+
+## 판정 (2026-12-21, 최종)
+- 점토, 미사, 모래를 각기 다른 이동 규칙으로 굴리는 경관 규모(수천 년, stream power 변수) 모델은 원문으로 찾지 못함. 있는 것은 자갈-모래 하상 수송(Gasparini), 자갈 세립화(GravelScape), 개별 입자 추적(CIDRE), 수리 규모 다입경(Le Minor).
+- 유수 수송은 Yuan 2019 식 (11)을 뼈대로 하되 G는 대표값 하나(벌크). G = 0이면 현재 Pelletier 2013 구현과 같음.
+- 토성: 퇴적되는 흙의 토성은 상류에서 들어온 흙의 토성 비율을 그대로 따름(입경 선택성 없음). 입경 선택 수송은 경관 규모 근거가 없어 한계로 명시.
+- 남은 구현 문제 두 가지: (1) Yuan의 퇴적 항은 상류 흙 흐름의 합과 같은 기여면적 A를 써야 하는데, 우리 모델은 면적은 MFD, 경사는 D8임. 흙 흐름을 어느 방향망으로 보낼지 정해야 함. (2) 우리 모델은 명시적 계산, Yuan은 음해법(G/p̃ ≤ 1이면 무조건 수렴). 명시적 계산에서 퇴적 항의 안정 조건 확인 필요.
