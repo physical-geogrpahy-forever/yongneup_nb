@@ -86,3 +86,9 @@ CV: https://geo.arizona.edu/sites/default/files/pelletier_cv_25.pdf
 - 프로젝트 기록(FULL_REVISION_PROPOSAL_20261208_KO.md, Rasmussen and Tabor 2007 판정): Rasmussen and Tabor 2007은 Peff = P − ETp(잠재증발산)로 정의.
 - 25쪽(모암): P0 = a·e^(b·EEMT)에서 "a and b are fitting parameters that vary with lithology and thereby capture geochemical variation in lithology". 값은 화강암(Riebe et al. 2004 자료)만 있음.
 - 판정: Shepard 관계식의 EEMT는 월 단위, 강수 − 잠재증발산 기준으로 계산된 것으로 보임(Rasmussen 2005 원문 확인 필요). 우리 모델 EEMT는 강수 − 실제증발산이라 같은 곳에서 더 크게 나옴.
+
+## 9. Rasmussen, Southard, Horwath 2005, SSSAJ 69: 1266–1274 (사용자 제공 전문, https://doi.org/10.2136/sssaj2003.0283)
+- 1268쪽: Peff는 월 강수가 Thornthwaite(1948) 잠재증발산 이상인 달의 강수 − ETp. 영하인 달은 0 °C로 둠. 식 (2): Eppt_i = c·Peff_i·MAT_i, c = 4.18 J g−1 K−1.
+- 1268–1269쪽, 식 (3): NPP_i = 3000/[1 + e^(1.315 − 0.119·MAT_i)]·(days_i/365), Peff가 있는 달만 합산. Enpp = NPP × 22.2 kJ g−1.
+- 1269쪽, 식 (4): Clay = PMI × Ein. 표 2 PMI(Drever and Clow 1995): 화강암 1.0, 반려암 5.0, 현무암 5.0, 안산암 2.3, 유문암 2.3. 변성암, 퇴적암은 기원이 섞여 있어 제외.
+- 판정: Shepard 2017 관계식의 EEMT(Rasmussen et al. 2011 전지구 지도)는 이 방식. 점토용 TPE는 이 식으로 따로 계산하고, 펠레티어 지형 계산의 EEMT는 그대로 둠.
