@@ -17,3 +17,22 @@
 ## 아직 필요한 근거
 - 입자 크기 등급별 V 값의 근거: Davy and Lague 2009(JGR 114, F03007, https://doi.org/10.1029/2008JF001146). HAL 공개본은 스크립트 접근이 막힘.
 - 여러 입자 크기를 동시에 다루는 erosion-deposition 적용 사례(예: Carretier et al. 2016 CIDRE)의 원문 확인.
+
+## Davy and Lague 2009, JGR 114, F03007 (사용자 제공 PDF, 17쪽; https://doi.org/10.1029/2008JF001146)
+- 4쪽 식 (6)–(8): 퇴적 d = c*S vS = d* cS vS, "ξ(q) = q/(d* vS) = vh/(d* vS)" (travel, or saltation, length). vS는 "the net settling velocity after turbulent upward momentum is accounted for; it depends on grain size, shear velocity, etc."
+- 5쪽 [21]: "If ξ is large enough to make the deposition flux much smaller than erosion ... typical for the so-called detachment-limited (DL) equation".
+- 6쪽 [33]: "taking either ξ = ∞ for detachment-limited, or ξ ≪ 1 and equation (12) for transport-limited".
+- 11쪽 [55]: "(1) For small rivers and large particles, most of the entrainment mechanism is bed load, d* is much larger than 1 and the disequilibrium length ξ is small." "(2) Conversely, if the Rouse number of large rivers (or of small particle) is small, d* is close to 1 and the disequilibrium length is defined by the simple relationship ξ = q/vS." Figure 6 caption: "d* is always larger than 1 and smaller than 3 for Rouse numbers Z smaller than 0.1."
+- 11쪽 식 (19): d*는 Rouse 농도 분포와 로그 유속 분포로 계산하며 Rouse 수 Z = vS/(κu*)에 따름. 침강 속도는 Dietrich (1982).
+- 12쪽 Figure 5: 입경 1, 0.25, 0.125, 0.062, 0.03, 0.016 mm(조사~중립 미사)에 대해 ξ 계산. 점토는 그림에 없음.
+- 15쪽 [77]: 무차원 계수는 "about 1 for small Rouse number (Zo < 0.1), but can become very small for larger Zo."
+
+## 후속 연구 (원문 대조)
+- Carretier et al. 2016, ESurf 4: 237–251 (https://doi.org/10.5194/esurf-4-237-2016): 5쪽 식 (7)–(8) ε = K q^m S^n, L = ξq, "ξ [T/L] is a factor depending on particle size and density." 단 6쪽: 수송 플럭스는 "a time average over an implicit distribution of the grain size (this is a volume of transported sediment without specifying its size)"이고, 크기는 개별 역(clast)의 이탈 확률에만 들어감. 9쪽: "Selective deposition could be simply included by allowing the deposition probability to depend on clast size." 즉 입경별 플럭스 모델이 아님.
+- Le Minor, Lague, Howarth, Davy 2025, ESurf 13: 1229–1248 (https://doi.org/10.5194/esurf-13-1229-2025), LM2022 개선판: 2쪽 "LM2022 is a multi-grain-size total load sediment transport model ... based on the erosion–deposition formalism using a transport length". 6쪽 식 (10) ξi = hs,i vs,i / ws,i, 침강 속도는 Ferguson and Church (2004). 식 (15) ėi = Fi ke,i (τ − τr,i). 바닥 전단응력, 수심, 평균 유속이 필요한 수리 규모 식이며 수로 실험 자료로 검증.
+- Yuan et al. 2019, JGR Earth Surface 124: 1346–1365 (https://doi.org/10.1029/2018JF004867): Davy and Lague 식의 O(N) 음해법. 원문 미대조.
+- Guerit et al. 2019, Geology (HAL hal-02397925): 무차원 퇴적 계수 G를 실험 29개, 자연 68개 유역에서 추정. 원문 미대조.
+
+## 판정 (2026-12-21)
+- 경관 규모(stream power 변수)에서 입경별 플럭스를 따로 굴리는 erosion-deposition 모델은 아직 원문으로 확인하지 못함. SPACE, Yuan 2019, Guerit 2019는 대표 입경 하나의 V(또는 G).
+- 입경별 확장의 근거는 Davy and Lague 2009 식 (8) ξi = q/(d*i vS,i). vS,i는 입경 함수(Dietrich 1982 또는 Ferguson and Church 2004). 미사, 점토는 d* ≈ 1(Z < 0.1)이라 ξ = q/vS로 닫힘. 모래는 d*가 Rouse 수, 곧 전단 속도 u*에 따르므로 수심이 필요함. Pelletier 2013은 수심을 계산하지 않음: 남은 구멍.
