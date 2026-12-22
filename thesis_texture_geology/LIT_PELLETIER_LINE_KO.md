@@ -148,3 +148,20 @@ CV: https://geo.arizona.edu/sites/default/files/pelletier_cv_25.pdf
   - 따라서 c, d, K0는 건드리지 않음.
   - 남는 문제는 이동식의 h: 새프롤라이트가 두꺼운 한국 화강암, 편마암 산지에서는 [29]의 가정이 성립하지 않으므로 이동식의 h만 토양/레골리스 비로 줄이는 것이 Pelletier가 지목한 처리. 비율 값의 근거(Crouvi 2013 방법, 대관령 자료)가 필요.
   - 토성 원장의 나이(100~200 kyr)는 레골리스 전체의 평균 나이로는 성립하나, 그 전체를 한 덩이로 섞어 점토를 계산하는 것은 다시 따져야 함.
+
+## 15. 토양과 그 아래 풍화층의 구분 (2026-12-22 추가)
+### Pelletier et al. 2016 JAMES 8, 41–65 (업로드 PDF로 확인, https://doi.org/10.1002/2015MS000526)
+- 1.2절(42쪽): "this high-porosity material is termed regolith and can be divided into a layer of soil above a layer of intact regolith (Figure 1a). Soil is the material that sustains life and is mobile over geologic time scales ... Intact regolith refers to the chemically altered but relatively immobile material between soil and unweathered bedrock [Holbrook et al., 2014]."
+- 2.2.1절(48쪽): 사면 토양 두께는 생성(식 3, P = P0 e^(−h/h0), "h0 is a constant approximately equal to 0.5 m")과 침식(식 2, 곡률 비례)의 균형, 식 (4) h = h0 ln max(P0/(κ∇²z), 1). 여기서 h는 토양(움직이는 층).
+- 2.2.2절(48–49쪽): 그 아래 풍화층 두께는 영구 지하수면 깊이로 추정(Rempe and Dietrich 2014; Fan et al. 2013). "we have less confidence in our ability to estimate regolith thickness than we have for any other variable in the data set", "regolith thicknesses are typically in the range of 10–40 m".
+- 뜻: Pelletier 계열에서 생성식과 이동식의 h는 움직이는 토양. 2013 [29]는 새프롤라이트가 적어 둘이 같다고 본 것. 그 아래 풍화층은 움직이지 않는 별도 층.
+### Kim and Shin 2023, Applied Sciences 13(3), 1453 (https://doi.org/10.3390/app13031453, 웹 본문으로 확인, 그림 2와 시추 주상도 판독 기준은 미확인)
+- 강원도 산지, 국토지반정보 시추 자료 297지점(화성암 101, 변성암 101, 퇴적암 95). 토심 정의: "Soil depth is defined as the vertical distance from the ground surface to bedrock". 평균 2.63~3.03 m(본문의 범위 표기는 평균과 맞지 않아 원 PDF 확인 필요).
+- 표 5 회귀식(토심 m): 화성암 0.626 − 0.536·STI + 0.509·TWI − 0.021·SLOPE; 변성암 4.442 − 0.702·STI + 0.228·TWI − 0.034·SLOPE; 퇴적암 4.289 − 0.667·STI + 0.242·TWI − 0.041·SLOPE.
+- 뜻: 강원 산지의 기반암까지 깊이(토양 + 풍화층)는 평균 약 3 m. 대관령 토양 두께 5~90 cm(변종민, 성영배 2015)와 합치면 움직이는 토양은 풍화층 전체의 일부.
+### Crouvi et al. 2013, Geoderma 195–196, 94–110 (https://doi.org/10.1016/j.geoderma.2012.11.015)
+- 공개 사본 못 찾음. 원문 미확인.
+### 판정 (14절 판정을 고침)
+- 모형의 h는 움직이는 토양으로 읽어야 하고, 관측 토양 두께와 비교하는 것이 맞음. 14절의 "직접 비교 대상이 아님"은 철회.
+- 용늪 모형은 초기값과 무관하게 h가 1.7 m 넘게 자람(runs/stage1_initdepth_20261222). 관측 5~90 cm보다 두꺼움. 원인(사면 칸의 생성, 포행 유출입, 하천 제거 중 어느 항이 안 맞는지)은 아직 계산으로 확인하지 않음.
+- 구조는 2층: 움직이는 토양(Pelletier 2013 식 그대로) + 움직이지 않는 풍화층(별도 두께). 토성 원장은 토양층에만 적용.
