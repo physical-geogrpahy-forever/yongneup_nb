@@ -102,3 +102,12 @@
 ### 종합 판정
 - 비부유 입경의 수송 규칙을 펠레티어 계열에서 찾지 못함(Pelletier 2012 JGR은 부유 하중만, 2016은 벌크).
 - 권고 유지: Pelletier 2012 JGR 식 (6)으로 부유와 비부유를 나누고, 부유분은 G = 0(Pelletier 2013), 비부유분은 Yuan 2019 퇴적 항. 비부유분 안의 입경별 배분은 하나의 G를 쓰면 생기지 않으므로, 필요하면 SSSPAM 식 (5), (9)의 침강 속도 기반 배분을 검토.
+
+## 하도가 거의 기반암으로 남는 문제 (2026-12-22)
+- 현상: 용늪 최종 원고 본문 294행 "기반암 노출 격자는 19.9 ka 이후 1-42개로 나타났다", 부록 183행 "곡지에서 나타난 NPP 감소와 EEMT 증가는 하도의 기반암 노출에 기인". 확대 지역(큰 하천)에서는 하도 대부분이 기반암으로 남음.
+- 원인(Shobe et al. 2017, GMD 10, 4580쪽): "Any of the formulations for bedrock erosion detailed here are insufficient on their own for modeling bedrock–alluvial channels, as there is no mass conservation of sediment and therefore no development of an alluvial layer." Pelletier 2013 식 (16)은 하도의 흙 질량 보존(퇴적)이 없으므로 충적층이 생길 수 없음.
+- 해결 틀: SPACE 1.0 (4578쪽) "a new channel evolution model intended to simulate the long-term evolution of bedrock–alluvial channels at the landscape scale"; 4599쪽 "transition not only between transport-limited and detachment-limited behavior ... but also between fully alluviated, mixed bedrock–alluvial, and pure bedrock states". 같은 계열로 Lague (2010), Zhang et al. (2015) 언급(4581, 4600쪽).
+- 피복 방식(4584쪽): 지수형 전환(식 7, 8)이 "more stable and more realistic than models in which the existence of any alluvium fully covers the bedrock (implying a perfectly smooth, planar bedrock surface)". Pelletier 2013의 "흙 먼저, 남는 힘/F로 기반암"은 후자(H* → 0)에 해당.
+- 정상 상태 충적층 두께(식 21): H = −H* ln[1 − V/(Ks r/Kr + V)]. V = 0이면 H = 0(현 모델). Ks/Kr는 우리 모델의 F(= 10)에 대응. H는 H*에 비례하므로 H* → 0(Pelletier식 급전환)이면 정상 상태 두께도 0에 가까워짐.
+- H* 값: 4589쪽 시험값 "H∗ = 1.0 m"(가상 시험용, 현장 보정값 아님). 코드: https://github.com/cmshobe/pub_shobe_etal_GMD, Landlab Space 구성요소.
+- 판정: 기반암 하도 문제의 해결은 하도 흙의 질량 보존(퇴적 항)이며, 충적층 두께를 실제로 남기려면 H*(기반암 거칠기 길이)가 필요. 비부유분(모래 쪽)에 V > 0을 주는 계획(Pelletier 2012 JGR로 분리)이 그대로 이 해결책이 됨: 하상 충적층이 모래 쪽으로 쌓임. 남은 값은 비부유분 V(또는 G)와 H*.
