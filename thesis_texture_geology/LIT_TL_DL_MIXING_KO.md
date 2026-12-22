@@ -85,3 +85,20 @@
 - fastscapelib을 통째로 쓰지 않음: 침식 항이 수신 셀별 (a·w)^m/l로 Pelletier 2010 식 (32)의 A/w와 다르고, 흙/기반암 구분이 퇴적층 1 m 기준 전환이라 Pelletier 2013의 "흙 먼저, 남는 힘/F로 기반암" 구조와 다름. Yuan 식 (11)의 퇴적 항만 논문 식에서 직접 구현(GPL 코드 복사 없음).
 - G는 기반암(g)과 퇴적물(gsed) 두 값까지 원본에 있음. 입경별 값은 없음.
 - 계산 방식: Yuan과 fastscapelib의 반복은 침식을 음해법으로 풀기 때문에 필요함. 우리 모델은 침식을 명시적으로 계산하므로, 상류에서 하류 순서로 셀마다 SPACE 식 (31)과 같은 국지 해를 쓰는 한 번의 통과로 풀 수 있는지 확인이 필요(SPACE 식 (31)이 근거 후보). 시간 간격 안정성은 계산으로 확인해야 하는 미확인 항목.
+
+## 떠서 가지 않는 흙의 수송과 퇴적 (2026-12-22)
+### Pelletier, Nichols, Nearing 2016, ESurf 4: 471–488 (https://doi.org/10.5194/esurf-4-471-2016, PDF 확인)
+- 8쪽: "A transport-limited condition applies to landscapes in which most of the sediment is transported as bed-material load and sediment is readily deposited when the shear stress by flowing water declines". 식 (3) E = (1/ε0)∂qs/∂x − D∇²z. 식 (7) (1/ε0)Qs = kQs A^p, kQs와 p는 Lucky Hills 5개 소유역의 수십 년 유사량(Nearing et al.)으로 보정(9, 11쪽). 식 (8) 하폭 w = kw A^l, kw = 0.023 m^0.32, l = 0.34(Miller 1995).
+- 판정: 입경 구분 없는 벌크 운반 제한식. 평형 수계 밀도를 푸는 데 쓰였고 지형 발달 계산은 아님. 비부유 입경별 수송 규칙의 근거는 되지 않음.
+
+### Welivitiya, Willgoose, Hancock 2019, ESurf 7: 591–607, SSSPAM (https://doi.org/10.5194/esurf-7-591-2019, PDF 확인)
+- 594쪽: "a transport-limited model is incorporated into the soil grading evolution model SSSPAM". 식 (1) Tc = (K1 Q^δ1 S^δ2 d50a^δ3) ω (Zhang et al. 경험식, d50a는 흐름 속 흙의 중앙 입경), 식 (2) Q = r Ac / ω.
+- 595쪽: "The mass of deposited material is the difference between Lin and Tc." 퇴적 질량을 입경별로 나누는 식 (5) Φ = ψin J / Σ(Jz,z ψz) · D + K.
+- 596쪽 식 (9): Jz,z = hct(z)/Hf (Hf ≥ hct(z)), 1 (Hf < hct(z)); hct는 임계 침강 깊이. 597쪽 식 (10) Stokes 침강 속도, 식 (11)–(16) Manning 식(n = 0.034 d50^(1/6), Coon 1998)으로 수심 Hf = (Ac r n / (ω S^(1/2)))^(3/5).
+- 601쪽: "Since larger particles have a higher probability of depositing first, coarse material preferentially deposits". 604쪽: "the difference between the transport capacity and the sediment load of the flow is always deposited regardless of the settling velocities".
+- 시험은 1차원 가상 사면(평탄 상부, 급경사 중부, 평탄 저지).
+- 판정: 입경별 퇴적 배분을 침강 속도와 수심으로 정하는 방법은 있음. 그러나 침식 전체가 운반 제한(Pelletier 2013 분리 제한과 충돌), Tc는 급경사 지표류 실험 경험식, 수심 계산에 초과 유출 r과 Manning 계수가 필요. 그대로 쓰면 Pelletier 구조와 부딪힘. 비부유 입경 안에서 어느 입경이 먼저 쌓이는지 배분하는 부분(식 5, 9)만 참고 가능.
+
+### 종합 판정
+- 비부유 입경의 수송 규칙을 펠레티어 계열에서 찾지 못함(Pelletier 2012 JGR은 부유 하중만, 2016은 벌크).
+- 권고 유지: Pelletier 2012 JGR 식 (6)으로 부유와 비부유를 나누고, 부유분은 G = 0(Pelletier 2013), 비부유분은 Yuan 2019 퇴적 항. 비부유분 안의 입경별 배분은 하나의 G를 쓰면 생기지 않으므로, 필요하면 SSSPAM 식 (5), (9)의 침강 속도 기반 배분을 검토.
