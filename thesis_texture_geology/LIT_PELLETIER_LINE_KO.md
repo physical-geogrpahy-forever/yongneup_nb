@@ -128,3 +128,10 @@ CV: https://geo.arizona.edu/sites/default/files/pelletier_cv_25.pdf
 - 권고 구조: 부유 구간(R# < 1.2)은 G = 0(Pelletier 2013 분리 제한 그대로), 비부유 구간만 Yuan 2019 퇴적 항(G > 0). Yuan 2019 1360쪽의 "splitting the flux into different loads associated with different deposition coefficients"를 Pelletier 2012 JGR 기준으로 나누는 것.
 - c2 = 300 s m–1은 5 arcmin, 수십~수백 년 보정값이고 [41]이 고해상도에서 재보정이 필요하다고 명시. 우리 격자에 그대로 쓸 근거 없음: 보정 또는 민감도 필요.
 - 지질: [8]이 모암은 흙의 공급량과 토성을 통해서만 영향을 준다고 보고 토성을 씀. 학위논문에서 지질을 공급 토성으로 넣는 설계의 펠레티어 계열 근거.
+
+## 13. TPE 단위와 점토 시작점 (Shepard et al. 2017 원문 대조, 2026-12-22, https://doi.org/10.5194/soil-3-67-2017)
+- 단위: 본문 2–3쪽은 "TPE, J m−2"로 쓰지만, 3쪽 "For the chronosequence soils, EEMT values ranged from 2235 to > 200 000 kJ m−2 yr−1", 7쪽 그림 4 축 "Log (total pedogenic energy (kJ m−2))". 표 2 각주 "b Log10 transformed". 따라서 표 2의 log10 TPE(평균 8.69, 표준편차 1.30)는 kJ m−2 기준. 확정.
+- 6쪽 회귀: "√MaxClay = −7.38 + 1.37 · log(TPE)".
+- 시작 조건: 3쪽 "The model makes no assumptions about the initial soil-forming system, and we did not constrain the model to any particular initial condition for either parent material or geomorphic landform". 2쪽 "through TPE partially captures variation in soil property change attributable to topography and parent material".
+- 모래와 미사: 10쪽 "the sand and silt fractions are dominated by resistant primary minerals (Pye, 1983) and would not change greatly in response to increased TPE or weathering".
+- 판정: 점토는 공급 토성과 무관하게 Shepard 식의 조건부 평균(절대값)으로 계산(원문이 초기 조건과 모재를 가정하지 않음). 점토를 뺀 나머지는 공급 토성의 모래:미사 비로 나눔(10쪽 근거: 모래와 미사는 풍화에 강한 1차 광물이라 TPE에 따라 크게 변하지 않음). 이에 따라 지질은 모래:미사 비로만 들어감.
