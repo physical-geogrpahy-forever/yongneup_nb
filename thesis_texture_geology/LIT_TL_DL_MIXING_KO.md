@@ -111,3 +111,14 @@
 - 정상 상태 충적층 두께(식 21): H = −H* ln[1 − V/(Ks r/Kr + V)]. V = 0이면 H = 0(현 모델). Ks/Kr는 우리 모델의 F(= 10)에 대응. H는 H*에 비례하므로 H* → 0(Pelletier식 급전환)이면 정상 상태 두께도 0에 가까워짐.
 - H* 값: 4589쪽 시험값 "H∗ = 1.0 m"(가상 시험용, 현장 보정값 아님). 코드: https://github.com/cmshobe/pub_shobe_etal_GMD, Landlab Space 구성요소.
 - 판정: 기반암 하도 문제의 해결은 하도 흙의 질량 보존(퇴적 항)이며, 충적층 두께를 실제로 남기려면 H*(기반암 거칠기 길이)가 필요. 비부유분(모래 쪽)에 V > 0을 주는 계획(Pelletier 2012 JGR로 분리)이 그대로 이 해결책이 됨: 하상 충적층이 모래 쪽으로 쌓임. 남은 값은 비부유분 V(또는 G)와 H*.
+
+## SPACE의 H*와 V를 실제 지형에서 정한 연구 (2026-12-22)
+- Landlab Space 문서(https://landlab.readthedocs.io/en/latest/reference/components/space.html): 기본값 H_star = 0.1, v_s = 1.0; 예시 H_star = 1.0, v_s = 0.001. "H_star (float) – Sediment thickness required for full entrainment [L]", "v_s (float) – Effective settling velocity for chosen grain size metric [L/T]". 근거 있는 현장값 아님.
+- Barnhart et al. 2020, JGR ES 125, e2018JF004963, Part 2 (https://doi.org/10.1029/2018JF004963, 공개본 https://repository.library.noaa.gov/view/noaa/52559, PDF 확인): 실제 유역(뉴욕주 West Valley, 빙하 후퇴 뒤 지형)에서 37개 모델 보정. 7쪽 "Three models failed to complete individual simulations within the constraints of Criterion 5: BasicCh (040), BasicHySa (410), and BasicChSa (440)." "Model BasicHySa is the model in which numerical stability is most sensitive to model time step, and parameter values are known to significantly affect the maximum stable timestep in this class of model (Shobe et al., 2017)." 즉 SPACE형 모델(HySa)은 실제 지형 보정에서 계산 안정성 때문에 끝나지 못함.
+- Barnhart et al. 2020 Part 3 (e2019JF005287, https://repository.library.noaa.gov/view/noaa/52560, PDF 확인): 매개변수 범위 논문이나 침강 속도와 H*의 범위는 본문에서 찾지 못함(텍스트 검색 기준).
+- Lague 2010, JGR 115, F02011 (https://doi.org/10.1029/2008JF001210, HAL 초록 확인): "the long-term cover effect is mainly set by the fraction of time spent in full cover, and the present-day extent of alluvial cover is not representative of long-term dynamics"; 장기 피복 효과는 유사 공급의 확률적 변동이 지배.
+
+### 판정
+- H*와 V를 현장 자료로 보정한 경관 규모 사례를 찾지 못함. 실제 지형 보정을 시도한 Barnhart 2020에서는 SPACE형이 계산 안정성 문제로 실패.
+- 따라서 두 값은 우리 지역 자료로 맞춰야 함. 맞출 대상 후보: (1) Pelletier et al. 2016 JAMES 전 지구 토심-퇴적층 두께 자료(ORNL DAAC 1304)의 골짜기 바닥과 저지 퇴적층 두께(이 값 자체도 기하학적 추정치), (2) 국내 시추 자료의 하곡 충적층 두께(존재와 공개 여부 미확인).
+- 계산 안정성: 퇴적 항은 명시적 계산 대신 SPACE의 셀별 국지 해석해(식 31) 또는 Yuan 2019 음해법으로 풀어야 함(Barnhart 2020 실패 사례).
