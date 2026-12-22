@@ -1,0 +1,51 @@
+--- a/pb4studio/pelletier_geomorph.py	2026-11-13 18:57:32.000000000 +0900
++++ b/pb4studio/pelletier_geomorph.py	2026-12-22 15:16:29.165300072 +0900
+@@ -699,6 +699,8 @@
+         "hillslope_outgoing_depth_before_limit_m": outgoing_depth,
+         "hillslope_supercritical_x_mask": super_x,
+         "hillslope_supercritical_y_mask": super_y,
++        "hillslope_qx_limited": qx,
++        "hillslope_qy_limited": qy,
+     }
+     return dz_hill, slope, cos_theta, diag
+ 
+@@ -1003,8 +1005,14 @@
+     agb: np.ndarray,
+     dt_kyr: float,
+     dx_m: float,
++    ledger=None,
++    eemt_r_kj_m2_yr=None,
+ ) -> Tuple[np.ndarray, np.ndarray, np.ndarray, Dict[str, np.ndarray]]:
+-    """z, b, h 상태를 한 geomorphic substep 전진시킨다."""
++    """z, b, h 상태를 한 geomorphic substep 전진시킨다.
++
++    ledger 가 주어지면 토성 장부(texture_ledger.TextureLedger)를 함께 갱신한다.
++    ledger 는 z, b, h 계산에 쓰이지 않는다.
++    """
+     land = np.asarray(land, dtype=bool)
+     b = _as_float_array(b)
+     h = np.maximum(_as_float_array(h), 0.0)
+@@ -1061,6 +1069,13 @@
+     )
+ 
+     h_after_hillslope = h_mobile + dz_hill
++    if ledger is not None:
++        from . import texture_ledger as _tl
++        _tl.mix_production(ledger, h, soil_gain, land)
++        _tl.advect_hillslope(
++            ledger, h_mobile, hill_diag["hillslope_qx_limited"], hill_diag["hillslope_qy_limited"],
++            dt_kyr, dx_m, land,
++        )
+     min_intermediate = float(np.nanmin(h_after_hillslope[land])) if np.any(land) else 0.0
+     if min_intermediate < -1e-8:
+         raise FloatingPointError(
+@@ -1106,6 +1121,9 @@
+     # 물리적 1 kyr를 진행한 뒤 모든 과정량을 임의로 줄여 모의시간과 과정률을
+     # 불일치시켰다. 이제는 runner에서 시간간격 자체를 줄여 다시 계산한다.
+ 
++    if ledger is not None:
++        from . import texture_ledger as _tl
++        _tl.age_step(ledger, h_new, dt_kyr, eemt_r_kj_m2_yr, land)
+     if np.any(land):
+         for name, arr in (("z", z_new), ("b", b_new), ("h", h_new)):
+             if not np.all(np.isfinite(arr[land])):
