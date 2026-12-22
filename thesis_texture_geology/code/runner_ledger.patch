@@ -1,0 +1,81 @@
+--- a/pb4studio/runner.py	2026-12-22 15:20:45.670705604 +0900
++++ b/pb4studio/runner.py	2026-12-22 15:20:53.976936451 +0900
+@@ -13,6 +13,7 @@
+ 강제하고 교정된 지형발달 계산을 호출한다.
+ """
+ from __future__ import annotations
++import os
+ 
+ from pathlib import Path
+ from typing import Dict, List, Optional, Tuple
+@@ -102,6 +103,8 @@
+     min_substep_kyr: float,
+     fluvial_max_change_tolerance_m: float = 0.025,
+     adaptive: bool = True,
++    ledger=None,
++    eemt_r_kj_m2_yr=None,
+ ) -> Tuple[np.ndarray, np.ndarray, np.ndarray, Dict[str, object]]:
+     """Advance one climate interval with adaptive geomorphic substeps.
+ 
+@@ -171,8 +174,14 @@
+ 
+         while True:
+             try:
++                # 토성 장부: 시도마다 사본을 쓰고, 받아들여진 시도만 반영한다.
++                led_try = None
++                if ledger is not None:
++                    import copy as _copy
++                    led_try = _copy.deepcopy(ledger)
+                 z_try, b_try, h_try, diag = update_pelletier_strict(
+                     cfg, z, b, h, land, boundary_cfg, eemt, agb, dt, dx_m,
++                    ledger=led_try, eemt_r_kj_m2_yr=eemt_r_kj_m2_yr,
+                 )
+                 valid = (
+                     np.all(np.isfinite(z_try[land]))
+@@ -240,6 +249,9 @@
+                     ) from exc
+ 
+         z, b, h = z_try, b_try, h_try
++        if ledger is not None:
++            for _k in ("age_kyr", "tpe_kj_m2", "sand_ratio"):
++                setattr(ledger, _k, getattr(led_try, _k))
+         last_diag = diag
+         active = np.asarray(land, dtype=bool)
+         pre_exp = np.asarray(diag.get("threshold_pre_export_mass_equivalent_m", 0.0), dtype="float64")
+@@ -767,6 +779,28 @@
+                 snap_row["snapshot_requested_ka"] = float(requested_ka)
+                 snapshot_rows.append(snap_row)
+ 
++        if dynamic_on and os.environ.get("PB4_TEXTURE_LEDGER") == "1":
++            from . import texture_ledger as _tl
++            _eemt_r = _tl.eemt_rasmussen2005_kj_m2_yr(
++                np.asarray(temp, dtype="float64"), np.asarray(prec, dtype="float64"), igrid.lat)
++            _eemt_r = np.where(igrid.land & np.isfinite(_eemt_r), _eemt_r, 0.0)
++            if i == 0:
++                _e0 = np.where(np.isfinite(eemt), eemt, 0.0).astype("float64")
++                _prod = (float(geomorph_cfg.p0_base_m_per_kyr) * np.exp(float(geomorph_cfg.eemt_to_p0_b) * _e0)
++                         * np.exp(-np.asarray(h, dtype="float64") / float(geomorph_cfg.h0_m))
++                         * float(geomorph_cfg.bedrock_regolith_density_ratio))
++                _rs = np.full(igrid.shape, float(os.environ.get("PB4_ROCK_SAND_RATIO", "nan")))
++                _ledger = _tl.init_ledger(h, _prod, _eemt_r, _rs, igrid.land)
++                _ledger_log = []
++            _ledger_log.append((float(ka), _ledger.age_kyr.copy(), _ledger.tpe_kj_m2.copy(), _ledger.sand_ratio.copy(), _eemt_r.copy()))
++            np.savez_compressed(
++                res_dir / "texture_ledger_cube.npz",
++                times_ka=np.array([r[0] for r in _ledger_log]),
++                age_kyr=np.stack([r[1] for r in _ledger_log]), tpe_kj_m2=np.stack([r[2] for r in _ledger_log]),
++                sand_ratio=np.stack([r[3] for r in _ledger_log]), eemt_r_kj_m2_yr=np.stack([r[4] for r in _ledger_log]),
++            )
++        else:
++            _ledger = None; _eemt_r = None
+         if dynamic_on and i < len(times) - 1:
+             next_ka = float(times[i + 1])
+             interval_kyr = max(float(ka) - next_ka, 0.0)
+@@ -777,6 +811,7 @@
+                 max_substep_kyr=float(run_config.science.geomorph_substep_kyr),
+                 min_substep_kyr=float(run_config.science.geomorph_min_substep_kyr),
+                 fluvial_max_change_tolerance_m=float(run_config.science.geomorph_fluvial_max_change_m),
++                ledger=_ledger, eemt_r_kj_m2_yr=_eemt_r,
+                 adaptive=bool(run_config.science.geomorph_adaptive_substeps),
+             )
+             row["geomorph_accepted_substeps_to_next"] = geomorph_stats["accepted_substeps"]
