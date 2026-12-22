@@ -135,3 +135,16 @@ CV: https://geo.arizona.edu/sites/default/files/pelletier_cv_25.pdf
 - 시작 조건: 3쪽 "The model makes no assumptions about the initial soil-forming system, and we did not constrain the model to any particular initial condition for either parent material or geomorphic landform". 2쪽 "through TPE partially captures variation in soil property change attributable to topography and parent material".
 - 모래와 미사: 10쪽 "the sand and silt fractions are dominated by resistant primary minerals (Pye, 1983) and would not change greatly in response to increased TPE or weathering".
 - 판정: 점토는 공급 토성과 무관하게 Shepard 식의 조건부 평균(절대값)으로 계산(원문이 초기 조건과 모재를 가정하지 않음). 점토를 뺀 나머지는 공급 토성의 모래:미사 비로 나눔(10쪽 근거: 모래와 미사는 풍화에 강한 1차 광물이라 TPE에 따라 크게 변하지 않음). 이에 따라 지질은 모래:미사 비로만 들어감.
+
+## 14. 모형 토심 h의 뜻과 계수의 출처 (Pelletier et al. 2013 원문, 프로젝트 문서 CITATION_FULLTEXT_FULL_KO.md)
+- 749쪽 [29]: "Here we assume that the h in equation (14) is the same as the h in equation (9). This assumption is based on the relative paucity of saprolite in the granitic soils of SCM and PM. An alternative approach developed by Crouvi et al. [2013] is to use the field-measured average ratio of soil thickness to regolith thickness to scale the value of h in equation (14) to honor the fact that the average thickness of mobile regolith may be somewhat less than the thickness of all regolith."
+  - 즉 모형의 h는 기반암 위 레골리스 전체(토양 + 새프롤라이트). 이동식의 h와 생성식의 h를 같게 둔 것은 연구 지역에 새프롤라이트가 적다는 가정.
+  - 새프롤라이트가 있는 곳의 처리로 Pelletier 자신이 Crouvi et al. 2013(Geoderma, Predicting the thickness and aeolian fraction of soils in upland watersheds of the Mojave Desert)의 비율 조정을 지목. Crouvi 2013 원문은 아직 미확인.
+- 749–750쪽 [31]: c, d는 문헌의 kd 범위에 맞춘 값. "we assume that the value of kd has a low value of approximately 0.3 m kyr−1 at the lowest elevations in the sky islands, increasing to approximately 3 m kyr−1 at the highest elevations." c = 0.033, d = 0.05.
+- 752쪽 [38]: "The value of K0 was chosen to be 0.02 m2 MJ−1 (using a trial-and-error procedure)". F = 10, 10~100에서 결과 비슷.
+- 752쪽 [38]: 모의는 토양 없는 저기복 지형에서 시작.
+- 판정
+  - 용늪 모형 토심 약 1.8 m는 레골리스 두께로 읽어야 함. 대관령 관측 5~90 cm(변종민, 성영배 2015)는 새프롤라이트 위의 토양 두께라 직접 비교 대상이 아님. 둘은 모순이 아님.
+  - 따라서 c, d, K0는 건드리지 않음.
+  - 남는 문제는 이동식의 h: 새프롤라이트가 두꺼운 한국 화강암, 편마암 산지에서는 [29]의 가정이 성립하지 않으므로 이동식의 h만 토양/레골리스 비로 줄이는 것이 Pelletier가 지목한 처리. 비율 값의 근거(Crouvi 2013 방법, 대관령 자료)가 필요.
+  - 토성 원장의 나이(100~200 kyr)는 레골리스 전체의 평균 나이로는 성립하나, 그 전체를 한 덩이로 섞어 점토를 계산하는 것은 다시 따져야 함.
