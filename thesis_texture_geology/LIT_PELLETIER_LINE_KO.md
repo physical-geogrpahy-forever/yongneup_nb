@@ -180,3 +180,20 @@ CV: https://geo.arizona.edu/sites/default/files/pelletier_cv_25.pdf
 - 한국에서 토양 생성 속도를 직접 잰 곳은 대관령 한 곳뿐인 것으로 보임(더 찾아야 함). 암석별 P0를 따로 맞출 자료는 없음. 유역 삭박률은 여러 유역에 있음.
 ### 미확인
 - Pelletier and Rasmussen 2009 식 (7)(기온, 강수로 EEMT를 구하는 식)과 그림 2의 EEMT 범위. a, b는 그 식의 EEMT로 맞춘 값인데 우리 모형 EEMT(BIOME4의 NPP, AET로 직접 계산, 용늪 중앙 85.5 MJ)는 계산 방식이 다름. 같은 기후에서 두 EEMT 값이 다르면 a, b를 그대로 쓸 수 없음. 원문 https://doi.org/10.1130/L3.1 (받기 실패, 재시도 필요).
+
+## 17. P0 계수와 EEMT 계산 방식의 불일치 (2026-12-22, 계산으로 확인)
+- Pelletier and Rasmussen 2009 (Lithosphere 1(2), 73–80, 공개, https://pubs.geoscienceworld.org/gsw/lithosphere/article/1/2/73/99497/): "EEMT may be computed using an empirical function of MAT and MAP (Rasmussen and Tabor, 2007)" 뒤에 식 (7). a = 0.037, b = 0.03은 이 EEMT로 맞춘 값. (본문 페이지는 받기 실패, 검색 결과 발췌로 확인.)
+- Rasmussen and Tabor 2007 (SSSAJ 71(6), https://doi.org/10.2136/sssaj2007.0051) 식: EEMT = 347,134·exp{−0.5[((MAT−21.5)/−10.1)² + ((MAP−4412)/1704)²]} kJ m−2 yr−1. 초록 쪽 발췌: "21.5°C and 4412 mm are the MAT and MAP where EEMT equals 347,134 kJ m−2 yr−1; and −10.1°C and 1704 mm are fitting parameters". 식의 꼴은 발췌에서 복원한 것이므로 원문 PDF 대조 필요.
+- 용늪 계산(현행 실행의 스냅숏 기온, 강수 유역 중앙값):
+
+| 시점 | 기온 °C | 강수 mm | 모형 EEMT MJ | 그 P0 m/Myr | R&T 식 EEMT MJ | 그 P0 m/Myr |
+|---|---|---|---|---|---|---|
+| 21 ka | 1.67 | 1786 | 63.3 | 247 | 15.4 | 59 |
+| 11.7 ka | 3.91 | 1718 | 78.3 | 388 | 21.8 | 71 |
+| 0 ka | 5.76 | 1838 | 98.0 | 700 | 32.9 | 99 |
+
+- 전 시점에서 모형 EEMT는 R&T 식 EEMT의 3.0~4.4배.
+- R&T 식 EEMT로 구한 P0 59~99 m/Myr는 대관령 관측(토양 생성 20~70 m/Myr, 변종민·성영배 2015)과 같은 크기.
+- 순 제거 120 m/Myr(토양 두께 기준)에서 균형 토심 어림 h = 0.5·ln(1.8·P0/120): 모형 EEMT면 1.18 m, R&T 식이면 0.20 m. 관측 토양 두께 5~90 cm.
+- 판정: P0 식의 계수는 그대로 두고, P0에 넣는 EEMT를 계수를 맞출 때 쓴 R&T 2007 식으로 계산해야 정합. 계수 수정 아님.
+- 남은 확인: kd = c·EEMT + d·AGB, K = K0/EEMT의 EEMT는 Pelletier 2013이 Chorover et al. 2011 회귀식으로 구한 값. 그 범위와 우리 모형 EEMT의 관계는 미확인. 실행으로 확인한 것 아님(위 균형 토심은 손계산).
