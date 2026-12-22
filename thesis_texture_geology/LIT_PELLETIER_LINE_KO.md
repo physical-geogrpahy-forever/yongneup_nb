@@ -165,3 +165,18 @@ CV: https://geo.arizona.edu/sites/default/files/pelletier_cv_25.pdf
 - 모형의 h는 움직이는 토양으로 읽어야 하고, 관측 토양 두께와 비교하는 것이 맞음. 14절의 "직접 비교 대상이 아님"은 철회.
 - 용늪 모형은 초기값과 무관하게 h가 1.7 m 넘게 자람(runs/stage1_initdepth_20261222). 관측 5~90 cm보다 두꺼움. 원인(사면 칸의 생성, 포행 유출입, 하천 제거 중 어느 항이 안 맞는지)은 아직 계산으로 확인하지 않음.
 - 구조는 2층: 움직이는 토양(Pelletier 2013 식 그대로) + 움직이지 않는 풍화층(별도 두께). 토성 원장은 토양층에만 적용.
+
+## 16. 생성률 P0의 출처와 한국 관측 (2026-12-22 추가)
+### Pelletier 2017, Earth Surf. Dynam. (토론판 원고 https://esurf.copernicus.org/preprints/esurf-2016-37/esurf-2016-37-manuscript-version6.pdf, 요약 도구로 확인. 최종판 쪽수 대조 필요)
+- 서론: "The Pelletier and Rasmussen (2009) model was a useful first step but clearly not all granites are the same."
+- 저자 답변서(esurf-2016-37-AC5-supplement.pdf): Pelletier and Rasmussen (2009) 모델은 반건조 기후에서 P0 약 30–300 m/Myr, 습윤 기후에서 1000 m/Myr 넘는 값을 예측(그 논문 그림 2A).
+- 새 식은 San Gabriel 산지의 10Be 자료(Heimsath et al. 2012, 57점)에 맞춘 것. 평균 경사에 따른 지형 응력 항과 고도 2300 m 기준 기후 계수. 생성식의 h0는 0.32 m(경사 30° 이하), 0.37 m(30° 초과). 암석 종류 차이는 구분되지 않음. 이 기작은 "requires a regional compressive stress state", "is not likely to be equally important everywhere".
+- 뜻: Pelletier 자신이 2009년 P0 식을 첫 단계로 보고, 그 뒤에는 현지 10Be 자료에 P0를 맞추는 절차를 씀.
+### 한국 관측
+- Byun, Heimsath, Seong, Lee 2015, ESPL (https://doi.org/10.1002/esp.3749): 대관령. 하각률 약 127 m/Myr, 유역 삭박률 약 93 m/Myr, 토양생성함수는 깊이 의존이 약함(초록). 원문 미확인.
+- 변종민, 성영배 2015, 대한지리학회지 50(2): 대관령 토양 생성 평균 0.05 mm/yr (https://koreascience.kr/article/JAKO201523963899618.pdf).
+- Kim, Seong, Byun, Weber, Min 2016, Geomorphology 254, 130–145: 동부 13개 유역 삭박률 평균 약 74.7 ± 25.4 mm/ka (초록).
+- Kim, Seong, Weber: 태백산맥 서사면 17개 유역, 12개 소유역(29점) 삭박률 약 20~70 mm/ka, 북부가 남부의 1.6배 (초록).
+- 한국에서 토양 생성 속도를 직접 잰 곳은 대관령 한 곳뿐인 것으로 보임(더 찾아야 함). 암석별 P0를 따로 맞출 자료는 없음. 유역 삭박률은 여러 유역에 있음.
+### 미확인
+- Pelletier and Rasmussen 2009 식 (7)(기온, 강수로 EEMT를 구하는 식)과 그림 2의 EEMT 범위. a, b는 그 식의 EEMT로 맞춘 값인데 우리 모형 EEMT(BIOME4의 NPP, AET로 직접 계산, 용늪 중앙 85.5 MJ)는 계산 방식이 다름. 같은 기후에서 두 EEMT 값이 다르면 a, b를 그대로 쓸 수 없음. 원문 https://doi.org/10.1130/L3.1 (받기 실패, 재시도 필요).
