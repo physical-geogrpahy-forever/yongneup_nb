@@ -1,0 +1,25 @@
+--- pkg_h050/PB4Studio_v6.6.3_CHELSA21K/pb4studio/runner.py	2026-12-22 16:05:09.111197172 +0900
++++ pkg_rt/PB4Studio_v6.6.3_CHELSA21K/pb4studio/runner.py	2026-12-22 22:58:59.268683305 +0900
+@@ -779,13 +779,21 @@
+                 snap_row["snapshot_requested_ka"] = float(requested_ka)
+                 snapshot_rows.append(snap_row)
+ 
++        if dynamic_on and os.environ.get("PB4_P0_EEMT_RT2007") == "1":
++            from . import pelletier_geomorph as _pg
++            _mat = np.nanmean(np.asarray(temp, dtype="float64"), axis=0)
++            _map = np.nansum(np.asarray(prec, dtype="float64"), axis=0)
++            _pg.P0_EEMT_OVERRIDE_MJ = _pg.eemt_rasmussen_tabor2007_mj(_mat, _map)
++            _e_p0_init = _pg.P0_EEMT_OVERRIDE_MJ
++        else:
++            _e_p0_init = None
+         if dynamic_on and os.environ.get("PB4_TEXTURE_LEDGER") == "1":
+             from . import texture_ledger as _tl
+             _eemt_r = _tl.eemt_rasmussen2005_kj_m2_yr(
+                 np.asarray(temp, dtype="float64"), np.asarray(prec, dtype="float64"), igrid.lat)
+             _eemt_r = np.where(igrid.land & np.isfinite(_eemt_r), _eemt_r, 0.0)
+             if i == 0:
+-                _e0 = np.where(np.isfinite(eemt), eemt, 0.0).astype("float64")
++                _e0 = np.where(np.isfinite(eemt), eemt, 0.0).astype("float64") if _e_p0_init is None else np.where(np.isfinite(_e_p0_init), _e_p0_init, 0.0)
+                 _prod = (float(geomorph_cfg.p0_base_m_per_kyr) * np.exp(float(geomorph_cfg.eemt_to_p0_b) * _e0)
+                          * np.exp(-np.asarray(h, dtype="float64") / float(geomorph_cfg.h0_m))
+                          * float(geomorph_cfg.bedrock_regolith_density_ratio))

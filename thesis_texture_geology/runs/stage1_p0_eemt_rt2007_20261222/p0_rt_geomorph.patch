@@ -1,0 +1,29 @@
+--- pkg_h050/PB4Studio_v6.6.3_CHELSA21K/pb4studio/pelletier_geomorph.py	2026-12-22 16:05:09.114469633 +0900
++++ pkg_rt/PB4Studio_v6.6.3_CHELSA21K/pb4studio/pelletier_geomorph.py	2026-12-22 22:58:59.268319391 +0900
+@@ -997,6 +997,14 @@
+     return e_reg, e_bed, area_m2, slope, routing_z, sink_fill_depth, area_halfmax_m2, grid_ratio_f, valley
+ 
+ 
++P0_EEMT_OVERRIDE_MJ = None
++
++
++def eemt_rasmussen_tabor2007_mj(mat_c, map_mm):
++    """Rasmussen and Tabor (2007) EEMT, MJ m-2 yr-1."""
++    return 347.134 * np.exp(-0.5 * (((mat_c - 21.5) / -10.1) ** 2 + ((map_mm - 4412.0) / 1704.0) ** 2))
++
++
+ def update_pelletier_strict(
+     cfg: PelletierStrictConfig,
+     z: np.ndarray,
+@@ -1055,7 +1063,10 @@
+     eemt_safe = np.maximum(eemt_model, cfg.eemt_min_for_erodibility)
+     agb_safe = np.maximum(np.where(np.isfinite(agb_arr), agb_arr, 0.0), 0.0)
+ 
+-    p0 = float(cfg.p0_base_m_per_kyr) * np.exp(float(cfg.eemt_to_p0_b) * eemt_model)
++    # P0 계수(a, b)는 Pelletier and Rasmussen (2009)이 Rasmussen and Tabor (2007) 식의 EEMT로 맞춘 값.
++    # P0_EEMT_OVERRIDE_MJ 가 주어지면 P0 에만 그 EEMT 를 쓴다(kd, K 는 그대로).
++    _e_p0 = eemt_model if P0_EEMT_OVERRIDE_MJ is None else np.where(np.isfinite(P0_EEMT_OVERRIDE_MJ), P0_EEMT_OVERRIDE_MJ, 0.0)
++    p0 = float(cfg.p0_base_m_per_kyr) * np.exp(float(cfg.eemt_to_p0_b) * _e_p0)
+     p_normal = p0 * np.exp(-(h * cos_theta) / max(float(cfg.h0_m), 1e-6))
+     weathering_vertical = p_normal / np.maximum(cos_theta, 1e-6) * float(dt_kyr)
+     density_ratio = float(cfg.bedrock_regolith_density_ratio)
