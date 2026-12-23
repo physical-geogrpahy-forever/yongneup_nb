@@ -13,6 +13,13 @@
 - 결과물(사용자 컴퓨터): `$CS_WORKDIR/.cache/glim/LiMW_GIS 2015.gdb`, `glim_studybox.gpkg`(연구 범위 21개 다각형), `glim_by_basin.gpkg`(세 유역으로 자른 16조각).
 - 연구 유역의 암석 구분(면적 %): 산성 심성암(pa) 75.1, 변성암(mt) 21.3, 염기성 심성암(pb) 3.6. 유역별: 소양강 pa 65.7 / mt 26.2 / pb 8.0, 양양남대천 pa 71.8 / mt 27.2 / pb 1.0, 인북천 pa 100. 하위 구분(Litho 뒤 네 자리)은 전부 비어 있음. 조각 면적 중앙값 21 km2, 최대 1,274 km2.
 
+## 2026-12-23 지질도: 한국지질자원연구원 100만분의 1 기반암 지질도 (OneGeology 제공분)
+- GLiM 은 연구 유역에서 구분 3가지, 16조각뿐이라 지질 입력으로 쓰지 않음. 이 지도를 씀.
+- 주소: https://data.kigam.re.kr/mgeo/geoserver/OneGeology/ows (인증키 없음, 사용자 컴퓨터에서 allow_hosts 로 data.kigam.re.kr 을 열어야 함). 이용 조건: 개인적, 비상업적 이용(OneGeology 기여분). 받은 자료는 공개 저장소에 올리지 않음.
+- 도형 받기: SERVICE=WFS&VERSION=1.1.0&REQUEST=GetFeature&TYPENAME=OneGeology:KOR_KIGAM_1M_Bedrock_Geology&OUTPUTFORMAT=application/json&SRSNAME=EPSG:4326&BBOX=127.67,37.63,128.86,38.72,EPSG:4326 . 항목 iog(기호), ool_e(암석 단위 이름), pog_e(시대).
+- 결과물(사용자 컴퓨터): `$CS_WORKDIR/.cache/kigam1m/kigam1m_studybox.geojson`(98개 다각형), `kigam1m_by_basin.gpkg`(세 유역으로 자른 74조각, 4,629 / 4,631 km2, 구분 13가지).
+- 면적 %(소양강 / 양양남대천 / 인북천 / 전체): 편마암류 AR1 49.3 / 48.6 / 56.4 / 50.4, 쥐라기 대보화강암 Jgr 33.2 / 42.7 / 32.7 / 36.9, 반상변정질 편마암 AR3 3.8 / 4.2 / 0.4 / 3.3, 나머지 10가지 합 13.7 / 4.5 / 10.5 / 9.4.
+
 ## 2026-12-23 지형 계산 반복문을 컴파일된 코드로 옮김
 - 파일: code/pkg_files_20261223/geomorph_kernels.c, ckernels.py, pelletier_geomorph.py. 첫 호출 때 gcc로 한 번 컴파일(-O2 -ffp-contract=off -fno-fast-math). PB4_CKERNEL=0 이면 원래 파이썬 반복문. 컴파일 결과물 위치는 PB4_CKERNEL_DIR.
 - 옮긴 다섯 부분: 웅덩이 메우기, D8 수용 칸과 누적, MFD 유역면적, 모래 흐름, 임계 경사 조정의 하한 포락 계산.
