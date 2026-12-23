@@ -40,3 +40,23 @@ def summary(Ld, runs, kas, g=None):
             if ka in S:
                 r = row(g, S, ka); print('  %5.1f | %5d %5d %5d | %.2f %.2f | %5.1f | %+6.2f %+6.2f | %+6.1f %+5.1f | %.2f' % r)
     return g
+
+
+def final_table(Ld, runs, g=None, ka=0.0):
+    """ka 시점의 요약: 토심 0 칸 수, 하도의 사면에 대한 하강 속도(m/kyr), 식생 없는 칸."""
+    g = g or setup(Ld); A = g['A']; ch, hs, dist, bas = g['ch'], g['hs'], g['dist'], g['bas']
+    cls = [('10~100 ha', bas & (A >= 10) & (A < 100)), ('1~10 km2', bas & (A >= 100) & (A < 1000)), ('10 km2 이상', bas & (A >= 1000))]
+    far = hs & (dist > 90)
+    print('열: 토심 0 칸(하도 / 사면 90 m 이내 / 사면 90 m 초과 / 유역 전체 %%) | 하도의 먼 사면에 대한 하강 속도 m/kyr (%s) | 본류(1 km2 이상) 토심 중앙, 토심 0 %% | 토심 5 m 넘는 칸 | 식생 유형 칸 수' % ', '.join(n for n, _ in cls))
+    out = {}
+    for label, names in runs:
+        S = snaps(Ld, names)
+        if ka not in S:
+            print('%-22s %.1f ka 없음 (최신 %.1f ka)' % (label, ka, min(S) if S else float('nan'))); continue
+        k0 = max(S); h = rd(S[ka], 'soil_depth_m'); dz = rd(S[ka], 'elevation_m') - rd(S[k0], 'elevation_m'); b = h <= 1e-6; p = rd(S[ka], 'optpft').astype(int)
+        ref = float(np.median(dz[far])); T = k0 - ka
+        inc = [-(float(np.median(dz[c])) - ref) / T for _, c in cls]
+        u, n = np.unique(p[bas], return_counts=True)
+        print('%-22s %4d / %4d / %4d / %4.1f %% | %s | %.2f m, %4.1f %% | %4d | %s' % (label, (b & ch).sum(), (b & hs & (dist <= 90)).sum(), (b & far).sum(), 100 * (b & bas).sum() / bas.sum(), ', '.join('%+.2f' % x for x in inc), float(np.median(h[g['main']])), 100 * (b & g['main']).mean() * bas.size / max(g['main'].sum(), 1) if False else 100 * (b & g['main']).sum() / g['main'].sum(), (bas & (h > 5)).sum(), dict(zip(u.tolist(), n.tolist()))))
+        out[label] = dict(h=h, dz=dz, pft=p)
+    return out
