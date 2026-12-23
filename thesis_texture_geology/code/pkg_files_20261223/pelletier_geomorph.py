@@ -578,10 +578,18 @@ def threshold_slope_adjustment(
     cc = coords[:, 1].astype("float64")
     _L = _ck.lib()
     if _L is not None:
-        _rr = _ck.f64(rr)
-        _cc = _ck.f64(cc)
-        _vv = _ck.f64(values)
-        _L.lower_envelope(_ck.ptr(_rr), _ck.ptr(_cc), _ck.ptr(_vv), n, dx, sc, 64, _ck.ptr(lowered_values))
+        import os as _os
+        if _os.environ.get("PB4_ENVELOPE_OLD") == "1":
+            _rr = _ck.f64(rr)
+            _cc = _ck.f64(cc)
+            _vv = _ck.f64(values)
+            _L.lower_envelope(_ck.ptr(_rr), _ck.ptr(_cc), _ck.ptr(_vv), n, dx, sc, 64, _ck.ptr(lowered_values))
+        else:
+            _zg = np.full(z.shape, np.inf, dtype=np.float64)
+            _zg[land] = values
+            _low = np.empty(z.shape, dtype=np.float64)
+            _L.lower_envelope_grid(_ck.ptr(_zg), int(z.shape[0]), int(z.shape[1]), dx, sc, 16, _ck.ptr(_low))
+            lowered_values = _low[land]
         n_py = 0
     else:
         n_py = n

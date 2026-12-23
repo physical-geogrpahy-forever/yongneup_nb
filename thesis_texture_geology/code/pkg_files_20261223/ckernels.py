@@ -54,6 +54,8 @@ def lib():
     L.sand_route.restype = None
     L.lower_envelope.argtypes = [P, P, P, i64, d, d, i64, P]
     L.lower_envelope.restype = None
+    L.lower_envelope_grid.argtypes = [P, i32, i32, d, d, i32, P]
+    L.lower_envelope_grid.restype = None
     _LIB = L
     return _LIB
 
