@@ -38,6 +38,7 @@ from scipy.ndimage import distance_transform_edt, map_coordinates
 from rasterio.transform import rowcol, xy
 
 from .boundary import BoundaryConfig
+from . import ckernels as _ck
 
 
 @dataclass
@@ -286,6 +287,24 @@ def _priority_flood_fill_to_boundaries(
     if not valid_open:
         return np.where(land, z, np.nan), np.where(land, 0.0, np.nan), source_idx, valid_open
 
+    _L = _ck.lib()
+    if _L is not None:
+        _z = _ck.f64(z)
+        _okc = _ck.u8(land & np.isfinite(z))
+        _or = np.ascontiguousarray([r for r, _ in valid_open], dtype=np.int32)
+        _oc = np.ascontiguousarray([c for _, c in valid_open], dtype=np.int32)
+        _vis = np.zeros(z.shape, dtype=np.uint8)
+        if _L.priority_flood(_ck.ptr(_z), _ck.ptr(_okc), nrows, ncols, _ck.ptr(_or), _ck.ptr(_oc), len(valid_open),
+                             _ck.ptr(filled), _ck.ptr(pathdist_cells), _ck.ptr(source_idx), _ck.ptr(_vis)) != 0:
+            raise MemoryError("priority_flood")
+        visited = _vis.astype(bool)
+        missing = land & (~visited) & np.isfinite(z)
+        filled[missing] = z[missing]
+        pathdist_cells[missing] = 0.0
+        filled = np.where(land, filled, np.nan)
+        pathdist_cells = np.where(land, pathdist_cells, np.nan)
+        return filled, pathdist_cells, source_idx, valid_open
+
     heap = []
     counter = 0
     for k, (r, c) in enumerate(valid_open):
@@ -411,6 +430,24 @@ def d8_flow_accumulation_area_multi_boundary(
     receiver_row = np.tile(np.arange(nrows)[:, None], (1, ncols))
     receiver_col = np.tile(np.arange(ncols)[None, :], (nrows, 1))
     slope_to_receiver = np.zeros((nrows, ncols), dtype="float64")
+
+    _L = _ck.lib()
+    if _L is not None:
+        _zr = _ck.f64(z_route)
+        _okr = _ck.u8(land & np.isfinite(z_route))
+        _om = _ck.open_mask(land.shape, valid_open)
+        receiver_row = _ck.i64a(receiver_row)
+        receiver_col = _ck.i64a(receiver_col)
+        _L.d8_receivers(_ck.ptr(_zr), _ck.ptr(_okr), _ck.ptr(_om), nrows, ncols, float(dx_m),
+                        _ck.ptr(receiver_row), _ck.ptr(receiver_col), _ck.ptr(slope_to_receiver))
+        valid = np.flatnonzero(land.ravel() & np.isfinite(z_route.ravel()))
+        order = _ck.i64a(valid[np.argsort(z_route.ravel()[valid])[::-1]])
+        area_m2 = np.zeros((nrows, ncols), dtype="float64")
+        area_m2[land] = float(dx_m) * float(dx_m)
+        _L.d8_accumulate(_ck.ptr(order), order.size, ncols, _ck.ptr(receiver_row), _ck.ptr(receiver_col), _ck.ptr(area_m2))
+        area_m2 = np.where(land & np.isfinite(area_m2), area_m2, 0.0)
+        slope_to_receiver = np.where(land & np.isfinite(slope_to_receiver), slope_to_receiver, 0.0)
+        return area_m2, receiver_row, receiver_col, slope_to_receiver, z_route, sink_fill_depth
 
     for r in range(nrows):
         for c in range(ncols):
@@ -539,7 +576,16 @@ def threshold_slope_adjustment(
     # Exact Euclidean lower envelope, evaluated in row blocks.
     rr = coords[:, 0].astype("float64")
     cc = coords[:, 1].astype("float64")
-    for i0 in range(0, n, bs):
+    _L = _ck.lib()
+    if _L is not None:
+        _rr = _ck.f64(rr)
+        _cc = _ck.f64(cc)
+        _vv = _ck.f64(values)
+        _L.lower_envelope(_ck.ptr(_rr), _ck.ptr(_cc), _ck.ptr(_vv), n, dx, sc, 64, _ck.ptr(lowered_values))
+        n_py = 0
+    else:
+        n_py = n
+    for i0 in range(0, n_py, bs):
         i1 = min(i0 + bs, n)
         dr = (rr[i0:i1, None] - rr[None, :]) * dx
         dc = (cc[i0:i1, None] - cc[None, :]) * dx
@@ -737,6 +783,17 @@ def _mfd_flow_accumulation_area_on_routing_surface(
     p = float(slope_exponent)
     if not np.isfinite(p) or p <= 0.0:
         raise ValueError("mfd_slope_exponent must be finite and > 0")
+
+    _L = _ck.lib()
+    if _L is not None:
+        _z = _ck.f64(z)
+        _ld = _ck.u8(land)
+        _om = _ck.open_mask(z.shape, open_set)
+        _ord = _ck.i64a(order)
+        area = _ck.f64(area)
+        _L.mfd_accumulate(_ck.ptr(_z), _ck.ptr(_ld), _ck.ptr(_om), nrows, ncols, float(dx_m), p,
+                          _ck.ptr(_ord), _ord.size, _ck.ptr(area))
+        return np.where(land & np.isfinite(area), area, 0.0)
 
     for idx in order:
         r, c = int(idx // ncols), int(idx % ncols)
@@ -1035,6 +1092,27 @@ def fluvial_sand_deposition(cfg, z, land, boundary_cfg, dx_m, area_m2, sand_supp
     pits = 0
     valid = np.flatnonzero(ok.ravel())
     order = valid[np.argsort(zr.ravel()[valid], kind="mergesort")[::-1]]
+    _L = _ck.lib()
+    if _L is not None:
+        _zr = _ck.f64(zr)
+        _okc = _ck.u8(ok)
+        _om = _ck.open_mask(zr.shape, open_set)
+        _ord = _ck.i64a(order)
+        _ar = _ck.f64(area_m2)
+        _cap = _ck.f64(capacity_m3) if capacity_m3 is not None else np.zeros(1)
+        qs = _ck.f64(qs)
+        _nt = len(names)
+        _qt = _ck.f64(np.stack([qt[k] for k in names])) if _nt else np.zeros(1)
+        _dt = np.zeros((_nt,) + zr.shape, dtype=np.float64) if _nt else np.zeros(1)
+        _out = np.zeros(2, dtype=np.float64)
+        _L.sand_route(_ck.ptr(_zr), _ck.ptr(_okc), _ck.ptr(_om), nrows, ncols, float(dx_m), p,
+                      _ck.ptr(_ord), _ord.size, _ck.ptr(_ar), 1 if capacity_m3 is not None else 0, g_dep, _ck.ptr(_cap),
+                      _ck.ptr(qs), _ck.ptr(dep), _nt, _ck.ptr(_qt), _ck.ptr(_dt), _ck.ptr(_out))
+        exported = float(_out[0])
+        pits = int(_out[1])
+        dep_t = {k: _dt[i] for i, k in enumerate(names)}
+        order = ()
+
     for idx in order:
         r, c = int(idx // ncols), int(idx % ncols)
         q_in = float(qs[r, c])
