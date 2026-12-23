@@ -266,3 +266,16 @@ CV: https://geo.arizona.edu/sites/default/files/pelletier_cv_25.pdf
 | 우점 식생 유형이 다른 칸 | | | 0 ka 18칸(2.7 %); 전 시점 138,416 (시점, 칸) 중 1,900(1.4 %), 211시점 중 191시점 |
 
 - 미확인: 용늪 논문의 검증 지표(화분 대조)가 Sc 0.9 에서 달라지는지.
+
+## 21. 운반 능력 계수 κ 와 기반암-충적 전환 (2026-12-24)
+### Pelletier 2012, ESPL 37: 37–51 (업로드 PDF 본문 추출로 확인, https://doi.org/10.1002/esp.2187)
+- 식 (3) 아래: "κ is a transport coefficient dependent on climate, grain size, and substrate erodibility". 같은 쪽 오른쪽 단: "the coefficients κ and θct are empirical parameters that can incorporate spatial and temporal variations in erodibility".
+- 식 (10) 아래: "For steady state to be achieved in the TL model, the unit sediment flux must be proportional to the unit contributing area, implying a value for (p – 1)/n between approximately 0.35 and 0.6 ..., i.e. pt = 1.7 to 2.2 if nt = 1."
+- 그림 4(A), 5(A) 설명의 예시값: DL "K = 0.005 m1/3kyr‐1, c = 0.01, θc = 10 m2/3", TL "(ρr/ρs)U = 0.1 m/kyr, D = 1 m2/kyr, κ = 0.0001 m2/3/kyr, c = 0.01". κ 의 단위는 원문 표기 그대로 m^(2/3)/kyr.
+- κ 를 정하는 절차는 원문에 없음(경험 계수).
+### Pelletier 2008 Coupled1D (https://github.com/csdms-contrib/coupled1d/blob/master/coupled1d.c, 원본 95줄 확인)
+- 38–41줄: c = 0.1, D = 1.0, 격자 128칸(1 km), 처음 전환 위치 16 km. 73–84줄의 전환 규칙은 DESIGN_STAGE2C_COUPLED_KO.md 에 옮김.
+### κ 를 맞출 관측 자료 후보 (제목과 초록만 확인, 본문 미확인)
+- 김종욱 1999, 대한지리학회지, "영서 및 영동 하천의 하상 퇴적물 입경과 하도 경사에 관한 연구" (https://koreascience.or.kr/article/JAKO199911919653787.pub?orgId=kgs): 초록에 영동 하천은 퇴적물 입경과 하도 경사가 유역 면적에 따라 지수적으로 감소한다고 함.
+- 박상덕 외 2010, 한국수자원학회 학술발표, "산지하천의 하상재료와 소류사의 크기" (https://koreascience.kr/article/CFKO201030533375676.pdf): 양양남대천 산지 구간 하상재료 평균입경 184.65 mm. 하상은 자갈이며 모래가 아님.
+- 이광률 2007, "강원도 영동, 영서 하천의 하안단구 지형 발달" (https://koreascience.or.kr/article/JAKO200727500198819.pub?orgId=kgs): 하각 속도 자료.
