@@ -1,0 +1,25 @@
+# 진행 상태와 막혔던 곳 (맨 위가 최신)
+
+## 2026-12-23 사용자 컴퓨터(DESKTOP-U15KTPB)에서 실행하는 법
+- 연결: 사용자가 Ubuntu 창에서 `claude remote-control --only-plugins claude-science` 실행. 그 뒤 채팅에서 폴더 claude-science 연결.
+- 작업 폴더: `$CS_WORKDIR/.cache/` 아래. 저장소 `.cache/yongneup_nb`(final 브랜치), 석사논문 브랜치 작업본 `.cache/thesis_wt`(git worktree), 패키지와 출력 `.cache/led/`.
+- github.com 은 allow_hosts 로 열어야 fetch 됨.
+- unzip 명령이 없음: 파이썬 zipfile 로 풀 것.
+- 패키지 만들기: zip 을 풀고 `thesis_texture_geology/code/pkg_files_20261223/*.py` 를 pb4studio/ 에 덮어쓰고 토심 tif 교체(그 폴더 README).
+- 하위 프로세스로 모형을 돌릴 때 numpy 를 못 찾음: 환경변수 PYTHONPATH 에 커널의 sys.path 를 넣어야 함. 실행 환경변수는 `.cache/led/base_env.json`.
+- 자료 폴더 C:\Users\user\Desktop\data 는 attach_folder 로 /mnt/c/Users/user/Desktop/data 를 붙임(읽기 전용).
+- 속도: 용늪 2단계 실행 1코어 233초(클라우드 422초). 논리 프로세서 8, 메모리 23 GB.
+- 클라우드 결과와 비트 단위로 같지는 않음: 첫 간격부터 반올림 수준(1e-12~1e-6 kyr) 차이가 생기고, 0 ka 토양 나이 차이 중앙 0.00017 kyr, 656칸 중 2칸은 1 kyr 넘게 다름(최대 33 kyr; 토양이 없어지는 문턱에 있는 칸). sand_ratio 차이 1.7e-14, EEMT 차이 0. 같은 컴퓨터 안의 결과끼리만 "차이 0"을 기대할 것.
+
+## 자료 폴더 내용 (C:\Users\user\Desktop\data, 2026-12-23 확인)
+- area.shp: 중권역 3개 인북천(931), 소양강(1851), 양양남대천(1852). 범위 127.728~128.807E, 37.688~38.669N.
+- dem_clip.tif: 위 범위, 1초(약 30 m) 3887×3535, EPSG:4326. dem.tif: 120~140E, 30~50N 전체(20.7 GB). FABDEM 1도 타일.
+- site_area.shp: 고식생 지점 7점(봉포 2, 점봉산, 용늪 2, 송지호, 포매호).
+- BDRICM_M_1km_ll.tif(기반암 깊이, 전 지구 1 km), AWC_Profile_250m.tif(6밴드), BIOME4_Texture_250m.tif (EPSG:5179, 250 m).
+- CHELSA_TraCE21k tasmax/tasmin 07월 시점 -013 두 장(전 지구 43200×20880, uint16, 512 타일, deflate, 한 장 약 122 MB).
+- 하천망(국가, 지방), 대권역 21, 중권역 117, 표준유역 850, 검증 지점(55지점 193기록).
+- 지질도 없음. 기후 격자 자료 없음(용늪은 저장소의 지점 표 pb4_chelsa21k/data/YONGNEUP_CHELSA_TRACE21k_ENVICLOUD_RAW_WIDE.csv).
+
+## 자료 출처 조사 (2026-12-23)
+- CHELSA-TraCE21k: https://os.zhdk.cloud.switch.ch/envicloud/chelsa/chelsa_V1/chelsa_trace/<변수>/CHELSA_TraCE21k_<변수>_<월>_<시점>_V1.0.tif, 시점 20 ~ -200 (pastclim 패키지의 파일 이름 규칙). 전체 3.5 TB. CC BY.
+- 지질도: 한국지질자원연구원 지오빅데이터 오픈플랫폼. 1:25만 https://data.kigam.re.kr/data/21d4aab7-e51e-4675-8212-05676cb30738, 1:100만 https://data.kigam.re.kr/data/f4e8c444-5039-4331-9cd0-f1474ffdaed1, 1:5만은 지역별. 활용신청(로그인) 뒤 내려받기.
