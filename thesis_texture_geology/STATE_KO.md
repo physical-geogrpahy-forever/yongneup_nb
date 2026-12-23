@@ -1,12 +1,15 @@
 # 진행 상태와 막혔던 곳 (맨 위가 최신)
 
-## 2026-12-23 CHELSA-TraCE21k 받기 (표본 측정까지, 본 수집은 승인 전)
-- 저장소 기록의 주소(envicloud/chelsa/chelsa_V1/chelsa_trace)는 비어 있음(404). 현재 위치: https://os.zhdk.cloud.switch.ch/chelsav1/chelsa_trace/<변수>/CHELSA_TraCE21k_<변수>_<월>_<시점>_V1.0.tif (월은 1~12, 0 채움 없음; 시점 20 ~ -200; 변수 tasmax, tasmin, pr). 목록은 https://os.zhdk.cloud.switch.ch/chelsav1/?prefix=chelsa_trace/<변수>/ 로 확인.
+## 2026-12-23 CHELSA-TraCE21k 연구 범위 격자 (수집 완료, 검증 통과)
+- 위치: https://os.zhdk.cloud.switch.ch/chelsav1/chelsa_trace/<변수>/CHELSA_TraCE21k_<변수>_<월>_<시점>_V1.0.tif (월 1~12, 0 채움 없음; 시점 20 ~ -200; 변수 tasmax, tasmin, pr). 예전 주소 envicloud/chelsa/chelsa_V1/chelsa_trace 는 비어 있음(404). 목록 확인: https://os.zhdk.cloud.switch.ch/chelsav1/?prefix=chelsa_trace/<변수>/
 - 사용자 컴퓨터에서 allow_hosts 로 os.zhdk.cloud.switch.ch 를 열어야 함.
-- 방법: rasterio 로 /vsicurl 주소를 열어 연구 범위 창(127.67~128.86E, 37.63~38.72N, 131×143칸)만 읽음. GDAL 설정 GDAL_DISABLE_READDIR_ON_OPEN=EMPTY_DIR, CPL_VSIL_CURL_ALLOWED_EXTENSIONS=.tif, GDAL_HTTP_PROXY=환경변수 https_proxy. 저장 `$CS_WORKDIR/.cache/chelsa/<변수>_<월>_<시점>.npy` (uint16, 장당 38 KB).
-- 필요한 장수: 3변수 × 12개월 × 시점 -190 ~ 20 (211시점, 용늪 표의 time_id_num 과 같음) = 7,596장. 표본으로 129장 받음.
-- 표본 측정: 동시 1개 0.47장/초, 3개 0.89, 6개 1.64, 12개 2.81, 24개 3.70. 오류 0. 장당 응답 2.2초(동시 1) ~ 4.4초(동시 24).
-- 받은 뒤 할 검증: 용늪 칸의 값이 pb4_chelsa21k/data/YONGNEUP_CHELSA_TRACE21k_ENVICLOUD_RAW_WIDE.csv 와 같은지(단위 환산 포함).
+- 방법: rasterio 로 /vsicurl 주소를 열어 창(127.67~128.86E, 37.63~38.72N)만 읽음. GDAL 설정 GDAL_DISABLE_READDIR_ON_OPEN=EMPTY_DIR, CPL_VSIL_CURL_ALLOWED_EXTENSIONS=.tif, GDAL_HTTP_PROXY=환경변수 https_proxy.
+- 서버에 없는 2장(tasmax, tasmin 의 7월, 시점 -13; 404)은 자료 폴더의 CHELSA_TraCE21k_tasmax_07_-013_V.1.0.tif, ..._tasmin_07_-013_V.1.0.tif 에서 같은 창으로 읽음.
+- 결과물(사용자 컴퓨터): `$CS_WORKDIR/.cache/chelsa/<변수>_<월>_<시점>.npy` 7,596장, 묶음 `$CS_WORKDIR/.cache/chelsa_trace21k_studyarea_cube.npz` (94 MB). cube[변수(tasmin, tasmax, pr), 시점 211(-190~20), 월 12, 행 131, 열 143], uint16. 좌상단 127.66652654715E, 38.72486059624999N, 칸 0.0083333333도, EPSG:4326.
+- 단위: 기온 = 값 × 0.1 K, 강수 = 값 그대로(용늪 표의 pr_raw 와 같은 단위).
+- 검증: 칸 (행 61, 열 54; 중심 128.1207E, 38.2124N)의 값이 pb4_chelsa21k/data/YONGNEUP_CHELSA_TRACE21k_ENVICLOUD_RAW_WIDE.csv 와 7,596개 값 전부 일치(차 0).
+- 걸린 시간: 7,465장 1,668초(평균 4.5장/초). 동시 24개로 시작, 404 를 오류로 잡아 12개로 내려감(12개에서 3.5~5.0장/초).
+- 지질도 GLiM 원본: https://www.dropbox.com/s/9vuowtebp9f1iud/LiMW_GIS%202015.gdb.zip?dl=1 . www.dropbox.com 은 열었으나 실제 파일은 *.dl.dropboxusercontent.com 으로 넘어가며 이 주소는 요청마다 이름이 바뀜(아직 안 열림, 미수집).
 
 ## 2026-12-23 지형 계산 반복문을 컴파일된 코드로 옮김
 - 파일: code/pkg_files_20261223/geomorph_kernels.c, ckernels.py, pelletier_geomorph.py. 첫 호출 때 gcc로 한 번 컴파일(-O2 -ffp-contract=off -fno-fast-math). PB4_CKERNEL=0 이면 원래 파이썬 반복문. 컴파일 결과물 위치는 PB4_CKERNEL_DIR.
