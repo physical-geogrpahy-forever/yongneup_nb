@@ -179,6 +179,8 @@ def _advance_geomorph_interval_adaptive(
                 if ledger is not None:
                     import copy as _copy
                     led_try = _copy.deepcopy(ledger)
+                import time as _time
+                _t_try = _time.time()
                 z_try, b_try, h_try, diag = update_pelletier_strict(
                     cfg, z, b, h, land, boundary_cfg, eemt, agb, dt, dx_m,
                     ledger=led_try, eemt_r_kj_m2_yr=eemt_r_kj_m2_yr,
@@ -212,6 +214,10 @@ def _advance_geomorph_interval_adaptive(
                     max_threshold_change = (
                         float(np.nanmax(thr[active])) if np.any(active) else 0.0
                     )
+                    if os.environ.get("PB4_SUBSTEP_LOG"):
+                        import time as _time
+                        with open(os.environ["PB4_SUBSTEP_LOG"], "a") as _f:
+                            _f.write("%.6g,%.6g,%.6g,%.6g,%.6g,%.6g,%.2f\n" % (dt, remaining, stable_dt, max_fluvial_change, max_hillslope_change, max_threshold_change, _time.time() - _t_try))
                     max_process_change = max(
                         max_fluvial_change, max_hillslope_change, max_threshold_change
                     )
