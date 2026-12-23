@@ -1,5 +1,18 @@
 # 진행 상태와 막혔던 곳 (맨 위가 최신)
 
+## 2026-12-23 어디서 시간이 드는가 (용늪 656칸, 사용자 컴퓨터 1코어, κ = 0.0001, 측정 장치 포함 405초)
+| 부분 | 시간 | 비율 | 호출 수 |
+|---|---|---|---|
+| 지형 계산 전체 (update_pelletier_strict) | 284초 | 70 % | 5126 |
+| 그중 유역면적 계산 (_mfd_flow_accumulation_area_on_routing_surface, 간격마다 2번) | 118초 | 29 % | 10252 |
+| 그중 임계 경사 조정 (threshold_slope_adjustment) | 56초 | 14 % | 10252 |
+| 그중 웅덩이 메우기 (_priority_flood_fill_to_boundaries) | 47초 | 12 % | 20504 |
+| 그중 모래 흐름 (fluvial_sand_deposition) | 39초 | 10 % | 5126 |
+| 그중 D8 누적 (d8_flow_accumulation_area_multi_boundary) | 30초 | 7 % | 5126 |
+| BIOME4 (포트란 일괄 실행, 시점마다 1번) | 94초 | 23 % | 211 |
+- 지형 계산은 모두 칸을 하나씩 도는 파이썬 반복문. BIOME4는 이미 포트란이며 칸당, 시점당 약 0.67 ms(호출 고정 비용 포함, 분리 측정 안 함).
+- 지질도는 GLiM(Hartmann and Moosdorf 2012, 공개 GIS 파일)을 쓰기로 함. KIGAM 지질도(로그인, 활용신청)는 쓰지 않음.
+
 ## 2026-12-23 사용자 컴퓨터(DESKTOP-U15KTPB)에서 실행하는 법
 - 연결: 사용자가 Ubuntu 창에서 `claude remote-control --only-plugins claude-science` 실행. 그 뒤 채팅에서 폴더 claude-science 연결.
 - 작업 폴더: `$CS_WORKDIR/.cache/` 아래. 저장소 `.cache/yongneup_nb`(final 브랜치), 석사논문 브랜치 작업본 `.cache/thesis_wt`(git worktree), 패키지와 출력 `.cache/led/`.
