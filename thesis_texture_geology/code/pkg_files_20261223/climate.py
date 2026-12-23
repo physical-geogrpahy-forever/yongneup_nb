@@ -940,21 +940,16 @@ def compute_eemt_and_agb(
     _m14 = active & (pft_round == 14)
     if np.any(_m14):
         _wd = np.rint(np.asarray(veg["wdom_node"], dtype="float64")).astype("int16")
-        _gp = np.rint(np.asarray(veg["grasspft_node"], dtype="float64")).astype("int16")
-        _wl = np.zeros(shape); _gl = np.zeros(shape)
-        _wm = np.zeros(shape); _gm = np.zeros(shape); _ws = np.zeros(shape); _gs = np.zeros(shape)
+        if np.any(_m14 & ((_wd < 1) | (_wd > 13))):
+            raise RuntimeError("PFT14 wdom check failed: woody dominant PFT outside 1..13")
         for _p in range(1, 14):
-            _pl = np.asarray(veg["pft%02d_raw_lai_node" % _p], dtype="float64")
             _a = _m14 & (_wd == _p)
-            _wl[_a] = _pl[_a]; _wm[_a] = leaf_months[_p]; _ws[_a] = sapwood_present[_p]
-            _b = _m14 & (_gp == _p)
-            _gl[_b] = _pl[_b]; _gm[_b] = leaf_months[_p]; _gs[_b] = sapwood_present[_p]
-        _mix = (_wl + 2.0 * _gl) / 3.0
-        if np.any(np.abs(_mix[_m14] - L[_m14]) > 0.02):
-            raise RuntimeError("PFT14 LAI mix check failed: max |(woody+2*grass)/3 - optLAI| = %g" % float(np.max(np.abs(_mix[_m14] - L[_m14]))))
-        _tree = leaf_dry_coef * _wl * (_wm ** 0.43) + _wl * _ws
-        _grass = leaf_dry_coef * _gl * (_gm ** 0.43) + _gl * _gs
-        agb[_m14] = ((_tree + 2.0 * _grass) / 3.0)[_m14]
+            if not np.any(_a):
+                continue
+            _pl = np.asarray(veg["pft%02d_raw_lai_node" % _p], dtype="float64")
+            if np.any(np.abs(_pl[_a] - L[_a]) > 0.02):
+                raise RuntimeError("PFT14 wdom check failed: optLAI differs from woody dominant LAI by %g" % float(np.max(np.abs(_pl[_a] - L[_a]))))
+            agb[_a] = leaf_dry_coef * L[_a] * (leaf_months[_p] ** 0.43) + L[_a] * sapwood_present[_p]
     agb = np.where(bare_bedrock, 0.0, agb)
     agb = np.where(land & np.isfinite(agb), agb, np.nan)
     return eemt.astype("float32"), agb.astype("float32")
