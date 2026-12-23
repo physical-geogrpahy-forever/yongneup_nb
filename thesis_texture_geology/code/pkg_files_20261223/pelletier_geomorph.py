@@ -1176,7 +1176,7 @@ def fluvial_sand_deposition(cfg, z, land, boundary_cfg, dx_m, area_m2, sand_supp
 
 
 
-def fluvial_sand_coupled(cfg, z, land, boundary_cfg, dx_m, sand_supply_m, capacity_m3, tracer_fields=None):
+def fluvial_sand_coupled(cfg, z, land, boundary_cfg, dx_m, sand_supply_m, capacity_m3, tracer_fields=None, implicit=False, capacity_per_slope_m3=None, lowering_m=None):
     """기반암 하도와 충적 하도의 전환 (설계서 DESIGN_STAGE2C_COUPLED_KO.md).
 
     운반 능력은 Pelletier 2012 ESPL 식 (9)-(10), 전환은 Pelletier 2008 Coupled1D 73-84줄의 규칙.
@@ -1214,10 +1214,14 @@ def fluvial_sand_coupled(cfg, z, land, boundary_cfg, dx_m, sand_supply_m, capaci
     _om = _ck.open_mask(zr.shape, open_set)
     _ord = _ck.i64a(order)
     _out = np.zeros(3, dtype=np.float64)
+    _zs = np.ascontiguousarray(np.where(ok, _as_float_array(z), 0.0), dtype=np.float64)
+    _capk = np.ascontiguousarray(np.where(ok, np.maximum(_as_float_array(capacity_per_slope_m3), 0.0), 0.0), dtype=np.float64) if implicit else np.zeros(1)
+    _lowm = np.ascontiguousarray(np.where(ok, np.maximum(_as_float_array(lowering_m), 0.0), 0.0), dtype=np.float64) if implicit else np.zeros(1)
     _L.sand_route_coupled(_ck.ptr(_zr), _ck.ptr(_okc), _ck.ptr(_om), nrows, ncols, float(dx_m), p,
                           _ck.ptr(_ord), _ord.size, _ck.ptr(cap), _ck.ptr(sup),
                           _ck.ptr(qs), _ck.ptr(dep), _ck.ptr(phi),
-                          _nt, _ck.ptr(qts), _ck.ptr(qt), _ck.ptr(dt_), _ck.ptr(_out))
+                          _nt, _ck.ptr(qts), _ck.ptr(qt), _ck.ptr(dt_), _ck.ptr(_out),
+                          1 if implicit else 0, _ck.ptr(_zs), _ck.ptr(_capk), _ck.ptr(_lowm))
     exported = float(_out[0])
     entr = float(_out[2])
     depv = float(np.sum(dep)) * cell
@@ -1368,9 +1372,15 @@ def update_pelletier_strict(
             _cap = np.where(land & np.isfinite(_cap), _cap, 0.0)
         if _kappa > 0.0 and os.environ.get("PB4_FLUVIAL_COUPLED", "0").strip() == "1":
             # 셋째 안: 운반 능력이 모자란 칸은 깎는 양(e_reg, e_bed)을 비율 phi 로 줄인다.
+            _imp = os.environ.get("PB4_FLUVIAL_IMPLICIT", "0").strip() == "1"
+            if _imp and _nt != 1.0:
+                raise ValueError("PB4_FLUVIAL_IMPLICIT=1 은 nt = 1 일 때만 쓴다")
             sand_dep, _dep_t, _c_audit, _phi = fluvial_sand_coupled(
                 cfg, z_state, land, boundary_cfg, dx_m, _supply, _cap,
                 tracer_fields={"age_kyr": ledger.age_kyr * _w, "tpe_kj_m2": ledger.tpe_kj_m2 * _w},
+                implicit=_imp,
+                capacity_per_slope_m3=np.where(land & np.isfinite(_kappa * _a ** _pt * _wd), _kappa * _a ** _pt * _wd * float(dt_kyr), 0.0),
+                lowering_m=e_reg + e_bed,
             )
             _phi = np.where(land, _phi, 1.0)
             e_reg = e_reg * _phi
