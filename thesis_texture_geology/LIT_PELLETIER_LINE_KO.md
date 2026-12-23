@@ -205,3 +205,20 @@ CV: https://geo.arizona.edu/sites/default/files/pelletier_cv_25.pdf
 - 같은 꼴의 국내 인용: Korean J. Soil Sci. Fert. 43(5), 748–754 (2010) 식 (4) (https://koreascience.kr/article/JAKO201020842653691.pdf), MJ 단위 347.134, 나눗수 −10.1, 1704.
 - Pelletier and Rasmussen 2009가 이 식을 쓴다는 근거: "EEMT may be computed using an empirical function of MAT and MAP (Rasmussen and Tabor, 2007)" 뒤에 347 134로 시작하는 식 (7) (ResearchGate 발췌).
 - 판정: 17절에서 쓴 식과 일치. 통과. R&T 2007 원문 PDF의 식 줄 자체는 직접 보지 못함(상수 설명 문장과 두 인용 문헌으로 확인).
+
+## 19. 피복 두께 없이 곡저 퇴적을 다루는 근거 (2026-12-23)
+배경: Pelletier 2013의 "흙 먼저 깎기" 규칙을 둔 채 퇴적 항만 더하면 곡저에 흙이 남지 않음(runs/stage5_deposition_G_20261223). 피복 두께(H*)를 넣는 것은 Pelletier 2013 규칙의 교체라 쓰지 않음.
+
+### Pelletier 2012, ESPL 37, 37–51 (업로드 PDF로 확인, https://doi.org/10.1002/esp.2187)
+- 초록: "Field measurements indicate that fluvial and slope‐wash modification of soil‐mantled landscapes is best represented by a combination of transport‐limited and detachment‐limited conditions with the relative importance of each approximately equal to the ratio of sand and rock fragments to silt and clay in the eroding soil."
+- 43–44쪽 식 (5), (8): 분리 제한 모형 ∂z/∂t = (ρr/ρs)U + D∇²z − (δ/w)K(a^pd S^nd − θcd), a = A/w. Pelletier 2013 하천 침식식과 같은 꼴(단위 기여면적 A/w).
+- 44쪽 식 (9), (10): 운반 제한 모형 ∂z/∂t = (ρr/ρs)U + D∇²z − (δ/w)∇·qs, qs = −κ(a^pt S^nt − θct)ŝ. "both erosion and deposition are allowed in the TL model. Whether erosion or deposition occurs depends on the sign of the divergence".
+- 44쪽: 정상 상태 조건에서 "pt = 1.7 to 2.2 if nt = 1". 그림 5(A) 예시값 pt = 5/3, nt = 1, κ = 0.0001 m^(2/3)/kyr, θc 평균 1 m.
+- 결론부(그림 8): R = (모래 + 암편)/(미사 + 점토). R < 0.5 분리 제한 우세, R > 2 운반 제한 우세, 0.5~2는 둘이 비슷.
+- 이 논문은 두 모형을 따로 돌려 비교함. 둘을 합친 식은 주지 않음. 41쪽: SIBERIA, CAESAR, EROS(Davy and Lague 2009)가 "incorporate both TL and DL conditions using a grain‐size‐dependent framework"라고 언급.
+### 다른 계열의 같은 구조
+- CHILD (Tucker et al.; CSDMS 강의 자료 https://csdms.colorado.edu/wiki/Labs_Landscape_Evolution_Modeling_With_Child_Part_3): 단순 혼합형은 하강 속도를 운반 능력의 남는 양과 분리 능력 중 작은 쪽으로 제한. 원 논문 미확인.
+### 판정
+- 후보안: 미사와 점토는 Pelletier 2013 식(분리 제한) 그대로, 모래는 Pelletier 2012 식 (9), (10)(운반 제한, 운반 능력의 발산으로 침식과 퇴적). 나누는 비율은 토성 기록의 모래 비율. 피복 두께 없음. 두 식 모두 Pelletier, 같은 A/w 틀.
+- 주의: 두 식을 한 모형에서 입도별로 합치는 것은 Pelletier 2012의 결론(둘의 비중이 토성 비에 따름)에 근거한 구성이며, 그 논문이 준 식은 아님.
+- 미확인: 이 구성에서 곡저에 흙이 실제로 남는지, 계산 안정성, κ 값(새로 정해야 함), 기반암이 드러난 칸의 처리.
