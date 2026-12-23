@@ -205,9 +205,16 @@ def _advance_geomorph_interval_adaptive(
                     hill = np.asarray(diag.get("hillslope_dz_m", 0.0), dtype="float64")
                     thr = np.asarray(diag.get("threshold_post_surface_lowering_m", 0.0), dtype="float64")
                     fdep = np.asarray(diag.get("fluvial_sand_deposit_m", 0.0), dtype="float64")
-                    max_fluvial_change = (
-                        float(np.nanmax(np.maximum(freg + fbed, fdep)[active])) if np.any(active) else 0.0
-                    )
+                    _dep_tol = os.environ.get("PB4_FLUVIAL_DEP_TOL_M", "").strip()
+                    if _dep_tol:
+                        # 퇴적은 따로 준 허용값에 맞춰 환산해 같은 판정식에 넣는다.
+                        max_fluvial_change = (
+                            float(np.nanmax(np.maximum(freg + fbed, fdep * (fluvial_tol / float(_dep_tol)))[active])) if np.any(active) else 0.0
+                        )
+                    else:
+                        max_fluvial_change = (
+                            float(np.nanmax(np.maximum(freg + fbed, fdep)[active])) if np.any(active) else 0.0
+                        )
                     max_hillslope_change = (
                         float(np.nanmax(np.abs(hill[active]))) if np.any(active) else 0.0
                     )
@@ -217,7 +224,9 @@ def _advance_geomorph_interval_adaptive(
                     if os.environ.get("PB4_SUBSTEP_LOG"):
                         import time as _time
                         with open(os.environ["PB4_SUBSTEP_LOG"], "a") as _f:
-                            _f.write("%.6g,%.6g,%.6g,%.6g,%.6g,%.6g,%.2f\n" % (dt, remaining, stable_dt, max_fluvial_change, max_hillslope_change, max_threshold_change, _time.time() - _t_try))
+                            _er = np.where(active, freg + fbed, 0.0); _dp = np.where(active, fdep, 0.0)
+                            _ie = int(np.argmax(_er)); _id = int(np.argmax(_dp)); _nc = _er.shape[1]
+                            _f.write("%.6g,%.6g,%.6g,%.6g,%.6g,%.6g,%.2f,%.6g,%d,%d,%.6g,%d,%d\n" % (dt, remaining, stable_dt, max_fluvial_change, max_hillslope_change, max_threshold_change, _time.time() - _t_try, float(_er.ravel()[_ie]), _ie // _nc, _ie % _nc, float(_dp.ravel()[_id]), _id // _nc, _id % _nc))
                     max_process_change = max(
                         max_fluvial_change, max_hillslope_change, max_threshold_change
                     )
