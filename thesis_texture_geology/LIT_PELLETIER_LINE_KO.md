@@ -222,3 +222,10 @@ CV: https://geo.arizona.edu/sites/default/files/pelletier_cv_25.pdf
 - 후보안: 미사와 점토는 Pelletier 2013 식(분리 제한) 그대로, 모래는 Pelletier 2012 식 (9), (10)(운반 제한, 운반 능력의 발산으로 침식과 퇴적). 나누는 비율은 토성 기록의 모래 비율. 피복 두께 없음. 두 식 모두 Pelletier, 같은 A/w 틀.
 - 주의: 두 식을 한 모형에서 입도별로 합치는 것은 Pelletier 2012의 결론(둘의 비중이 토성 비에 따름)에 근거한 구성이며, 그 논문이 준 식은 아님.
 - 미확인: 이 구성에서 곡저에 흙이 실제로 남는지, 계산 안정성, κ 값(새로 정해야 함), 기반암이 드러난 칸의 처리.
+
+## 20. 임계경사 Sc 와 급사면 처리 (2026-12-23)
+- Pelletier et al. 2013, 4.2절 [31], [38] 뒤 민감도 설명, 표 1 (기존 기록 pb4_chelsa21k/manuscript/CITATION_EVIDENCE_KO.md "Pelletier et al., 2013" 7번): Sc = 0.7(35°), "based on the typical angle of repose for unconsolidated material". 0.9로 바꿔도 결과 차이 10 % 미만이라고 적음. Sc 는 비선형 사면 이동식의 값이고, 임계경사를 넘는 사면을 낮추는 규칙은 이 논문에 없음.
+- 임계경사를 넘는 사면을 낮추는 규칙(원고 식 15)은 Campforts et al. 2017, Earth Surf. Dynam. 5: 47–66 (https://esurf.copernicus.org/articles/5/47/2017/esurf-5-47-2017.pdf) 3.4절 51쪽: "hillslopes instantaneously adjust to oversteepening by mobilizing the amount of material required". 같은 Sc 를 비선형 이동식(식 5)과 이 조정에 함께 씀. 표 1의 Sc: 0.8(합성 실험), 1, 1.2(Big Tujunga 실제 지형). 표의 열 맞춤은 읽기 도구의 판독이며 PDF 표를 직접 대조하지 않음.
+- 낮아진 물질을 토층, 기반암 순서로 빼고 유역 밖으로 내보내는 처리는 용늪 논문의 구현(CITATION_EVIDENCE_KO.md "Campforts et al., 2017" 1번).
+- 방태천 30 m 지형: 인접 칸 경사 최대 1.55, 0.7 초과 3.7 %. 현 규칙은 계산 첫 순간에 이 사면들을 0.7로 낮춤. 낮아지는 양은 미측정.
+- 미확인: Pelletier 2013 의 연구 지역 지형이 Sc 를 넘는 곳에서 어떻게 계산되었는지.
