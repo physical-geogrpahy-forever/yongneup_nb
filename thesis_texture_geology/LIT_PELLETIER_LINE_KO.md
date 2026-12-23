@@ -197,3 +197,11 @@ CV: https://geo.arizona.edu/sites/default/files/pelletier_cv_25.pdf
 - 순 제거 120 m/Myr(토양 두께 기준)에서 균형 토심 어림 h = 0.5·ln(1.8·P0/120): 모형 EEMT면 1.18 m, R&T 식이면 0.20 m. 관측 토양 두께 5~90 cm.
 - 판정: P0 식의 계수는 그대로 두고, P0에 넣는 EEMT를 계수를 맞출 때 쓴 R&T 2007 식으로 계산해야 정합. 계수 수정 아님.
 - 남은 확인: kd = c·EEMT + d·AGB, K = K0/EEMT의 EEMT는 Pelletier 2013이 Chorover et al. 2011 회귀식으로 구한 값. 그 범위와 우리 모형 EEMT의 관계는 미확인. 실행으로 확인한 것 아님(위 균형 토심은 손계산).
+
+## 18. R&T 2007 식 대조 (확정안 1단계, 2026-12-23)
+식: EEMT = 347,134·exp{−0.5·[((MAT − 21.5)/−10.1)² + ((MAP − 4412)/1704)²]} (kJ m−2 yr−1; MAT °C, MAP mm)
+- 상수: Rasmussen and Tabor 2007 본문(https://doi.org/10.2136/sssaj2007.0051, 검색 발췌) "347,134 kJ m−2 yr−1 is the maximum EEMT at the peak of the Gaussian function; 21.5°C and 4412 mm are the MAT and MAP where EEMT equals 347,134 kJ m−2 yr−1; and −10.1°C and 1704 mm are fitting parameters". 초록: "a simplified two-dimensional Gaussian expression for estimating EEMT from mean annual temperature (MAT) and mean annual precipitation (MAP) (R2 = 0.96)".
+- 식의 꼴(−0.5가 두 제곱항의 합에 곱해짐): Sheldon and Tabor 2009, Earth-Science Reviews 95, 41쪽 식 (69)와 그 역산식 (70) (공저자 Tabor, 공개 PDF https://www.smu.edu/-/media/Site/Dedman/Academics/Departments/EarthSciences/programs/Tabor-Research/pdfs/Sheldon--Tabor-2009.pdf). 식 (69)의 기온 나눗수는 추출본에서 10.5로 읽히나 같은 쪽 식 (70)과 R&T 원문은 10.1.
+- 같은 꼴의 국내 인용: Korean J. Soil Sci. Fert. 43(5), 748–754 (2010) 식 (4) (https://koreascience.kr/article/JAKO201020842653691.pdf), MJ 단위 347.134, 나눗수 −10.1, 1704.
+- Pelletier and Rasmussen 2009가 이 식을 쓴다는 근거: "EEMT may be computed using an empirical function of MAT and MAP (Rasmussen and Tabor, 2007)" 뒤에 347 134로 시작하는 식 (7) (ResearchGate 발췌).
+- 판정: 17절에서 쓴 식과 일치. 통과. R&T 2007 원문 PDF의 식 줄 자체는 직접 보지 못함(상수 설명 문장과 두 인용 문헌으로 확인).
