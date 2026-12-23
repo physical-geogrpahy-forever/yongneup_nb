@@ -20,6 +20,18 @@
 - 결과물(사용자 컴퓨터): `$CS_WORKDIR/.cache/kigam1m/kigam1m_studybox.geojson`(98개 다각형), `kigam1m_by_basin.gpkg`(세 유역으로 자른 74조각, 4,629 / 4,631 km2, 구분 13가지).
 - 면적 %(소양강 / 양양남대천 / 인북천 / 전체): 편마암류 AR1 49.3 / 48.6 / 56.4 / 50.4, 쥐라기 대보화강암 Jgr 33.2 / 42.7 / 32.7 / 36.9, 반상변정질 편마암 AR3 3.8 / 4.2 / 0.4 / 3.3, 나머지 10가지 합 13.7 / 4.5 / 10.5 / 9.4.
 
+## 2026-12-23 칸별 기후 격자 입력 (스위치 PB4_CLIMATE_GRID_NPZ)
+- 패치: `code/patch_grid_climate.py <climate.py 경로>` (적용본 `code/pkg_files_20261223/climate.py`). 스위치 PB4_CLIMATE_GRID_NPZ = 기후 묶음 파일, PB4_CLIMATE_GRID_INDEX_NPY = 정수 배열 [2, 행, 열](모델 칸마다 기후 격자의 행, 열). 기온, 강수, 절대 최저기온만 격자에서 오고, 운량과 CO2, 시점 목록은 기존 지점 표에서 옴. 계산 순서는 지점 표 읽기와 같음.
+- 용늪 확인(사용자 컴퓨터, 1코어, 실행당 130초; κ = 0.0001, C 반복문):
+  - 스위치 끔: 기존 결과(out/f_k1e-4)와 모든 파일 일치(격자 파일 6,964개, 토성 기록 포함).
+  - 스위치 켬(모든 칸이 기후 격자의 행 61, 열 54를 가리킴; out/g_k1e-4): 격자 출력 6,963개 전부 일치. 토성 기록 파일(float64)만 211시점 중 76시점에서 끝자리 차이(최대 상대 차 9e-15). 요약표 최대 상대 차 4e-16.
+  - 모형에 들어가는 기후 배열은 5개 시점(21.0, 20.95, 13.37, 0.05, 0 ka)에서 두 방식이 완전히 같음을 직접 확인(chk_clim.py). 끝자리 차이의 원인은 못 찾음: 배열의 메모리 위치에 따른 차이라는 가설 둘(R&T 2007 식, Rasmussen 2005 식)은 시험에서 차이 0으로 기각.
+- 막혔던 곳:
+  - 모델 격자는 (41, 36). embedded_inputs 의 soil_depth tif 모양 (20, 23)과 다름.
+  - run_any.py 의 첫 인자는 `.cache/led/pkg_f/PB4Studio_v6.6.3_CHELSA21K` (pb4studio 폴더의 바로 위).
+  - 사용자 컴퓨터의 thesis_wt 는 `git pull` 로 갱신되지 않음: `git fetch origin thesis/texture-geology-20261221` 뒤 `git merge --ff-only FETCH_HEAD`.
+  - 실행 환경변수: `.cache/led/base_env_grid.json` (격자 기후 켬), `base_env_c.json` (끔).
+
 ## 2026-12-23 소양강 안 표준유역 8개 (시험 구역 후보)
 자료: mgnl_sbsn_bsn.shp(표준유역 850개 중 소양강 중권역 안 8개), dem_clip.tif, 하천망도(국가 + 지방 하천 다각형), 지질도.
 
