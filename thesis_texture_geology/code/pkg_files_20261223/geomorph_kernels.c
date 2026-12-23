@@ -274,6 +274,7 @@ void lower_envelope(const double *rows, const double *cols, const double *v, int
  * low[i] = min( z[i], min_j ( z[j] + sc * hypot((ri-rj)*dx, (ci-cj)*dx) ) ), 후보식은 lower_envelope 와 같다.
  * zg: ny*nx, 육지가 아닌 칸은 +inf.  건너뛰는 후보는 모두 결과를 낮출 수 없는 것뿐이다:
  *   (1) 반지름 (z[i]-전체 최솟값)/(sc*dx)+2 칸 밖의 칸, (2) 구획 최솟값 + sc*최소거리 가 현재 값 이상인 구획. */
+static int pb4_ck_threads(void) { const char *e = getenv("PB4_CK_THREADS"); int n = e ? atoi(e) : 1; return n < 1 ? 1 : n; }
 void lower_envelope_grid(const double *zg, int32_t ny, int32_t nx, double dx, double sc, int32_t B, double *low) {
     if (B < 1) B = 1;
     int32_t nby = (ny + B - 1) / B, nbx = (nx + B - 1) / B;
@@ -287,6 +288,8 @@ void lower_envelope_grid(const double *zg, int32_t ny, int32_t nx, double dx, do
         }
         bmin[(int64_t)by * nbx + bx] = m; if (m < gmin) gmin = m;
     }
+    int nth = pb4_ck_threads();
+    #pragma omp parallel for schedule(dynamic, 2) num_threads(nth)
     for (int32_t r = 0; r < ny; r++) for (int32_t cidx = 0; cidx < nx; cidx++) {
         double vi = zg[(int64_t)r * nx + cidx];
         low[(int64_t)r * nx + cidx] = vi;

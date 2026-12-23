@@ -31,7 +31,7 @@ def lib():
     if not so.exists():
         cc = os.environ.get("CC") or "gcc"
         tmp = so.with_suffix(f".{os.getpid()}.tmp")
-        cmd = [cc, "-O2", "-fPIC", "-shared", "-ffp-contract=off", "-fno-fast-math", str(src), "-o", str(tmp), "-lm"]
+        cmd = [cc, "-O2", "-fPIC", "-shared", "-ffp-contract=off", "-fno-fast-math", "-fopenmp", str(src), "-o", str(tmp), "-lm"]
         r = subprocess.run(cmd, capture_output=True, text=True)
         if r.returncode != 0:
             sys.stderr.write("[ckernels] 컴파일 실패, 파이썬 반복문으로 진행: " + r.stderr[-400:] + "\n")
