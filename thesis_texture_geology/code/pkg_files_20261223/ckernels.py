@@ -52,6 +52,8 @@ def lib():
     L.mfd_accumulate.restype = None
     L.sand_route.argtypes = [P, P, P, i32, i32, d, d, P, i64, P, i32, d, P, P, P, i32, P, P, P]
     L.sand_route.restype = None
+    L.sand_route_coupled.argtypes = [P, P, P, i32, i32, d, d, P, i64, P, P, P, P, P, i32, P, P, P, P]
+    L.sand_route_coupled.restype = None
     L.lower_envelope.argtypes = [P, P, P, i64, d, d, i64, P]
     L.lower_envelope.restype = None
     L.lower_envelope_grid.argtypes = [P, i32, i32, d, d, i32, P]

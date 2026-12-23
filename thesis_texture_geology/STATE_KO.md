@@ -64,6 +64,15 @@
 - 시점별(Sc 0.7; 토심 중앙 m, 토심 0 %, 우점 유형): 21 ka 2.00, 0, 유형 6 100 % → 18 ka 1.92, 8.2, 유형 6 90.9 % → 15 ka 1.85, 8.0, 유형 4 88.3 % → 10 ka 1.75, 9.5, 유형 4 90.2 % → 0 ka 1.63, 11.9, 유형 4 87.7 %.
 - 미확인: 많이 낮아진 칸과 토심 0 칸의 위치(하도인지 사면인지).
 
+## 2026-12-24 추가 C 셋째 안: 구현과 용늪 일치 확인 (시험 1 통과)
+- 패치 `code/patch_coupled.py <pb4studio 폴더>`: C 루틴 sand_route_coupled, ckernels 연결, pelletier_geomorph.fluvial_sand_coupled, 단계 안의 분기. 스위치 PB4_FLUVIAL_COUPLED=1 과 PB4_FLUVIAL_KAPPA > 0 (PB4_TEXTURE_LEDGER=1, 컴파일된 반복문 필요). `code/pkg_files_20261223/` 에도 적용함.
+- 루틴 대조 `code/test_sand_route_coupled.py <pb4studio 가 든 폴더>`: 따로 쓴 파이썬 계산과 무작위 8경우에서 최대 상대 차 4.3e-15, 총량 잔차 최대 2.8e-15. 능력을 아주 크게 주면 와지 칸을 뺀 모든 칸에서 phi = 1, 퇴적 0.
+- 용늪 전체 실행(사용자 컴퓨터, 동시 3개, 각 1코어 123~135초), 설정 `.cache/led/out/f_k1e-4/run_config_input.json`, 환경 base_env_c.json:
+  - 원래 패키지 pkg_f κ = 0 (`out/y3_k0_base`) 대 새 패키지 pkg_c3 새 규칙 κ = 1e30 (`out/y3_coupled_k1e30`): 결과 파일 7,188개 전부 같음(다른 것은 실행 설정 사본 하나). 감사값: 퇴적 0, 충적 칸 0, 와지 0, 총량 잔차 2.0e-15.
+  - 새 패키지 스위치 끔 κ = 0.0001 (`out/y3_off_k1e-4`) 대 기존 `out/f_k1e-4_envgrid`: 결과 파일 전부 같음.
+- 사용자 컴퓨터 패키지: `.cache/led/pkg_c3`(용늪, pkg_f 사본 + 패치), `.cache/led/pkg_ec3`(동해안 130108, pkg_ec 사본 + 패치).
+- 사용자 지시(02:23): 약 6시간 동안 승인 없이 진행, 코어 자유 사용.
+
 ## 2026-12-24 추가 C 셋째 안 설계서 작성 (승인 전, 코드 없음)
 - DESIGN_STAGE2C_COUPLED_KO.md. Pelletier 2008 Coupled1D 원본(coupled1d.c 95줄)을 받아 73–84줄의 전환 규칙을 확인함. 받는 법: `git clone --depth 1 https://github.com/csdms-contrib/coupled1d.git`.
 - 다음: 설계서의 시험 1(구현, 용늪 일치 확인)부터 승인받아 진행.

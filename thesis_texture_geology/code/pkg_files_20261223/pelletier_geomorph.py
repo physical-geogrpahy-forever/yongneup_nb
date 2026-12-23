@@ -1176,6 +1176,64 @@ def fluvial_sand_deposition(cfg, z, land, boundary_cfg, dx_m, area_m2, sand_supp
 
 
 
+def fluvial_sand_coupled(cfg, z, land, boundary_cfg, dx_m, sand_supply_m, capacity_m3, tracer_fields=None):
+    """기반암 하도와 충적 하도의 전환 (설계서 DESIGN_STAGE2C_COUPLED_KO.md).
+
+    운반 능력은 Pelletier 2012 ESPL 식 (9)-(10), 전환은 Pelletier 2008 Coupled1D 73-84줄의 규칙.
+    sand_supply_m: Pelletier 2013 식으로 깎으면 이 칸에서 나올 모래(토양 두께 환산, m).
+    돌려주는 값: 퇴적 깊이(m), {이름: 퇴적물의 값}, 감사용 dict, 깎는 비율 phi(0~1).
+    """
+    land = np.asarray(land, dtype=bool)
+    route, _, _, _, open_cells = _routing_surface_to_boundaries(
+        z=z, land=land, boundary_cfg=boundary_cfg, dx_m=dx_m,
+        sink_fill_enabled=bool(getattr(cfg, "sink_fill_enabled", True)),
+    )
+    zr = _as_float_array(route)
+    ok = land & np.isfinite(zr)
+    nrows, ncols = zr.shape
+    open_set = {(int(r), int(c)) for r, c in open_cells}
+    cell = float(dx_m) ** 2
+    p = float(getattr(cfg, "mfd_slope_exponent", 1.10))
+    _L = _ck.lib()
+    if _L is None:
+        raise RuntimeError("PB4_FLUVIAL_COUPLED=1 은 컴파일된 반복문(PB4_CKERNEL)이 있어야 한다")
+    sup = np.ascontiguousarray(np.where(ok, np.maximum(_as_float_array(sand_supply_m), 0.0), 0.0) * cell, dtype=np.float64)
+    cap = np.ascontiguousarray(np.where(ok, np.maximum(_as_float_array(capacity_m3), 0.0), 0.0), dtype=np.float64)
+    names = list(tracer_fields.keys()) if tracer_fields else []
+    _nt = len(names)
+    qts = np.ascontiguousarray(np.stack([sup * np.where(ok, _as_float_array(tracer_fields[k]), 0.0) for k in names]), dtype=np.float64) if _nt else np.zeros(1)
+    qt = np.zeros((_nt,) + zr.shape, dtype=np.float64) if _nt else np.zeros(1)
+    dt_ = np.zeros((_nt,) + zr.shape, dtype=np.float64) if _nt else np.zeros(1)
+    qs = np.zeros(zr.shape, dtype=np.float64)
+    dep = np.zeros(zr.shape, dtype=np.float64)
+    phi = np.ones(zr.shape, dtype=np.float64)
+    valid = np.flatnonzero(ok.ravel())
+    order = valid[np.argsort(zr.ravel()[valid], kind="mergesort")[::-1]]
+    _zr = _ck.f64(zr)
+    _okc = _ck.u8(ok)
+    _om = _ck.open_mask(zr.shape, open_set)
+    _ord = _ck.i64a(order)
+    _out = np.zeros(3, dtype=np.float64)
+    _L.sand_route_coupled(_ck.ptr(_zr), _ck.ptr(_okc), _ck.ptr(_om), nrows, ncols, float(dx_m), p,
+                          _ck.ptr(_ord), _ord.size, _ck.ptr(cap), _ck.ptr(sup),
+                          _ck.ptr(qs), _ck.ptr(dep), _ck.ptr(phi),
+                          _nt, _ck.ptr(qts), _ck.ptr(qt), _ck.ptr(dt_), _ck.ptr(_out))
+    exported = float(_out[0])
+    entr = float(_out[2])
+    depv = float(np.sum(dep)) * cell
+    resid = abs(entr - depv - exported)
+    rel = resid / entr if entr > 0.0 else 0.0
+    a = FLUVIAL_SAND_AUDIT
+    a["calls"] += 1
+    a["max_rel_residual"] = max(a["max_rel_residual"], rel)
+    a["entrained_m3"] += entr
+    a["deposited_m3"] += depv
+    a["exported_m3"] += exported
+    a["pit_cells"] += int(_out[1])
+    a["alluvial_cells"] = a.get("alluvial_cells", 0) + int(np.count_nonzero(ok & (phi < 1.0)))
+    return dep, {k: dt_[i] for i, k in enumerate(names)}, {"entrained_m3": entr, "deposited_m3": depv, "exported_m3": exported, "rel_residual": rel}, phi
+
+
 P0_EEMT_OVERRIDE_MJ = None
 
 
@@ -1308,11 +1366,22 @@ def update_pelletier_strict(
             _wd = np.divide(area_m2, _a, out=np.zeros_like(_a, dtype="float64"), where=_a > 0.0)
             _cap = _kappa * _a ** _pt * np.maximum(slope_flow, 0.0) ** _nt * _wd * float(dt_kyr)
             _cap = np.where(land & np.isfinite(_cap), _cap, 0.0)
-        sand_dep, _dep_t, _c_audit = fluvial_sand_deposition(
-            cfg, z_state, land, boundary_cfg, dx_m, area_m2, _supply, _g_dep,
-            tracer_fields={"age_kyr": ledger.age_kyr * _w, "tpe_kj_m2": ledger.tpe_kj_m2 * _w},
-            capacity_m3=_cap,
-        )
+        if _kappa > 0.0 and os.environ.get("PB4_FLUVIAL_COUPLED", "0").strip() == "1":
+            # 셋째 안: 운반 능력이 모자란 칸은 깎는 양(e_reg, e_bed)을 비율 phi 로 줄인다.
+            sand_dep, _dep_t, _c_audit, _phi = fluvial_sand_coupled(
+                cfg, z_state, land, boundary_cfg, dx_m, _supply, _cap,
+                tracer_fields={"age_kyr": ledger.age_kyr * _w, "tpe_kj_m2": ledger.tpe_kj_m2 * _w},
+            )
+            _phi = np.where(land, _phi, 1.0)
+            e_reg = e_reg * _phi
+            e_bed = e_bed * _phi
+            h_new = h_after_hillslope - e_reg
+        else:
+            sand_dep, _dep_t, _c_audit = fluvial_sand_deposition(
+                cfg, z_state, land, boundary_cfg, dx_m, area_m2, _supply, _g_dep,
+                tracer_fields={"age_kyr": ledger.age_kyr * _w, "tpe_kj_m2": ledger.tpe_kj_m2 * _w},
+                capacity_m3=_cap,
+            )
         _dep_sum0 = float(np.sum(sand_dep))
         sand_dep = np.where(land & ~fixed_baselevel_mask, sand_dep, 0.0)
         if abs(float(np.sum(sand_dep)) - _dep_sum0) > 1e-12 * max(_dep_sum0, 1e-30):

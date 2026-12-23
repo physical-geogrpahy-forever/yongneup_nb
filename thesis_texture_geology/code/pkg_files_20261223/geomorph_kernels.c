@@ -321,3 +321,59 @@ void lower_envelope_grid(const double *zg, int32_t ny, int32_t nx, double dx, do
     }
     free(bmin);
 }
+
+/* ---- 기반암 하도와 충적 하도의 전환 (Pelletier 2008 Coupled1D 의 규칙, 모래에 적용) ----
+ * qs: 들어온 모래(0 으로 시작), sup: 이 칸에서 깎이면 나올 모래, cap: 운반 능력 (모두 m3).
+ * cap >= qin + sup: 모두 깎고 모두 내려보냄(phi = 1).  qin < cap < qin + sup: phi = (cap - qin)/sup, 나가는 양 = cap.
+ * cap <= qin: 깎지 않음(phi = 0), qin - cap 이 쌓임, 나가는 양 = cap.
+ * qts: 이 칸의 공급이 싣고 가는 값(부피 곱), qt: 들어온 흐름의 값(0 으로 시작). */
+void sand_route_coupled(const double *zr, const uint8_t *ok, const uint8_t *is_open,
+                        int nrows, int ncols, double dx, double p,
+                        const int64_t *order, int64_t n_order,
+                        const double *cap, const double *sup,
+                        double *qs, double *dep, double *phi,
+                        int nt, const double *qts, double *qt, double *dep_t, double *out) {
+    init_ndf();
+    int64_t ncell = (int64_t)nrows * ncols;
+    double cell = dx * dx;
+    double exported = 0.0, pits = 0.0, entr = 0.0;
+    double w[8]; int64_t rj[8];
+    for (int64_t q = 0; q < n_order; q++) {
+        int64_t i = order[q];
+        int r = (int)(i / ncols), c = (int)(i % ncols);
+        double q_in = qs[i], s_here = sup[i];
+        if (q_in + s_here <= 0.0) continue;
+        if (is_open[i]) { exported += q_in + s_here; entr += s_here; continue; }
+        double cp = cap[i] > 0.0 ? cap[i] : 0.0;
+        double z0 = zr[i];
+        int n = 0;
+        for (int dd = 0; dd < 8; dd++) {
+            int rr = r + NDR[dd], cc = c + NDC[dd];
+            if (rr < 0 || rr >= nrows || cc < 0 || cc >= ncols) continue;
+            int64_t j = (int64_t)rr * ncols + cc;
+            if (!ok[j]) continue;
+            double s = (z0 - zr[j]) / (dx * NDF[dd]);
+            if (s > 0.0) { rj[n] = j; w[n] = pow(s, p); n++; }
+        }
+        double tw = n > 0 ? np_sum_small(w, n) : 0.0;
+        if (!(isfinite(tw) && tw > 0.0)) { cp = 0.0; pits += 1.0; }
+        double f, q_out, d_vol;
+        if (cp >= q_in + s_here) { f = 1.0; q_out = q_in + s_here; d_vol = 0.0; }
+        else if (cp > q_in) { f = (cp - q_in) / s_here; q_out = cp; d_vol = 0.0; }
+        else { f = 0.0; q_out = cp; d_vol = q_in - cp; }
+        phi[i] = f;
+        dep[i] = d_vol / cell;
+        entr += f * s_here;
+        double keep = d_vol > 0.0 ? q_out / q_in : 1.0;
+        if (d_vol > 0.0) for (int k = 0; k < nt; k++) dep_t[k * ncell + i] = qt[k * ncell + i] / q_in;
+        if (q_out > 0.0) {
+            for (int m = 0; m < n; m++) {
+                double share = w[m] / tw;
+                qs[rj[m]] += q_out * share;
+                for (int k = 0; k < nt; k++)
+                    qt[k * ncell + rj[m]] += (qt[k * ncell + i] * keep + f * qts[k * ncell + i]) * share;
+            }
+        }
+    }
+    out[0] = exported; out[1] = pits; out[2] = entr;
+}
