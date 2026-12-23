@@ -901,7 +901,7 @@ def compute_eemt_and_agb(
     lai = np.asarray(veg.get("lai_node", np.full(shape, np.nan)), dtype="float64")
     pft_round = np.rint(np.where(np.isfinite(optpft), optpft, -999.0)).astype("int16")
     active = land & (~bare_bedrock) & (pft_round != 0)
-    valid_pft = active & (pft_round >= 1) & (pft_round <= 13)
+    valid_pft = active & (pft_round >= 1) & (pft_round <= 14)
     invalid_pft = active & (~valid_pft)
     if np.any(invalid_pft):
         vals, counts = np.unique(pft_round[invalid_pft], return_counts=True)
@@ -937,6 +937,24 @@ def compute_eemt_and_agb(
         _leaf = leaf_dry_coef * L[_m] * (leaf_months[_p] ** 0.43)
         _sapwood = L[_m] * sapwood_present[_p]
         agb[_m] = _leaf + _sapwood
+    _m14 = active & (pft_round == 14)
+    if np.any(_m14):
+        _wd = np.rint(np.asarray(veg["wdom_node"], dtype="float64")).astype("int16")
+        _gp = np.rint(np.asarray(veg["grasspft_node"], dtype="float64")).astype("int16")
+        _wl = np.zeros(shape); _gl = np.zeros(shape)
+        _wm = np.zeros(shape); _gm = np.zeros(shape); _ws = np.zeros(shape); _gs = np.zeros(shape)
+        for _p in range(1, 14):
+            _pl = np.asarray(veg["pft%02d_raw_lai_node" % _p], dtype="float64")
+            _a = _m14 & (_wd == _p)
+            _wl[_a] = _pl[_a]; _wm[_a] = leaf_months[_p]; _ws[_a] = sapwood_present[_p]
+            _b = _m14 & (_gp == _p)
+            _gl[_b] = _pl[_b]; _gm[_b] = leaf_months[_p]; _gs[_b] = sapwood_present[_p]
+        _mix = (_wl + 2.0 * _gl) / 3.0
+        if np.any(np.abs(_mix[_m14] - L[_m14]) > 0.02):
+            raise RuntimeError("PFT14 LAI mix check failed: max |(woody+2*grass)/3 - optLAI| = %g" % float(np.max(np.abs(_mix[_m14] - L[_m14]))))
+        _tree = leaf_dry_coef * _wl * (_wm ** 0.43) + _wl * _ws
+        _grass = leaf_dry_coef * _gl * (_gm ** 0.43) + _gl * _gs
+        agb[_m14] = ((_tree + 2.0 * _grass) / 3.0)[_m14]
     agb = np.where(bare_bedrock, 0.0, agb)
     agb = np.where(land & np.isfinite(agb), agb, np.nan)
     return eemt.astype("float32"), agb.astype("float32")
