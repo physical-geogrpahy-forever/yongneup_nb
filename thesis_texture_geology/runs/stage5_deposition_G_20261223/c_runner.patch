@@ -1,0 +1,24 @@
+--- /tmp/led/pkg_rtc/PB4Studio_v6.6.3_CHELSA21K/pb4studio/runner.py	2026-12-23 15:21:03.156891207 +0900
++++ /tmp/led/pkg_c/PB4Studio_v6.6.3_CHELSA21K/pb4studio/runner.py	2026-12-23 16:02:58.126163185 +0900
+@@ -202,8 +202,9 @@
+                     fbed = np.asarray(diag.get("fluvial_bedrock_erosion_m", 0.0), dtype="float64")
+                     hill = np.asarray(diag.get("hillslope_dz_m", 0.0), dtype="float64")
+                     thr = np.asarray(diag.get("threshold_post_surface_lowering_m", 0.0), dtype="float64")
++                    fdep = np.asarray(diag.get("fluvial_sand_deposit_m", 0.0), dtype="float64")
+                     max_fluvial_change = (
+-                        float(np.nanmax((freg + fbed)[active])) if np.any(active) else 0.0
++                        float(np.nanmax(np.maximum(freg + fbed, fdep)[active])) if np.any(active) else 0.0
+                     )
+                     max_hillslope_change = (
+                         float(np.nanmax(np.abs(hill[active]))) if np.any(active) else 0.0
+@@ -801,6 +802,10 @@
+                 _ledger = _tl.init_ledger(h, _prod, _eemt_r, _rs, igrid.land)
+                 _ledger_log = []
+             _ledger_log.append((float(ka), _ledger.age_kyr.copy(), _ledger.tpe_kj_m2.copy(), _ledger.sand_ratio.copy(), _eemt_r.copy()))
++            if float(os.environ.get("PB4_FLUVIAL_G", "0") or 0.0) > 0.0:
++                import json as _json
++                from . import pelletier_geomorph as _pgc
++                (res_dir / "fluvial_sand_audit.json").write_text(_json.dumps(_pgc.FLUVIAL_SAND_AUDIT))
+             np.savez_compressed(
+                 res_dir / "texture_ledger_cube.npz",
+                 times_ka=np.array([r[0] for r in _ledger_log]),

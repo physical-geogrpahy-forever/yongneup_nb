@@ -1,0 +1,136 @@
+--- /tmp/led/pkg_rtc/PB4Studio_v6.6.3_CHELSA21K/pb4studio/pelletier_geomorph.py	2026-12-23 15:21:03.154538024 +0900
++++ /tmp/led/pkg_c/PB4Studio_v6.6.3_CHELSA21K/pb4studio/pelletier_geomorph.py	2026-12-23 16:03:09.727935068 +0900
+@@ -997,6 +997,93 @@
+     return e_reg, e_bed, area_m2, slope, routing_z, sink_fill_depth, area_halfmax_m2, grid_ratio_f, valley
+ 
+ 
++FLUVIAL_SAND_AUDIT = {"calls": 0, "max_rel_residual": 0.0, "entrained_m3": 0.0, "deposited_m3": 0.0, "exported_m3": 0.0, "pit_cells": 0}
++
++
++def fluvial_sand_deposition(cfg, z, land, boundary_cfg, dx_m, area_m2, sand_supply_m, g_dep, tracer_fields=None):
++    """모래 흐름의 하류 추적과 퇴적 (설계서 DESIGN_STAGE2_DEPOSITION_KO.md).
++
++    퇴적률 D = G Qs / A (Yuan et al. 2019 식 9, 11). 칸별 해는 Shobe et al. (2017)
++    식 (31)에서 V/r = G 로 둔 꼴: Qs_out = (Qs_in + Es) / (1 + G dx^2 / A).
++    물길 표면, 처리 순서, 하류 배분 가중치는 유역면적 계산
++    (_mfd_flow_accumulation_area_on_routing_surface)과 같다.
++    sand_supply_m: 칸에서 이번 간격에 흐름에 들어온 모래(토양 두께 환산, m).
++    tracer_fields: {이름: 칸별 값}. 흐름에 실려 가는 값(공급 칸의 값)을 부피 가중으로 옮긴다.
++    돌려주는 값: 퇴적 깊이(m), {이름: 퇴적물의 값}, 감사용 dict.
++    """
++    land = np.asarray(land, dtype=bool)
++    route, _, _, _, open_cells = _routing_surface_to_boundaries(
++        z=z, land=land, boundary_cfg=boundary_cfg, dx_m=dx_m,
++        sink_fill_enabled=bool(getattr(cfg, "sink_fill_enabled", True)),
++    )
++    zr = _as_float_array(route)
++    ok = land & np.isfinite(zr)
++    nrows, ncols = zr.shape
++    open_set = {(int(r), int(c)) for r, c in open_cells}
++    cell = float(dx_m) ** 2
++    p = float(getattr(cfg, "mfd_slope_exponent", 1.10))
++    g_dep = float(g_dep)
++    supply = np.where(ok, np.maximum(_as_float_array(sand_supply_m), 0.0), 0.0) * cell  # m3
++    qs = supply.copy()
++    names = list(tracer_fields.keys()) if tracer_fields else []
++    qt = {k: supply * np.where(ok, _as_float_array(tracer_fields[k]), 0.0) for k in names}
++    dep = np.zeros_like(zr, dtype="float64")
++    dep_t = {k: np.zeros_like(zr, dtype="float64") for k in names}
++    exported = 0.0
++    pits = 0
++    valid = np.flatnonzero(ok.ravel())
++    order = valid[np.argsort(zr.ravel()[valid], kind="mergesort")[::-1]]
++    for idx in order:
++        r, c = int(idx // ncols), int(idx % ncols)
++        q_in = float(qs[r, c])
++        if q_in <= 0.0:
++            continue
++        if (r, c) in open_set:
++            exported += q_in
++            continue
++        a_here = max(float(area_m2[r, c]), cell)
++        q_out = q_in / (1.0 + g_dep * cell / a_here)
++        z0 = float(zr[r, c])
++        receivers = []
++        weights = []
++        for dr, dc, dist_fac in _NEIGHBOURS:
++            rr, cc = r + dr, c + dc
++            if rr < 0 or rr >= nrows or cc < 0 or cc >= ncols or not ok[rr, cc]:
++                continue
++            s = (z0 - float(zr[rr, cc])) / (float(dx_m) * float(dist_fac))
++            if s > 0.0:
++                receivers.append((rr, cc))
++                weights.append(s ** p)
++        total_w = float(np.sum(weights)) if weights else 0.0
++        if not (np.isfinite(total_w) and total_w > 0.0):
++            q_out = 0.0  # 내려보낼 칸이 없으면 모두 그 칸에 쌓인다
++            pits += 1
++        d = q_in - q_out
++        dep[r, c] = d / cell
++        frac_out = q_out / q_in
++        for k in names:
++            dep_t[k][r, c] = qt[k][r, c] / q_in  # 지나가는 흐름의 부피 가중 평균값
++        if q_out > 0.0:
++            for (rr, cc), w in zip(receivers, weights):
++                share = float(w) / total_w
++                qs[rr, cc] += q_out * share
++                for k in names:
++                    qt[k][rr, cc] += qt[k][r, c] * frac_out * share
++    entr = float(np.sum(supply))
++    depv = float(np.sum(dep)) * cell
++    resid = abs(entr - depv - exported)
++    rel = resid / entr if entr > 0.0 else 0.0
++    a = FLUVIAL_SAND_AUDIT
++    a["calls"] += 1
++    a["max_rel_residual"] = max(a["max_rel_residual"], rel)
++    a["entrained_m3"] += entr
++    a["deposited_m3"] += depv
++    a["exported_m3"] += exported
++    a["pit_cells"] += pits
++    return dep, dep_t, {"entrained_m3": entr, "deposited_m3": depv, "exported_m3": exported, "rel_residual": rel}
++
++
++
+ P0_EEMT_OVERRIDE_MJ = None
+ 
+ 
+@@ -1104,6 +1191,31 @@
+     )
+ 
+     h_new = h_after_hillslope - e_reg
++    # 하천 퇴적 (추가 C). PB4_FLUVIAL_G 가 0 이거나 없으면 아무것도 하지 않는다.
++    sand_dep = np.zeros_like(h_new, dtype="float64")
++    _g_dep = float(os.environ.get("PB4_FLUVIAL_G", "0") or 0.0)
++    if _g_dep > 0.0:
++        if ledger is None:
++            raise ValueError("PB4_FLUVIAL_G > 0 은 토성 기록(PB4_TEXTURE_LEDGER=1)이 켜져 있어야 한다")
++        from . import texture_ledger as _tl
++        _cl, _si, _sa = _tl.texture_percent(ledger.tpe_kj_m2, ledger.sand_ratio)
++        _fs_soil = np.clip(_sa / 100.0, 0.0, 1.0)
++        _fs_rock = np.clip(ledger.rock_sand_ratio, 0.0, 1.0)
++        _from_soil = e_reg * _fs_soil
++        _from_rock = e_bed * float(cfg.bedrock_regolith_density_ratio) * _fs_rock
++        _supply = np.where(land, _from_soil + _from_rock, 0.0)
++        # 흐름에 실리는 값: 흙에서 온 모래는 그 칸의 나이와 누적 에너지, 기반암에서 온 모래는 0.
++        _w = np.divide(_from_soil, _supply, out=np.zeros_like(_supply), where=_supply > 0.0)
++        sand_dep, _dep_t, _c_audit = fluvial_sand_deposition(
++            cfg, z_state, land, boundary_cfg, dx_m, area_m2, _supply, _g_dep,
++            tracer_fields={"age_kyr": ledger.age_kyr * _w, "tpe_kj_m2": ledger.tpe_kj_m2 * _w},
++        )
++        _dep_sum0 = float(np.sum(sand_dep))
++        sand_dep = np.where(land & ~fixed_baselevel_mask, sand_dep, 0.0)
++        if abs(float(np.sum(sand_dep)) - _dep_sum0) > 1e-12 * max(_dep_sum0, 1e-30):
++            raise FloatingPointError("고정 침식기준면 칸에 퇴적이 계산됨: 열린 경계 칸과 고정 칸이 다르다")
++        _tl.mix_deposit(ledger, np.maximum(h_new, 0.0), sand_dep, _dep_t["age_kyr"], _dep_t["tpe_kj_m2"], land)
++        h_new = h_new + sand_dep
+     min_final = float(np.nanmin(h_new[land])) if np.any(land) else 0.0
+     if min_final < -1e-8:
+         raise FloatingPointError(f"Negative final soil depth: {min_final:.6g} m")
+@@ -1190,6 +1302,7 @@
+         "threshold_post_export_mass_equivalent_m": threshold_post["threshold_export_mass_equivalent_m"],
+         "fluvial_regolith_erosion_m": e_reg,
+         "fluvial_bedrock_erosion_m": e_bed,
++        "fluvial_sand_deposit_m": sand_dep,
+         "contributing_area_m2": area_m2,
+         "contributing_area_halfres_max_m2": np.where(land, area_halfmax_m2, 0.0),
+         "grid_resolution_ratio_f": np.where(land, grid_ratio_f, np.nan),

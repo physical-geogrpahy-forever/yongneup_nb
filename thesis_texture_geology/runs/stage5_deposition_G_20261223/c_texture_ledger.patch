@@ -1,0 +1,22 @@
+--- /tmp/led/pkg_rtc/PB4Studio_v6.6.3_CHELSA21K/pb4studio/texture_ledger.py	2026-12-23 15:21:02.550034328 +0900
++++ /tmp/led/pkg_c/PB4Studio_v6.6.3_CHELSA21K/pb4studio/texture_ledger.py	2026-12-23 16:02:47.234151425 +0900
+@@ -93,6 +93,19 @@
+     return h_after
+ 
+ 
++
++def mix_deposit(led: TextureLedger, h_m, deposit_m, dep_age_kyr, dep_tpe_kj_m2, land) -> None:
++    """하천이 내려놓은 모래(모래 비 1, 나이와 누적 에너지는 흐름의 값)를 깊이 가중으로 섞는다."""
++    h = np.maximum(np.asarray(h_m, dtype="float64"), 0.0)
++    d = np.maximum(np.asarray(deposit_m, dtype="float64"), 0.0)
++    tot = h + d
++    ok = np.asarray(land, dtype=bool) & (d > 0.0) & (tot > 0.0)
++    w_old = np.where(ok, h / np.where(ok, tot, 1.0), 1.0)
++    led.age_kyr = np.where(ok, led.age_kyr * w_old + np.asarray(dep_age_kyr) * (1.0 - w_old), led.age_kyr)
++    led.tpe_kj_m2 = np.where(ok, led.tpe_kj_m2 * w_old + np.asarray(dep_tpe_kj_m2) * (1.0 - w_old), led.tpe_kj_m2)
++    led.sand_ratio = np.where(ok, led.sand_ratio * w_old + 1.0 * (1.0 - w_old), led.sand_ratio)
++
++
+ def age_step(led: TextureLedger, h_new_m, dt_kyr, eemt_r_kj_m2_yr, land) -> None:
+     """단계 끝: 흙이 있는 셀은 나이와 누적 에너지를 더한다. 흙이 없는 셀은 0으로 둔다."""
+     has = np.asarray(land, dtype=bool) & (np.asarray(h_new_m) > 0.0)
