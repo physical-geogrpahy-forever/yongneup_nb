@@ -38,6 +38,11 @@ for case in range(8):
     bal = abs(out[2] - dep.sum()*dx*dx - out[0])/out[2]
     worst = max(worst, e, bal)
     print("case %d: cap 배율 %g | phi<1 칸 %d, 퇴적 칸 %d | 파이썬 계산과의 최대 상대 차 %.2e | 총량 잔차 %.2e" % (case, [1.0,30.0,300.0,1e30][case%4], int((phi<1).sum()), int((dep>0).sum()), e, bal))
-    if case % 4 == 3: assert (phi == 1).all() and (dep == 0).all()
+    if case % 4 == 3:  # 능력이 아주 크면 내려보낼 칸이 없는 칸(와지)만 예외
+        zp = np.pad(np.where(ok, zr, np.inf), 1, constant_values=np.inf)
+        low = np.min([zp[1+a:1+a+ny, 1+b:1+b+nx] for a, b, _ in NB], axis=0)
+        pit = ok & (low >= zr) & (om == 0)
+        assert ((phi < 1) <= pit).all() and ((dep > 0) <= pit).all()
+        print("   와지 %d칸, 그 밖의 칸은 모두 phi = 1, 퇴적 0" % int(pit.sum()))
 assert worst < 1e-10, worst
 print("통과, 최대 차", worst)
