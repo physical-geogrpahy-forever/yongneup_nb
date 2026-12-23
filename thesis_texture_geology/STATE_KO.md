@@ -31,6 +31,13 @@
   - 지형 계산: 첫 0.1 kyr 안에서 세부 단계 112회를 돌고도 미완. 세부 단계당 약 9.3초, 그중 임계경사 조정(threshold_slope_adjustment) 8.8초(호출당 4.4초, 단계당 2회, 누적 984초). 그 밖: 하천 침식 0.35초, 와지 채움 0.14초, 기여면적 0.14초, 모래 퇴적 0.06초.
 - 원인으로 확인된 것: 임계경사 조정이 전체의 95 %. 세부 단계 수가 왜 많은지(가파른 사면, 큰 기여면적의 하천 침식 중 어느 쪽인지)는 세부 단계 길이를 기록하지 않아 미확인.
 
+## 2026-12-24 지상부 생체량이 BIOME4 유형 14 를 받도록 고침, 전체 실행 다시 시작
+- 패치: `code/patch_agb_pft14.py <climate.py 경로>` (적용본 `code/pkg_files_20261223/climate.py`; 사용자 컴퓨터의 pkg_ec, pkg_f 에 적용).
+- 근거: BIOME4 원본 biome4_original_4_2b2.f. 유형 14 는 목본 우점 유형이 2, 3, 4, 5 일 때 목본 엽면적지수가 낮거나 불 일수가 많으면 붙는 혼합 우점 표시(566~643행). 그때 출력은 lai = (woodylai + 2*grasslai)/3, npp = (woodnpp + 2*grassnpp)/3 (782~783행), woodylai = optlai(wdom), grasslai = optlai(grasspft) (526~528행). 생물군계는 목본 유형에 따라 12/13, 15, 16, 17 (1224~1240행).
+- 처리: 생체량 = (목본 우점 유형의 생체량(그 LAI) + 2 × 초본 유형의 생체량(그 LAI)) / 3. 유형별 식과 값은 기존 그대로. 섞은 LAI 가 BIOME4 의 optLAI 와 0.02 넘게 다르면 멈춤.
+- 대조(`.cache/led/chk_pft14.py`): 만든 예(유형 4, 14, 8 세 칸)에서 손계산과 일치, LAI 불일치 때 멈춤 확인. 9.7 → 9.2 ka 짧은 실행에서는 유형 14 가 나오지 않아 실제 칸으로는 미확인.
+- 다시 시작: 00:11, `out/ec_full2_sc07`, `out/ec_full2_sc09`, 진행 기록 `out/ec_full2_progress.log`, 4시간 한도.
+
 ## 2026-12-23 동해안 유역(32.1 km2) 원래 모델 전체 실행: 9.5 ka 부근에서 오류로 중단
 - 실행: `out/ec_full_sc07`, `out/ec_full_sc09` (환경변수 `base_env_ec.json`, 두 실행 동시, 각 BIOME4 4스레드 + 지형 1코어). 23:00 시작, 56분 뒤 둘 다 같은 오류로 끝남. 30분 시점 진행: 둘 다 16.0 ka.
 - 오류: climate.py 의 지상부 생체량 계산이 `RuntimeError: REICH-LAI-SAPWOOD AGB candidate encountered invalid BIOME4 PFT(s): {14: 1}` (한 칸). 이 계산은 우점 식생 유형 1~13 만 받음.
