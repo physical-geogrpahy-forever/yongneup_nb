@@ -211,8 +211,8 @@ CV: https://geo.arizona.edu/sites/default/files/pelletier_cv_25.pdf
 
 ### Pelletier 2012, ESPL 37, 37–51 (업로드 PDF로 확인, https://doi.org/10.1002/esp.2187)
 - 초록: "Field measurements indicate that fluvial and slope‐wash modification of soil‐mantled landscapes is best represented by a combination of transport‐limited and detachment‐limited conditions with the relative importance of each approximately equal to the ratio of sand and rock fragments to silt and clay in the eroding soil."
-- 43–44쪽 식 (5), (8): 분리 제한 모형 ∂z/∂t = (ρr/ρs)U + D∇²z − (δ/w)K(a^pd S^nd − θcd), a = A/w. Pelletier 2013 하천 침식식과 같은 꼴(단위 기여면적 A/w).
-- 44쪽 식 (9), (10): 운반 제한 모형 ∂z/∂t = (ρr/ρs)U + D∇²z − (δ/w)∇·qs, qs = −κ(a^pt S^nt − θct)ŝ. "both erosion and deposition are allowed in the TL model. Whether erosion or deposition occurs depends on the sign of the divergence".
+- 43–44쪽 식 (5), (8): 분리 제한 모형 ∂z/∂t = (ρr/ρs)U + (δ/w)D∇²z − K(a^pd S^nd − θcd), a = A/w. 하천 침식 항은 Pelletier 2013 식 (16)과 같은 꼴. δ/w 는 사면 물질이동 항에 곱함(2026-12-24 본문 추출로 바로잡음: 앞선 기록은 δ/w 를 침식 항에 붙여 적었음). 44쪽: 곡저의 곡률은 칸 크기에서 "underestimated by a factor of δ/w, assuming that the gradients of the side slopes are adequately resolved. Applying the δ/w scaling factor to Equation (7) and combining it with Equation (5) yields" 식 (8).
+- 44쪽 식 (9), (10): 운반 제한 모형 ∂z/∂t = (ρr/ρs)U + (δ/w)D∇²z − ∇·qs, qs = −κ(a^pt S^nt − θct)ŝ. "both erosion and deposition are allowed in the TL model. Whether erosion or deposition occurs depends on the sign of the divergence".
 - 44쪽: 정상 상태 조건에서 "pt = 1.7 to 2.2 if nt = 1". 그림 5(A) 예시값 pt = 5/3, nt = 1, κ = 0.0001 m^(2/3)/kyr, θc 평균 1 m.
 - 결론부(그림 8): R = (모래 + 암편)/(미사 + 점토). R < 0.5 분리 제한 우세, R > 2 운반 제한 우세, 0.5~2는 둘이 비슷.
 - 이 논문은 두 모형을 따로 돌려 비교함. 둘을 합친 식은 주지 않음. 41쪽: SIBERIA, CAESAR, EROS(Davy and Lague 2009)가 "incorporate both TL and DL conditions using a grain‐size‐dependent framework"라고 언급.
@@ -289,3 +289,8 @@ CV: https://geo.arizona.edu/sites/default/files/pelletier_cv_25.pdf
 - 스캔 PDF 라 본문 추출 안 됨. 학술지 누리집 초록 요약(원문 미대조): 내린천, 연곡천, 골지천, 오십천의 하각률 단구 2면~1면 사이 0.13~0.22 m/ka, 1면~현재 0.17~0.27 m/ka.
 ### 모형과의 비교 (동해안 32.1 km2, 원래 모델, 21 → 0 ka)
 - 하도 칸 고도 변화 중앙 −8.8 m(상류 10~100 ha), −12.9 m(1 km2 이상), 사면 +1.1 m. 사면에 대한 하도의 하강은 약 10~14 m, 0.5~0.7 m/kyr. 관측 0.10~0.40 m/ka 의 위쪽 끝보다 1.2~1.7배.
+
+## 23. 곡저 칸에서 사면 물질이동 항의 δ/w (2026-12-24, 확인할 것)
+- Pelletier 2012 식 (8), (9)는 곡저 칸에서 사면 물질이동 항에 δ/w(칸 폭/흐름 폭)를 곱함(19절). Pelletier et al. 2013 은 프로젝트 원문 기록(CITATION_FULLTEXT_FULL_KO.md 508행 이하, [39]–[41])에 이 인자가 보이지 않음. 2013 PDF 749–753쪽에서 직접 확인할 것(이 채팅에서 출판사 누리집은 열리지 않음).
+- 30 m 칸에서 δ/w: 상류 10 ha 에서 19, 1 km2 에서 6, 32 km2 에서 1.1.
+- 어림(계산 확인 아님): 상류 10 ha 하도 칸에서 양쪽 사면의 물질이동 공급은 칸 평균 0.08 m/kyr 수준, δ/w 를 곱해도 1.5 m/kyr. 같은 칸의 하천 침식 잠재량 K·a·S 는 약 9 m/kyr. 이 인자만으로는 산지 하도에 흙이 남지 않을 것으로 보임.
