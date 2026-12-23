@@ -9,7 +9,9 @@
 - 단위: 기온 = 값 × 0.1 K, 강수 = 값 그대로(용늪 표의 pr_raw 와 같은 단위).
 - 검증: 칸 (행 61, 열 54; 중심 128.1207E, 38.2124N)의 값이 pb4_chelsa21k/data/YONGNEUP_CHELSA_TRACE21k_ENVICLOUD_RAW_WIDE.csv 와 7,596개 값 전부 일치(차 0).
 - 걸린 시간: 7,465장 1,668초(평균 4.5장/초). 동시 24개로 시작, 404 를 오류로 잡아 12개로 내려감(12개에서 3.5~5.0장/초).
-- 지질도 GLiM 원본: https://www.dropbox.com/s/9vuowtebp9f1iud/LiMW_GIS%202015.gdb.zip?dl=1 . www.dropbox.com 은 열었으나 실제 파일은 *.dl.dropboxusercontent.com 으로 넘어가며 이 주소는 요청마다 이름이 바뀜(아직 안 열림, 미수집).
+- 지질도 GLiM(Hartmann and Moosdorf 2012, v1.1) 수집 완료: https://www.dropbox.com/s/9vuowtebp9f1iud/LiMW_GIS%202015.gdb.zip?dl=1 (1,139 MB, 70초). www.dropbox.com 과, 그때 넘겨주는 *.dl.dropboxusercontent.com 주소(요청마다 이름이 바뀜; 넘어간 주소를 파일에 적어 두고 그 이름을 allow_hosts 로 연 뒤 받음)를 열어야 함. 읽기: geopandas + pyogrio, 층 GLiM_export, 좌표계 World_Eckert_IV, 항목 Litho, xx.
+- 결과물(사용자 컴퓨터): `$CS_WORKDIR/.cache/glim/LiMW_GIS 2015.gdb`, `glim_studybox.gpkg`(연구 범위 21개 다각형), `glim_by_basin.gpkg`(세 유역으로 자른 16조각).
+- 연구 유역의 암석 구분(면적 %): 산성 심성암(pa) 75.1, 변성암(mt) 21.3, 염기성 심성암(pb) 3.6. 유역별: 소양강 pa 65.7 / mt 26.2 / pb 8.0, 양양남대천 pa 71.8 / mt 27.2 / pb 1.0, 인북천 pa 100. 하위 구분(Litho 뒤 네 자리)은 전부 비어 있음. 조각 면적 중앙값 21 km2, 최대 1,274 km2.
 
 ## 2026-12-23 지형 계산 반복문을 컴파일된 코드로 옮김
 - 파일: code/pkg_files_20261223/geomorph_kernels.c, ckernels.py, pelletier_geomorph.py. 첫 호출 때 gcc로 한 번 컴파일(-O2 -ffp-contract=off -fno-fast-math). PB4_CKERNEL=0 이면 원래 파이썬 반복문. 컴파일 결과물 위치는 PB4_CKERNEL_DIR.
