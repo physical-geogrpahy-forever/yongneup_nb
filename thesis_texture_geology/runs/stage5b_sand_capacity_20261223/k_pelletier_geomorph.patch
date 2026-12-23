@@ -1,0 +1,70 @@
+--- /tmp/led/pkg_c/PB4Studio_v6.6.3_CHELSA21K/pb4studio/pelletier_geomorph.py	2026-12-23 16:03:09.727935068 +0900
++++ /tmp/led/pkg_k/PB4Studio_v6.6.3_CHELSA21K/pb4studio/pelletier_geomorph.py	2026-12-23 17:00:02.628233464 +0900
+@@ -106,6 +106,7 @@
+     return np.asarray(a, dtype="float64").copy()
+ 
+ 
++_LAST_FLUVIAL = {}
+ _NEIGHBOURS = [
+     (-1, -1, np.sqrt(2.0)), (-1, 0, 1.0), (-1, 1, np.sqrt(2.0)),
+     (0, -1, 1.0),                          (0, 1, 1.0),
+@@ -978,6 +979,7 @@
+         out=np.zeros_like(eemt, dtype="float64"),
+         where=land & np.isfinite(eemt) & (eemt > 0.0),
+     )
++    _LAST_FLUVIAL["a_over_w"] = a_over_w
+     e_potential = k_reg * a_over_w * slope * float(dt_kyr)
+     e_potential = np.where(land & np.isfinite(e_potential), np.maximum(e_potential, 0.0), 0.0)
+ 
+@@ -1000,7 +1002,7 @@
+ FLUVIAL_SAND_AUDIT = {"calls": 0, "max_rel_residual": 0.0, "entrained_m3": 0.0, "deposited_m3": 0.0, "exported_m3": 0.0, "pit_cells": 0}
+ 
+ 
+-def fluvial_sand_deposition(cfg, z, land, boundary_cfg, dx_m, area_m2, sand_supply_m, g_dep, tracer_fields=None):
++def fluvial_sand_deposition(cfg, z, land, boundary_cfg, dx_m, area_m2, sand_supply_m, g_dep, tracer_fields=None, capacity_m3=None):
+     """모래 흐름의 하류 추적과 퇴적 (설계서 DESIGN_STAGE2_DEPOSITION_KO.md).
+ 
+     퇴적률 D = G Qs / A (Yuan et al. 2019 식 9, 11). 칸별 해는 Shobe et al. (2017)
+@@ -1042,7 +1044,11 @@
+             exported += q_in
+             continue
+         a_here = max(float(area_m2[r, c]), cell)
+-        q_out = q_in / (1.0 + g_dep * cell / a_here)
++        if capacity_m3 is not None:
++            # 운반 제한 (Pelletier 2012 ESPL 식 9, 10): 나가는 양은 운반 능력을 넘지 못한다.
++            q_out = min(q_in, max(float(capacity_m3[r, c]), 0.0))
++        else:
++            q_out = q_in / (1.0 + g_dep * cell / a_here)
+         z0 = float(zr[r, c])
+         receivers = []
+         weights = []
+@@ -1194,7 +1200,8 @@
+     # 하천 퇴적 (추가 C). PB4_FLUVIAL_G 가 0 이거나 없으면 아무것도 하지 않는다.
+     sand_dep = np.zeros_like(h_new, dtype="float64")
+     _g_dep = float(os.environ.get("PB4_FLUVIAL_G", "0") or 0.0)
+-    if _g_dep > 0.0:
++    _kappa = float(os.environ.get("PB4_FLUVIAL_KAPPA", "0") or 0.0)
++    if _g_dep > 0.0 or _kappa > 0.0:
+         if ledger is None:
+             raise ValueError("PB4_FLUVIAL_G > 0 은 토성 기록(PB4_TEXTURE_LEDGER=1)이 켜져 있어야 한다")
+         from . import texture_ledger as _tl
+@@ -1206,9 +1213,19 @@
+         _supply = np.where(land, _from_soil + _from_rock, 0.0)
+         # 흐름에 실리는 값: 흙에서 온 모래는 그 칸의 나이와 누적 에너지, 기반암에서 온 모래는 0.
+         _w = np.divide(_from_soil, _supply, out=np.zeros_like(_supply), where=_supply > 0.0)
++        _cap = None
++        if _kappa > 0.0:
++            # qs = kappa a^pt S^nt (단위 폭당), a = A/w. 칸의 운반 능력(부피) = qs w dt, w = A/(A/w).
++            _pt = float(os.environ.get("PB4_FLUVIAL_PT", str(5.0 / 3.0)))
++            _nt = float(os.environ.get("PB4_FLUVIAL_NT", "1"))
++            _a = np.where(land, np.maximum(_LAST_FLUVIAL["a_over_w"], 0.0), 0.0)
++            _wd = np.divide(area_m2, _a, out=np.zeros_like(_a, dtype="float64"), where=_a > 0.0)
++            _cap = _kappa * _a ** _pt * np.maximum(slope_flow, 0.0) ** _nt * _wd * float(dt_kyr)
++            _cap = np.where(land & np.isfinite(_cap), _cap, 0.0)
+         sand_dep, _dep_t, _c_audit = fluvial_sand_deposition(
+             cfg, z_state, land, boundary_cfg, dx_m, area_m2, _supply, _g_dep,
+             tracer_fields={"age_kyr": ledger.age_kyr * _w, "tpe_kj_m2": ledger.tpe_kj_m2 * _w},
++            capacity_m3=_cap,
+         )
+         _dep_sum0 = float(np.sum(sand_dep))
+         sand_dep = np.where(land & ~fixed_baselevel_mask, sand_dep, 0.0)

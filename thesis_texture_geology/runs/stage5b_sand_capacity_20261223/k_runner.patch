@@ -1,0 +1,11 @@
+--- /tmp/led/pkg_c/PB4Studio_v6.6.3_CHELSA21K/pb4studio/runner.py	2026-12-23 16:02:58.126163185 +0900
++++ /tmp/led/pkg_k/PB4Studio_v6.6.3_CHELSA21K/pb4studio/runner.py	2026-12-23 17:00:02.628506645 +0900
+@@ -802,7 +802,7 @@
+                 _ledger = _tl.init_ledger(h, _prod, _eemt_r, _rs, igrid.land)
+                 _ledger_log = []
+             _ledger_log.append((float(ka), _ledger.age_kyr.copy(), _ledger.tpe_kj_m2.copy(), _ledger.sand_ratio.copy(), _eemt_r.copy()))
+-            if float(os.environ.get("PB4_FLUVIAL_G", "0") or 0.0) > 0.0:
++            if float(os.environ.get("PB4_FLUVIAL_G", "0") or 0.0) > 0.0 or float(os.environ.get("PB4_FLUVIAL_KAPPA", "0") or 0.0) > 0.0:
+                 import json as _json
+                 from . import pelletier_geomorph as _pgc
+                 (res_dir / "fluvial_sand_audit.json").write_text(_json.dumps(_pgc.FLUVIAL_SAND_AUDIT))
