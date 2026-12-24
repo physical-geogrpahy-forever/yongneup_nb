@@ -72,7 +72,8 @@
 - 바꾸는 값의 출처: 기반암 저항 배수 10 과 K0 0.02 는 Pelletier 2013 값. 20, 40, 0.01 은 민감도용으로 정한 값이고 문헌 근거 없음.
 - 10:07 변경(사용자: 16코어까지 사용): 동시 8개(16스레드)로 늘림. 컴퓨터는 논리 코어 32개(nproc 가 8 로 나오는 것은 OMP_NUM_THREADS 때문). 지금 대기열은 `.cache/led/sens_jobs3.json`(남은 4개), 상태 `.cache/led/sens_jobs3.json.status`. `run_queue.py` 는 컴퓨터 전체의 run_any.py 수로 동시 개수를 세고 30초 간격으로 띄움.
 - 막힌 것과 해결: 실행 여러 개를 같은 순간에 띄우면 BIOME4 라이브러리 컴파일이 겹쳐 "undefined symbol: biome4_" 로 죽음(sens_orig_F20 한 번 실패). 띄우는 간격을 30초로 둠. 대기열 프로세스만 kill 하면 돌던 실행은 계속 돎.
-- 예상: 전체 14시 20분쯤. 끝나면 `ec_eval.final_table` 로 요약.
+- 11:58 중간 결과(0 ka, 표의 열 순서는 최종 표와 같음): sens_orig_base(원래 모델, 처음부터 한 번에, 7,268초) 1,135 / 2,416 / 677 / 11.9 %, 0.48 / 0.79 / 0.49. 이어 붙인 결과(1,136 / 2,420 / 678)와 거의 같음. sens_sw_K0half(8,617초) 592 / 832 / 101 / 4.3 %, 0.12 / 0.57 / 0.00, 토심 5 m 넘는 칸 822.
+- 11:58 진행: sens_sw_F20 199, sens_sw_F40 209, sens_orig_F40 181, sens_sw_p0corr 126, sens_sw_sc09 116, sens_sw_khalf 98, sens_orig_F20 80, sens_orig_K0half 45 (211 가운데), sens_sw_pt2.2 와 sens_sw_dep0.1 은 대기. 전체 완료는 15시쯤으로 예상.
 
 ## 2026-12-24 셋째 안: 동해안 32.1 km2 최종 표 (09:00, 실행 모두 끝남)
 다음 채팅이 먼저 볼 것: 이 절, 설계서 DESIGN_STAGE2C_COUPLED_KO.md, 문헌 LIT_PELLETIER_LINE_KO.md 21~23절.
