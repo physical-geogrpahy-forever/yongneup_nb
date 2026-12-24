@@ -294,3 +294,17 @@ CV: https://geo.arizona.edu/sites/default/files/pelletier_cv_25.pdf
 - Pelletier 2012 식 (8), (9)는 곡저 칸에서 사면 물질이동 항에 δ/w(칸 폭/흐름 폭)를 곱함(19절). Pelletier et al. 2013 은 프로젝트 원문 기록(CITATION_FULLTEXT_FULL_KO.md 508행 이하, [39]–[41])에 이 인자가 보이지 않음. 2013 PDF 749–753쪽에서 직접 확인할 것(이 채팅에서 출판사 누리집은 열리지 않음).
 - 30 m 칸에서 δ/w: 상류 10 ha 에서 19, 1 km2 에서 6, 32 km2 에서 1.1.
 - 어림(계산 확인 아님): 상류 10 ha 하도 칸에서 양쪽 사면의 물질이동 공급은 칸 평균 0.08 m/kyr 수준, δ/w 를 곱해도 1.5 m/kyr. 같은 칸의 하천 침식 잠재량 K·a·S 는 약 9 m/kyr. 이 인자만으로는 산지 하도에 흙이 남지 않을 것으로 보임.
+
+## 24. 하천 침식 계수의 출처와 적용 범위 (2026-12-24)
+### Pelletier et al. 2013, JGR Earth Surface 118: 741–758 (https://doi.org/10.1002/jgrf.20046; 프로젝트 원문 기록 CITATION_FULLTEXT_FULL_KO.md 598, 609, 634행)
+- 753쪽 [38] 모형 영역: "The numerical model domain is a 10 m/pixel 101 × 201 raster grid ... thus mimicking two drainage basins separated by a central ridgeline." 영역 1 km × 2 km, 유역 하나가 약 1 km2 이하.
+- [38] K0: "The value of K0 was chosen to be 0.02 m² MJ⁻¹ (using a trial-and-error procedure)". 무엇에 맞췄는지는 기록에 생략되어 있음(PDF 753쪽에서 확인할 것).
+- [38] F: "was chosen to be 10 for the results presented in this paper, but quantitatively similar results were obtained for a range of values of F from 10 to 100."
+- 751쪽 [33] 곡저 폭 계수: "g is a dimensionless coefficient that varies between drainage basins". g = 0.005 는 "chosen to match field measurements in SCM and PM" (유역 약 1 ha 에서 w 약 0.5 m, 약 1 km2 에서 약 5 m).
+- 751쪽 [32] 식 (16)의 적용 대상: "detachment-limited erosion of regolith on hillslopes, in hillslope hollows, and in low-order valleys that generally have colluvial deposits present".
+- 판정: K0, F, g 는 애리조나 두 산지의 1 km2 이하 유역에 맞춘 값이며, 원문이 F 는 10~100 범위, g 는 유역마다 다르다고 적음. 연구 지역의 관측에 맞춰 다시 정하는 것은 원문의 절차(시행착오로 맞춤)와 같은 방식. 민감도 실행의 F 20, 40 은 원문 범위 안.
+### Pelletier 2007, Earth and Planetary Science Letters 259: 85–96 (https://doi.org/10.1016/j.epsl.2007.04.030; 초록만 확인, 본문 미확인)
+- 산맥 규모(남부 시에라네바다)의 기반암 하도에 유수력 모형과 유사량 의존 모형 두 가지를 씀. 초록: "Cosmogenic data for upland erosion and river incision rates allow each model parameter to be uniquely constrained."
+- 판정: 큰 하도에서는 계수를 침식률과 하각률 관측으로 정함. 본문의 식과 값은 확인 필요.
+### 확인 후보(제목만)
+- DeLong, Pelletier, Arnold 2007, GSA Bulletin 119: 157–173 (기반암 지형 발달 모형을 연대 측정과 DEM 으로 보정). McGuire and Pelletier 2016, ESPL 41: 460–472 (https://doi.org/10.1002/esp.3837, 기준면 하강과 곡 간격). Pelletier 2010, GSA Bulletin 122: 595–608 (그랜드캐니언).
