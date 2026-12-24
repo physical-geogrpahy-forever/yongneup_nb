@@ -64,6 +64,14 @@
 - 시점별(Sc 0.7; 토심 중앙 m, 토심 0 %, 우점 유형): 21 ka 2.00, 0, 유형 6 100 % → 18 ka 1.92, 8.2, 유형 6 90.9 % → 15 ka 1.85, 8.0, 유형 4 88.3 % → 10 ka 1.75, 9.5, 유형 4 90.2 % → 0 ka 1.63, 11.9, 유형 4 87.7 %.
 - 미확인: 많이 낮아진 칸과 토심 0 칸의 위치(하도인지 사면인지).
 
+## 2026-12-24 민감도 실행 12개 (09:01 시작, 사용자 컴퓨터 대기열, 진행 중)
+- 사용자 지시(09:00): "전부 다 해보시죠 민감도분석 해본다 치고".
+- 대기열: `python code/run_queue.py .cache/led/sens_jobs.json 4` (동시 4개, 실행마다 식생 2스레드 + 지형 2코어). 상태 `.cache/led/sens_jobs.json.status`, 출력 `.cache/led/out/sens_*`. 이미 끝난 실행은 건너뜀(다시 띄워도 됨). 공용 커널에서 띄울 것.
+- 기준(새 규칙): pt 2.0, κ 7e-6, Sc 0.7, 기반암 저항 배수 10, K0 0.02, 음해, 퇴적 허용 0.25 m, P0 보정 끔. 설정 파일 `.cache/led/cfg_sens_<base|F20|F40|K0h|sc09>.json`.
+- 순서: (1) sens_sw_F20, sens_sw_F40, sens_sw_K0half, sens_orig_base(원래 모델, 처음부터 한 번에) (2) sens_orig_F20, sens_sw_sc09, sens_sw_p0corr(PB4_P0_EEMT_RT2007=1), sens_sw_khalf(κ 3.5e-6) (3) sens_orig_F40, sens_orig_K0half, sens_sw_pt2.2(κ 7.4e-7), sens_sw_dep0.1(퇴적 허용 0.1 m).
+- 바꾸는 값의 출처: 기반암 저항 배수 10 과 K0 0.02 는 Pelletier 2013 값. 20, 40, 0.01 은 민감도용으로 정한 값이고 문헌 근거 없음.
+- 예상: 한 묶음 2.5~3시간, 전체 약 8시간. 끝나면 `ec_eval.final_table` 로 요약.
+
 ## 2026-12-24 셋째 안: 동해안 32.1 km2 최종 표 (09:00, 실행 모두 끝남)
 다음 채팅이 먼저 볼 것: 이 절, 설계서 DESIGN_STAGE2C_COUPLED_KO.md, 문헌 LIT_PELLETIER_LINE_KO.md 21~23절.
 - 공통: Sc 0.7, 고정 해안(출구 0 m), P0 보정 끔, 토성 기록 켬(PB4_ROCK_SAND_RATIO=0.693), 음해(PB4_FLUVIAL_IMPLICIT=1), 퇴적 허용 0.25 m(PB4_FLUVIAL_DEP_TOL_M), pkg_ec5, 설정 cfg_ec3_sc07.json. 실행 시간 2.3~2.9시간(동시 2~5개, 식생 2스레드 + 지형 2코어). 원래 모델은 21→9.6 ka 와 9.6→0 ka 를 이은 것.
