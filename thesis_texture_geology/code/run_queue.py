@@ -23,5 +23,6 @@ while todo or running:
         if "PB4_SUBSTEP_LOG" in e and os.path.exists(e["PB4_SUBSTEP_LOG"]): os.remove(e["PB4_SUBSTEP_LOG"])
         p = subprocess.Popen([sys.executable, "-W", "ignore", spec["run_any"], j["pkg"], j["cfg"], out, "dynamic"], env=e, stdout=open(out + ".log", "w"), stderr=subprocess.STDOUT)
         running.append((j, p, time.time()))
+        time.sleep(30)  # 동시에 시작하면 BIOME4 라이브러리 컴파일이 겹쳐 실패함(undefined symbol: biome4_)
     status(); time.sleep(20)
 status()
