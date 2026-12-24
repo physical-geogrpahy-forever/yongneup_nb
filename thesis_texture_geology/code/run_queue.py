@@ -10,7 +10,11 @@ while todo or running:
         j, p, t0 = item
         if p.poll() is not None:
             running.remove(item); done.append([j["name"], p.returncode, round(time.time() - t0)])
-    while todo and len(running) < maxpar:
+    def busy():
+        # 이 컴퓨터에서 돌고 있는 run_any.py 전체 수(다른 대기열이 띄운 것 포함)
+        r = subprocess.run("pgrep -af run_any.py", shell=True, capture_output=True, text=True).stdout.strip().split("\n")
+        return sum(1 for l in r if "/tools/run_any.py" in l and "pgrep" not in l)
+    while todo and max(len(running), busy()) < maxpar:
         j = todo.pop(0); out = O + "/" + j["name"]
         if os.path.exists(out + ".log") and "FINISHED" in open(out + ".log").read():
             done.append([j["name"], "already", 0]); continue
