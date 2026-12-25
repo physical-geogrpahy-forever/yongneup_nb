@@ -35,3 +35,12 @@
 - 본류 곡저의 충적층과 식생은 1단계에서 나오지 않음.
 - 2단계의 운반식은 수백 년 규모에서 쓰인 것이라 21,000년에 쓸 근거를 따로 찾아야 함.
 - 화분 비교 지점이 늘지는 않음.
+
+## 지형학 선례 (2026-12-26 추가). 연구의 정체성은 식생모형과의 결합이므로 소유역 분할은 지형학 선례를 따름 (사용자)
+- **Barnhart et al. 2020, JGR ES 125, e2018JF004961** (https://doi.org/10.1029/2018JF004961, 공개본 https://gfzpublic.gfz.de/rest/items/item_5000724_4/component/file_5002625/content?download=true ; PDF 직접 대조). 뉴욕주 West Valley, 4.82 km2 소유역(8쪽), 13 ka~현재. 14쪽: "The time-variable rate of downcutting on Buttermilk Creek (Figure 2) serves as the model domain boundary condition." 하각 이력은 단구 연대(14C, OSL)에서 옴(2, 8쪽), 평균 약 4 m/kyr(8쪽). 큰 하천의 하각을 출구 조건으로 준 직접 선례.
+- Barnhart et al. 2020, JGR ES, 앞으로 10,000년 예측(https://doi.org/10.1029/2020JF005795 ; 요약 도구): 같은 소유역, 출구 하각률 0.002, 0.004, 0.007 m/yr 세 가지를 줌.
+- **Mudd and Furbish 2007, JGR ES 112, F03S18** (https://doi.org/10.1029/2006JF000516 ; 초록과 검색 결과, 본문은 받지 못함): 하도 하각률 변화가 토심, 토양 생성에 전해지는 시간. 사면 아래 경계를 하각률로 줌.
+- **Welsh et al. 2009, The Holocene 19: 785-798** (요약 도구, 쪽 미대조): Petit lac d'Annecy 170.4 km2 를 소유역으로 나누고 Ire 21.6, Tamie 24.4 km2 를 따로 실행. 하류 범람원은 계산하지 않음.
+- **Coulthard et al. 2005, Geomorphology 69: 222-241** (https://www.sciencedirect.com/science/article/abs/pii/S0169555X05000322 ; 초록, 본문 일부): Yorkshire Ouse 의 네 지류를 같은 조건으로 따로 9,000년 실행.
+- 셋을 한꺼번에 한 논문(분할 + 본류 하각 경계 + 다시 이어 붙임)은 찾지 못함. 요소별 선례로 말할 것.
+- 차이: West Valley 는 빙하 퇴적물, 하각 4 m/kyr. 우리는 0.13~0.27 m/kyr. 방법의 선례이지 수치의 근거가 아님.
