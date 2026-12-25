@@ -1301,6 +1301,9 @@ def update_pelletier_strict(
     # Eq. (18)의 0 나눗셈 방지 하한은 하천침식 분모에만 적용한다.
     # Eq. (10) 토양생산과 Eq. (15) 사면수송은 실제 finite EEMT를 사용한다.
     eemt_model = np.where(np.isfinite(eemt_arr), eemt_arr, 0.0)
+    if P0_EEMT_OVERRIDE_MJ is not None and __import__("os").environ.get("PB4_EEMT_RT2007_ALL") == "1":
+        # 세 식 모두 R&T 2007 식 EEMT (Pelletier and Rasmussen 2009 식 7)
+        eemt_model = np.where(np.isfinite(P0_EEMT_OVERRIDE_MJ), P0_EEMT_OVERRIDE_MJ, 0.0)
     eemt_safe = np.maximum(eemt_model, cfg.eemt_min_for_erodibility)
     agb_safe = np.maximum(np.where(np.isfinite(agb_arr), agb_arr, 0.0), 0.0)
 
