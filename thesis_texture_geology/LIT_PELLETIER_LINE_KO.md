@@ -369,3 +369,14 @@ CV: https://geo.arizona.edu/sites/default/files/pelletier_cv_25.pdf
 - 원문(326쪽): 5~6,000년 전 해진이 현재 해수면보다 얼마나 높았는지는 "議論できない" (현재 해수면보다 높은 곳에서 자연 패각층이 발견되지 않음).
 - 지반: 홀로세 급격한 융기 인정하기 어려움(322쪽), 제4기 후반 평균 융기 속도 0.5 mm/년 이하로 추정(주 4).
 - Lambeck 2014 esl 과 비교(14C 연대를 달력 연대로 바꾼 값은 보정 곡선으로 계산한 것이 아니라 어림값임): 스크립트 출력 참조(STATE 에 기록).
+
+## 30. 한국 해안 해수면 변동사 최근 연구 (2026-12-25, 검색 결과와 초록 수준; 본문 미확인)
+- Holocene relative sea-level history and incised-valley fill stratigraphy of the Nakdong River Lowland, South-East Korea (2025, Geo-Marine Letters) https://link.springer.com/article/10.1007/s00367-025-00820-w : 연대 303점(새 70점) 검토, 220점 선정, 해수면 지시점 49개, 12.2~8.2 ka 평균 상승률 10.4 mm/yr. 시기별 높이 값은 못 봄(자동 수집 막힘).
+- Bayhead delta succession ... Nakdong valley (Sedimentology 2024) https://onlinelibrary.wiley.com/doi/10.1111/sed.13203 : 12 ka 이후 상대해수면 상승.
+- Horozal 외 (2021) Mar. Pet. Geol. 128, 105011 https://www.sciencedirect.com/science/article/abs/pii/S0264817221001148 : 동해 남동부 대륙붕 탄성파, LGM 수로가 현재보다 약 140 m 낮은 대륙붕단에서 형성되었다고 추정. 절대연대 언급 없음.
+- Park 외 (2000) Last glacial sea-level changes and paleogeography of the Korea (Tsushima) Strait: LGM 약 −130 m.
+- Kim 외, Anin 사구(강릉) OSL, GPR: 가장 오래된 사빈 능선 약 7.7 kyr, 당시 해수면 +2 m 로 해석. Lambeck, Jo 1980 과 어긋남.
+- Song 외 (2019) Quat. Int. 503, 32: 송지호 코어. 초록 결과 값 못 봄. (이전에 Song 2018 로 적은 것은 온라인 공개 연도)
+- Hwajinpo HJ02 코어(Kashima 공저): 약 8 ka 에 열린 만, 약 7.8 ka 에 사주로 반폐쇄.
+- Katsuki 외 (2017): 매호 약 8,000 cal yr BP 석호 형성. Park 외 (2012): 순포개 약 6,800 cal yr BP 에 상승 급감.
+- 찾지 못한 것: 강원도 동해안의 해수면 지시점으로 만든 최근 곡선, 21~12 ka 한국 동해안 곡선.
