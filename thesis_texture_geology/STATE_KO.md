@@ -64,6 +64,13 @@
 - 시점별(Sc 0.7; 토심 중앙 m, 토심 0 %, 우점 유형): 21 ka 2.00, 0, 유형 6 100 % → 18 ka 1.92, 8.2, 유형 6 90.9 % → 15 ka 1.85, 8.0, 유형 4 88.3 % → 10 ka 1.75, 9.5, 유형 4 90.2 % → 0 ka 1.63, 11.9, 유형 4 87.7 %.
 - 미확인: 많이 낮아진 칸과 토심 0 칸의 위치(하도인지 사면인지).
 
+## 2026-12-25 해수면 자료 확보: Lambeck et al. 2014 SI Appendix Table S3 (사용자가 부록 본문을 올림)
+- `data/sea_level_lambeck2014_tableS3.csv`(age_ka, nominal_esl_m, esl_m, sigma2_m; 326행, 0~34.783 ka), `data/sea_level_lambeck2014_esl.csv`(age_ka, sea_level_m = esl; 스위치 PB4_SEA_LEVEL_CSV 에 넣는 파일). 사용자 컴퓨터 사본 `.cache/sealevel/sea_level_lambeck2014_esl.csv`.
+- 표 설명 원문: "Best estimates of the ice-volume equivalent sea-level function (esl) (column 3) and its accuracy estimate (2 sigma) (column 4)."
+- 값(선형 보간): 21 ka −133.96, 18 ka −122.40, 15 ka −99.49, 14 ka −86.86, 12 ka −62.58, 10 ka −39.01, 9 ka −25.39, 8 ka −12.22, 7 ka −5.40, 6 ka −2.93, 4 ka −1.01, 2 ka −0.26, 0 ka 0 m. 2σ 최대 6.78 m(29.9 ka), 21 ka 이후로는 5.91 m 이하.
+- esl 은 빙상 부피에 해당하는 전 지구 값이며 특정 지점의 상대 해수면이 아님(부록 그림 S3, S4 설명: 지점마다 차이).
+- 드러난 해저 칸의 입력 자료: 기후 묶음(chelsa_trace21k_studyarea_cube.npz, 127.67~128.86E)은 송지호 앞바다 5 km 칸까지 211시점 모두 값이 있음. 토심(SoilGrids250m), 유효수분, 토성 등급은 바다 칸에 자료가 없음: 정해야 함.
+
 ## 2026-12-25 시점별 해수면 경계 스위치와 해수면 자료 (준비 단계)
 - 스위치: `code/patch_sea_level.py <pb4studio 폴더>` (runner.py 에 적용). PB4_SEA_LEVEL_CSV=<csv>(열 age_ka, sea_level_m)를 주면, 각 시점에서 지표 고도가 해수면 이하인 칸을 바다로 보고 고도를 해수면에 둔 채 고정 기준면 칸(열린 경계)에 더함. 다시 드러나면 잠기기 전 고도로 되돌림. 결과 폴더에 sea_level_log.csv, sea_mask_cube.npz. 바다 칸에서도 식생 계산은 돌아가므로 결과를 볼 때 바다 칸을 가려야 함.
 - 사용자 컴퓨터 패키지 `.cache/led/pkg_c7`(pkg_c6 + 이 스위치). 스위치를 끈 용늪 실행 `out/yn7_seaoff`(1코어 124초)는 `out/yn6_paper`와 결과 파일 7,187개 중 실행 설정 사본 하나만 다름: 끄면 계산이 그대로임을 확인. 스위치를 켠 계산은 아직 돌리지 않음.
