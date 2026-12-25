@@ -308,3 +308,24 @@ CV: https://geo.arizona.edu/sites/default/files/pelletier_cv_25.pdf
 - 판정: 큰 하도에서는 계수를 침식률과 하각률 관측으로 정함. 본문의 식과 값은 확인 필요.
 ### 확인 후보(제목만)
 - DeLong, Pelletier, Arnold 2007, GSA Bulletin 119: 157–173 (기반암 지형 발달 모형을 연대 측정과 DEM 으로 보정). McGuire and Pelletier 2016, ESPL 41: 460–472 (https://doi.org/10.1002/esp.3837, 기준면 하강과 곡 간격). Pelletier 2010, GSA Bulletin 122: 595–608 (그랜드캐니언).
+
+## 25. 하천 침식 식을 큰 하천에 쓸 수 있는가 (2026-12-25)
+### Pelletier et al. 2013 원문 (프로젝트 문서 CITATION_FULLTEXT_FULL_KO.md 589, 598, 607, 633, 634행)
+- 751쪽 [32] 식 (16) Ef = K×(A/w)×|∇z|. 적용 대상: "in this paper it is used to model the detachment-limited erosion of regolith on hillslopes, in hillslope hollows, and in low-order valleys that generally have colluvial deposits present."
+- 751쪽 [33] 식 (17) w = g×A^i, i = 1/2, g = 0.005. 맞춘 범위: "w ≈ 0.5 m in drainage basins with contributing areas ~10⁴ m² and w ≈ 5 m in drainage basins with contributing areas ~1 km²".
+- 753쪽 [38] 모형 영역 10 m 격자 101 × 201, 경계는 "fixed at zero along non-uplifting base-level boundaries".
+- 753쪽 [42] 시간 간격: "we also allowed the time step to vary dynamically such that the maximum amount of erosion or deposition was not allowed to be greater than a small threshold value during any time step." 한도 값은 원문에 숫자가 없음. 우리 모델의 0.025 m 는 원문 값이 아니라 용늪 모델의 설정.
+### 식 (16)과 (17)을 합치면 (계산)
+- Ef = (K/g)·A^0.5·S. 면적 지수 1/2, 경사 지수 1 의 유수력 식과 같은 꼴.
+- K = K0/EEMT. K0 0.02, EEMT 77(동해안 시험 유역 하도) → 흙 5.2e-5 /yr, 기반암(F 10) 5.2e-6 /yr. EEMT 59(방태천) → 흙 6.8e-5, 기반암 6.8e-6 /yr.
+- 확인: 방태천 A 1.94e8 m2 에서 흙 칸 Ef = 0.94·S m/yr. 실측 최대 29 m/kyr 는 S 약 0.03 에 해당.
+### 기반암 하천의 침식 계수 문헌값
+- Stock and Montgomery 1999, JGR 104: 4983–4993 (https://doi.org/10.1029/98JB02139; 초록만 확인): 면적 지수 0.4 일 때 "K varies from 10-7-10-6 m0.2/yr for granite and metamorphic rocks to 10-5-10-4 m0.2/yr for volcaniclastic rocks and 10-4-10-2 m0.2/yr for mudstones".
+- 우리 기반암 값을 지수 0.4 로 바꾸면(× A^0.1, A 1 km2~1,850 km2 에서 4.0~8.4배) 2e-5~6e-5 m^0.2/yr. 화강암, 변성암 범위의 수십~수백 배. 흙 값은 그 10배. 환산은 본 기록의 계산이며 원문 본문 대조 필요.
+### 펠러티어가 큰 유역을 다룬 방식
+- Pelletier, Nichols, Nearing 2016, ESurf 4: 471–488 (https://esurf.copernicus.org/articles/4/471/2016/; 요약 도구로 확인): 150 km2 유역 전체가 아니라 1.6 × 1.6 km 대표 구역의 곡두 평형 모형. 운반 제한, 유사량 = kQs·A^p (p 1.44 ± 0.2), 폭 w = kw·A^l (l 0.34). 본류 충적 하도는 다루지 않음.
+- Pelletier 2007, EPSL 259: 85–96 (https://doi.org/10.1016/j.epsl.2007.04.030; 초록만): 산맥 규모 기반암 하도. "Cosmogenic data for upland erosion and river incision rates allow each model parameter to be uniquely constrained." 본문 미확인.
+- Lee et al. 2024, ESurf 12: 1091–1120 (https://doi.org/10.5194/esurf-12-1091-2024; 요약 도구로 확인): 울산단층대. Landlab, E = K A^m S^n, m 1.1448, n 2.2896, K 5.56e-7, 100 m 격자, 100년 간격, 퇴적 없음. K 는 현지 보정이 아니라 Harel et al. 2016 의 유사 지역 평균. 80 mm/kyr 은 태백산맥 장기 삭박에 근거한 융기 입력.
+### 판정
+- Pelletier 2013 의 하천 침식 식과 계수는 원문 스스로 사면, 오목 사면, 저차 곡지의 흙 침식용이라고 밝혔고, 폭 식은 1 km2 까지만 맞췄다. 수십~수백 km2 하천에 그대로 쓰는 것은 원문의 적용 범위 밖이다.
+- 펠러티어 계열에 이 식을 큰 하천까지 넓힌 논문은 찾지 못했다. 큰 기반암 하도는 별도 모형(2007)에서 삭박률과 하각률 관측으로 계수를 정했다.
