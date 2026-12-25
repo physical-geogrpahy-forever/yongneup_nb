@@ -1,5 +1,14 @@
 # 진행 상태와 막혔던 곳 (맨 위가 최신)
 
+## 흙이 있는 하도를 넓은 유역에서 다룬 선례 (2026-12-25, 문헌 조사만; 요약 도구로 확인, 표 A1 숫자는 PDF 눈 대조 전)
+
+- **Sharma 외 2021**, ESurf 9, 1045 (https://esurf.copernicus.org/articles/9/1045/2021/): Landlab + SPACE. 10 x 10 km(100 km2), 100 m 격자, 풍화(토양 생성) 포함, 식생이 사면 확산과 하천 침식에 들어감. 가상 지형 15 Myr 정상 상태 뒤 3 Myr. 큰 하도와 곡지의 토양이 더 두껍다(식생 10 % 출구 부근 약 1.24 m, 70 % 곡지 약 2.25 m).
+- **Sharma and Ehlers 2023**, ESurf 11, 1161 (https://esurf.copernicus.org/articles/11/1161/2023/esurf-11-1161-2023.pdf): 실제 유역 64~142.5 km2, 90 m, 계산 간격 3개월, 1,000년. 표 A1: m 0.6, n 1, Ks 2e-8, Kr 2e-9 /m, H* 1 m, Vs 2.5 mm/season, 하도 임계 면적 1e6 m2. 하도 토심 결과는 보고하지 않음.
+- **핵심 차이**: 흙 침식 x (1 - e^(-H/H*)), 기반암 침식 x e^(-H/H*). 흙이 얇아질수록 흙 침식이 줄어 하도에 흙이 남는다. Pelletier 2013 의 "흙 먼저 깎기" 를 바꾸는 것이라 충돌.
+- **우리 시험과의 관계**: "흙 먼저 깎기" 를 두고 퇴적만 더하면 1 mm 미만의 막만 남음(runs/stage5_deposition_G_20261223). 같은 방식을 다시 제안하지 말 것.
+- **Cidre**(Carretier 외 2018, ESurf 6, 217; 식은 보충자료 식 (3)): 토양 생성 + 침식 - 퇴적. 흙과 기반암을 깎는 순서는 본문 client_error 로 미확인.
+- **Pelletier 2013b**(Treatise on Geomorphology 2.3, https://geomorphology.geo.arizona.edu/PAPERS/pelletier_13b.pdf): 분리 제한과 운반 제한을 따로 제시. 충적 하도와 기반암 하도를 가르는 규칙, 토양층과 하천 침식을 함께 푸는 식은 없음.
+
 ## 큰 유역에서 Pelletier형 하천침식식을 보완하는 방법 (2026-12-25, 문헌 조사만)
 
 - **식을 그대로 두는 방법**: Pelletier 공개 코드 streampower.c(200 m 격자, 50 km x 50 km, https://github.com/csdms-contrib/streampower)는 침식 깊이가 아니라 K·sqrt(A)·dt <= 0.3·dx 로 시간 간격을 정한다. 코드 원본에서 직접 확인(250 x 250칸, K 0.05 /kyr, 융기 1 m/kyr, 100 kyr, max>0.3*deltax/timestep 이면 간격 절반). 무작위 요철에서 시작하는 가상 지형이고 토양층과 식생은 없다. 칸 수 62,500 은 방태천 194 km2(30 m, 약 21만 칸)의 1/3 이하. 우리 최댓값 K·sqrt(A) 0.94 m/yr, 30 m 격자면 약 9.6년(손계산, 실행 검증 아님). 지금 쓰는 침식 깊이 한도 0.025 m 는 우리 설정이고 원문 값이 아니다(원문은 침식 깊이로 조절한다고만 적음).
