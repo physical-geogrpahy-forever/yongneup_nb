@@ -64,6 +64,13 @@
 - 시점별(Sc 0.7; 토심 중앙 m, 토심 0 %, 우점 유형): 21 ka 2.00, 0, 유형 6 100 % → 18 ka 1.92, 8.2, 유형 6 90.9 % → 15 ka 1.85, 8.0, 유형 4 88.3 % → 10 ka 1.75, 9.5, 유형 4 90.2 % → 0 ka 1.63, 11.9, 유형 4 87.7 %.
 - 미확인: 많이 낮아진 칸과 토심 0 칸의 위치(하도인지 사면인지).
 
+## 2026-12-25 시점별 해수면 경계 스위치와 해수면 자료 (준비 단계)
+- 스위치: `code/patch_sea_level.py <pb4studio 폴더>` (runner.py 에 적용). PB4_SEA_LEVEL_CSV=<csv>(열 age_ka, sea_level_m)를 주면, 각 시점에서 지표 고도가 해수면 이하인 칸을 바다로 보고 고도를 해수면에 둔 채 고정 기준면 칸(열린 경계)에 더함. 다시 드러나면 잠기기 전 고도로 되돌림. 결과 폴더에 sea_level_log.csv, sea_mask_cube.npz. 바다 칸에서도 식생 계산은 돌아가므로 결과를 볼 때 바다 칸을 가려야 함.
+- 사용자 컴퓨터 패키지 `.cache/led/pkg_c7`(pkg_c6 + 이 스위치). 스위치를 끈 용늪 실행 `out/yn7_seaoff`(1코어 124초)는 `out/yn6_paper`와 결과 파일 7,187개 중 실행 설정 사본 하나만 다름: 끄면 계산이 그대로임을 확인. 스위치를 켠 계산은 아직 돌리지 않음.
+- 해수면 자료, 막힌 곳:
+  - Lambeck et al. 2014 의 해수면 함수 수치는 SI Appendix, Table S3 에 있음(본문이 그렇게 가리킴). 받는 주소 https://pmc.ncbi.nlm.nih.gov/articles/instance/4217469/bin/pnas.1411762111.sapp.pdf 는 사용자 컴퓨터에서 스크립트로 받으면 확인 화면(HTML 1.8 kB)만 옴. PNAS PDF 주소는 이 채팅에서 열리지 않음. Zenodo 14038530 의 data_paleo.csv(Lambeck 열 포함)는 로그인 필요.
+  - Spratt and Lisiecki 2016 (Clim. Past 12: 1079–1092; https://www.ncei.noaa.gov/pub/data/paleo/contributions_by_author/spratt2016/spratt2016.txt, 받음: `.cache/sealevel/spratt2016.txt`): 1,000년 간격. 0 ka 에 +8.49 m(표준편차 5.23), 5 ka 에 0, 21 ka 에 −120.01(9.14). 홀로세 값이 현재보다 높게 나오고 오차가 5~12 m 라 석호가 생기는 시기를 정하는 데는 맞지 않음.
+
 ## 2026-12-25 FABDEM + GEBCO 를 붙인 지형에서 해수면별 유역 크기 (사용자 지시: GEBCO 를 보간해 해저 지형으로 넣음)
 - 방법(사용자 컴퓨터 `.cache/led/lowstand_catchments.py`, 포매호는 `lowstand_catchments_full.py`; 1코어, 지점당 약 1분): 지점 둘레 24 km 창, EPSG:5187 30 m. 육지는 FABDEM(쌍선형), 바다 칸은 GEBCO_2024 를 쌍선형으로 30 m 에 보간해 채움(육지 쪽으로 0 넘는 GEBCO 값은 −0.5 m 로 누름). 해수면 L 보다 낮은 칸을 바다(출구)로 두고 와지 채움 + D8.
 - 막힌 곳과 해결: dem_clip.tif 는 동쪽 끝이 128.807E 라 포매호 동남쪽 육지가 빠짐(바다 쪽 GEBCO 가 0 넘는 칸 20.5 %). 포매호는 dem.tif(전체, 바다 = 0)로 다시 잼(0.5 %).
