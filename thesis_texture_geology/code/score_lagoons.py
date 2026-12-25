@@ -3,7 +3,7 @@
 import os, sys, numpy as np, pandas as pd, rasterio
 LL, OUT = sys.argv[1:3]; O = LL + "/out"; PKN = "PB4Studio_v6.6.3_CHELSA21K"; IN = "embedded_inputs/yongneup_exact20m"
 dn = lambda a, b: [round(a - .1 * i, 1) for i in range(int(round((a - b) * 10)) + 1)]
-pres = set(dn(3.8, 2.0)) | {4.0, 4.7, 4.9, 5.2, 5.4, 5.7}; sj = [t for t in dn(6.8, 2.0) if t not in (4.4, 5.0, 5.9)]; bp = dn(3.2, 2.0)
+pres = set(dn(3.8, 0.5)) | {4.0, 4.7, 4.9, 5.2, 5.4, 5.7}; sj = [t for t in dn(6.8, 0.5) if t not in (4.4, 5.0, 5.9)]; bp = dn(3.2, 0.5)
 OBS = {"송지호": [(t, g, 1) for t in sj for g in ("TBD", "CON")] + [(t, "BDE", int(t in pres)) for t in sj],
        "봉포": [(t, g, v) for t in bp for g, v in (("TBD", 1), ("CON", 1), ("TBE", 0))] + [(t, "BDE", 1) for t in bp if t not in (2.4, 3.0, 3.1)],
        "순포개호": [(t, "TBD", 1) for t in dn(8.2, 4.4)] + [(t, g, 1) for t in dn(5.9, 4.4) for g in ("CON", "BDE")]}
