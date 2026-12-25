@@ -1,5 +1,12 @@
 # 진행 상태와 막혔던 곳 (맨 위가 최신)
 
+## 동해안 토심, 토성 실측 확보 (2026-12-25)
+
+- `LIT_COAST_FIELD_SOIL_KO.md`, `data/coast_field_soil.csv`. 흙토람, 토양통 미사용.
+- 세 석호 유역의 초기 토심(BDRICM)은 전 칸 2.00 m, 현재 모의 토심 중앙값 약 2.0 m. 주변 실측은 0.16~0.78 m. 토성 입력은 한 등급뿐.
+- 다음: 실측 토심을 초기 토심으로 쓰는 안을 사용자에게 확인받은 뒤 실행.
+- 받는 법: koreascience.kr/article/<ID>.pdf 는 사용자 컴퓨터에서 받아짐. 1990년대 논문은 스캔본이라 표가 있는 쪽만 그림으로 확인. KCI 와 ScienceON 은 자동 접근이 막힘.
+
 ## 동해안 석호 세 곳 실행과 정확도 비교 (2026-12-25)
 
 - 비교 규칙: `PLAN_COAST_SITES_KO.md`(실행 전 커밋 deb8ed7). 표 `data/lagoon_accuracy.csv`, 채점 `code/score_lagoons.py`, 입력 `code/build_lagoon_inputs.py`, 한계값 `code/patch_dallmeyer_limits.py`.
