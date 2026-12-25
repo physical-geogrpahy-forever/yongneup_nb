@@ -329,3 +329,11 @@ CV: https://geo.arizona.edu/sites/default/files/pelletier_cv_25.pdf
 ### 판정
 - Pelletier 2013 의 하천 침식 식과 계수는 원문 스스로 사면, 오목 사면, 저차 곡지의 흙 침식용이라고 밝혔고, 폭 식은 1 km2 까지만 맞췄다. 수십~수백 km2 하천에 그대로 쓰는 것은 원문의 적용 범위 밖이다.
 - 펠러티어 계열에 이 식을 큰 하천까지 넓힌 논문은 찾지 못했다. 큰 기반암 하도는 별도 모형(2007)에서 삭박률과 하각률 관측으로 계수를 정했다.
+
+## 26. 25절 추가 확인 (2026-12-25)
+- 25절의 "화강암 범위의 수십~수백 배"는 거친 비교임. Stock and Montgomery 1999 는 면적 지수 0.4, Harel et al. 2016(Geomorphology 268: 184–196, 공개본 https://core.ac.uk/download/158138808.pdf; 요약 도구로 확인)은 경사 지수 중앙 2.43 ± 0.15 이고 경사 지수 1 로 고정한 K 는 주지 않음. 지수가 달라 값을 바로 견줄 수 없음. 같은 논문 3.3절: 화성암은 "often associated with high slope exponents and low erodibility". 한국 항목은 본문에 없음.
+- 우리 지형으로 본 값(STATE 2026-12-24 "중간 크기 하도가 빨리 낮아지는 까닭"): 동해안 시험 유역의 현재 하도 경사에서 기반암 침식은 0.08 균형의 2.5~6.6배. 흙이 있는 칸은 그 10배(F).
+- 면적 문턱으로 사면 칸과 하도 칸을 나누는 선례: Hergarten and Pietrek 2023, ESurf 11: 741–755 (https://esurf.copernicus.org/articles/11/741/2023/; 요약 도구로 1절 확인): 하천 침식과 사면 과정을 모든 칸에 그대로 쓰면 "scaling problems"가 생기고, 한 방법이 "a threshold catchment size Ac"로 영역을 나누는 것이며 Campforts et al. 2017 을 그 예로 듦. Howard 1994 는 하도에 유한한 폭을 주어 칸의 일부만 깎이게 함.
+- 큰 하천 칸을 영역 안에서 고정 기준면으로 둔 선례는 찾지 못함. Pelletier 2013 의 고정 기준면은 영역 경계에 있음.
+- 본문을 못 읽은 것(출판사 유료): Pelletier 2007 EPSL (https://doi.org/10.1016/j.epsl.2007.04.030), McGuire and Pelletier 2016 ESPL (https://doi.org/10.1002/esp.3837), Stock and Montgomery 1999 본문.
+- Pelletier 2013 [42]와 프로젝트 기록 판정(131행): 0.1 kyr 시작값, 절반씩 줄이기, 0.025 m 기준은 원문에 없음.
