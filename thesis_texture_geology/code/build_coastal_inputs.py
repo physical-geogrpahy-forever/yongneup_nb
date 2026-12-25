@@ -1,4 +1,5 @@
-"""해안 지점 유역의 30 m 입력.  쓰는 법: python build_coastal_inputs.py <자료 폴더> <용늪 입력 폴더> <GEBCO npz> <해수면 csv> <기후 묶음 npz> <출력 폴더> <site_id> [시작 ka=21]
+"""해안 지점 유역의 30 m 입력.  쓰는 법: python build_coastal_inputs.py <자료 폴더> <용늪 입력 폴더> <GEBCO npz> <해수면 csv> <기후 묶음 npz> <출력 폴더> <site_id 또는 이름@경도,위도> [시작 ka=21] [융기율 m/kyr=0]
+융기율을 주면 시작 고도 = 현재 고도 - 융기율 x 시작 ka (Salles et al. 2021 처럼 융기율을 거꾸로 적용). 침식량은 되돌리지 않는다.
 용늪 절차(FABDEM -> EPSG:5187 30 m 쌍선형, 와지 채움 + D8, BDRICM 쌍선형, 지점이 들어가는 1 km 기후 칸 하나)에
 바다 쪽 GEBCO_2024 쌍선형 보간 지형을 더한다. 시작 시점 해수면 이하를 바다로 보고, 지점 칸에서 물길이 바다에 닿는 칸의 상류 전체를 유역으로 잡는다.
 출구 = 그 칸이 흘러드는 바다 칸(유역에 넣음, 고정 기준면). 바다 쪽 칸의 토심, 유효수분, 토성은 가장 가까운 육지 칸 값(가정)."""
@@ -10,12 +11,16 @@ from rasterio.features import shapes
 from rasterio.transform import from_origin
 from scipy import ndimage as ndi
 from affine import Affine
-DATA, YN, GZ, SLF, CUBE, OUT, SID = sys.argv[1:8]; KA0 = float(sys.argv[8]) if len(sys.argv) > 8 else 21.0
+DATA, YN, GZ, SLF, CUBE, OUT, SID = sys.argv[1:8]; KA0 = float(sys.argv[8]) if len(sys.argv) > 8 else 21.0; UPL = float(sys.argv[9]) if len(sys.argv) > 9 else 0.0
 RES, R = 30.0, 12000.0; os.makedirs(OUT, exist_ok=True)
 N8 = [(-1, -1), (-1, 0), (-1, 1), (0, -1), (0, 1), (1, -1), (1, 0), (1, 1)]
 t = np.genfromtxt(SLF, delimiter=",", names=True); L0 = float(np.interp(KA0, t["age_ka"], t["sea_level_m"]))
 with rasterio.open(YN + "/dem_20m_exact.tif") as s: T0, crs = s.transform, s.crs
-st = gpd.read_file(DATA + "/site_area.shp"); st = st[st.site_id == SID]; assert len(st) == 1
+if "@" in SID:
+    from shapely.geometry import Point
+    SID, ll = SID.split("@"); st = gpd.GeoDataFrame(geometry=[Point(*map(float, ll.split(",")))], crs="EPSG:4326")
+else:
+    st = gpd.read_file(DATA + "/site_area.shp"); st = st[st.site_id == SID]; assert len(st) == 1
 P = st.to_crs(crs).geometry.iloc[0]; slon, slat = st.geometry.iloc[0].x, st.geometry.iloc[0].y
 c0 = int(np.floor((P.x - R - T0.c) / RES)); r0 = int(np.floor((T0.f - (P.y + R)) / RES)); n = int(2 * R / RES)
 T = Affine(RES, 0, T0.c + c0 * RES, 0, -RES, T0.f - r0 * RES)
@@ -26,7 +31,7 @@ ss = [rasterio.open(f) for f in tl]; mos, mT = merge(ss, bounds=(min(lo_) - .01,
 zl = np.full((n, n), np.nan); reproject(mos[0].astype("f8"), zl, src_transform=mT, src_crs=ss[0].crs, dst_transform=T, dst_crs=crs, resampling=Resampling.bilinear, src_nodata=ss[0].nodata, dst_nodata=np.nan)
 g = np.load(GZ); G = g["z"][::-1].astype("f8"); gla, glo = g["lat"], g["lon"]; d = float(glo[1] - glo[0])
 zg = np.full((n, n), np.nan); reproject(G, zg, src_transform=from_origin(glo[0] - d / 2, gla[-1] + d / 2, d, d), src_crs="EPSG:4326", dst_transform=T, dst_crs=crs, resampling=Resampling.bilinear, dst_nodata=np.nan)
-land = np.isfinite(zl) & (zl > 0); z = np.where(land, zl, np.minimum(zg, -0.5)); z[~np.isfinite(z)] = np.nan
+land = np.isfinite(zl) & (zl > 0); z = np.where(land, zl, np.minimum(zg, -0.5)); z[~np.isfinite(z)] = np.nan; znow = z.copy(); z = z - UPL * KA0
 sea = ~np.isfinite(z) | (z <= L0); m = ~sea
 F = np.full(z.shape, np.nan); done = np.zeros(z.shape, bool); pq = []
 edge = np.zeros(z.shape, bool); edge[0, :] = edge[-1, :] = edge[:, 0] = edge[:, -1] = True
@@ -72,7 +77,7 @@ hs, f1, f2 = near(rp(bdf, 1, Resampling.bilinear) / 100.0); tex, t1, _ = near(rp
 aw = [near(rp(DATA + "/AWC_Profile_250m.tif", b, Resampling.bilinear)) for b in range(1, 7)]; awc = np.stack([a[0] for a in aw])
 for fn, arr in (("dem_20m_exact.tif", zc), ("soil_depth_20m_exact_m.tif", hs), ("soil_texture_20m_exact.tif", tex)):
     with rasterio.open(OUT + "/" + fn, "w", driver="GTiff", dtype="float32", nodata=np.nan, width=zc.shape[1], height=zc.shape[0], count=1, crs=crs, transform=Tc) as dd: dd.write(arr.astype("float32"), 1)
-np.save(OUT + "/awc_profile_bilinear.npy", awc.astype("float32")); np.savez_compressed(OUT + "/masks.npz", basin=bc, land=lc, site=np.array([si - ra, sj - ca]))
+np.save(OUT + "/awc_profile_bilinear.npy", awc.astype("float32")); np.savez_compressed(OUT + "/masks.npz", basin=bc, land=lc, site=np.array([si - ra, sj - ca]), z_present=znow[ra:rb, ca:cb], uplift=UPL)
 CR = {"type": "name", "properties": {"name": "EPSG:5187"}}
 json.dump({"type": "FeatureCollection", "name": SID, "crs": CR, "features": [{"type": "Feature", "properties": {}, "geometry": gg} for gg, v in shapes(bc.astype("uint8"), mask=bc, transform=Tc)]}, open(OUT + "/basin_exact20m.geojson", "w"))
 o2, p2 = int(wi - ra), int(wj - ca)

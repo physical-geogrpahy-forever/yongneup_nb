@@ -834,7 +834,7 @@ def run_single_case(
             interval_kyr = max(float(ka) - next_ka, 0.0)
             _bc_t = boundary_cfg
             if os.environ.get("PB4_SEA_LEVEL_CSV"):
-                z, b, _bc_t = _sea_apply(float(ka), z, b, h, igrid.land, boundary_cfg, res_dir)
+                z, b, _bc_t = _sea_apply(float(ka), z, b, h, igrid.land, boundary_cfg, res_dir, uplift_m_per_kyr=float(geomorph_cfg.uplift_m_per_kyr))
             z, b, h, geomorph_stats = _advance_geomorph_interval_adaptive(
                 geomorph_cfg, z, b, h, igrid.land, _bc_t, eemt, agb,
                 interval_kyr=interval_kyr,
@@ -1127,7 +1127,7 @@ def run(run_config: RunConfig, progress_callback: Optional[object] = None) -> Di
 
 
 # ---- 시점별 해수면 경계 (PB4_SEA_LEVEL_CSV) ----
-_SEA = {"tab": None, "ground": None, "log": [], "masks": []}
+_SEA = {"tab": None, "ground": None, "last_ka": None, "log": [], "masks": []}
 
 
 def _sea_boundary(base, sea):
@@ -1147,12 +1147,16 @@ def _sea_level_m(ka):
     return float(np.interp(ka, a, v))
 
 
-def _sea_apply(ka, z, b, h, land, boundary_cfg, res_dir):
+def _sea_apply(ka, z, b, h, land, boundary_cfg, res_dir, uplift_m_per_kyr=0.0):
     L = _sea_level_m(ka)
     z = np.array(z, dtype="float64", copy=True); b = np.array(b, dtype="float64", copy=True)
     if _SEA["ground"] is None:
         _SEA["ground"] = np.full(z.shape, np.nan)
-    g = _SEA["ground"]; was = np.isfinite(g)
+    g = _SEA["ground"]
+    if _SEA["last_ka"] is not None:                    # 잠긴 칸의 지표도 같은 융기율로 솟는다
+        g += float(uplift_m_per_kyr) * (_SEA["last_ka"] - float(ka))
+    _SEA["last_ka"] = float(ka)
+    was = np.isfinite(g)
     ground = np.where(was, g, z)                      # 잠긴 칸은 잠기기 전 지표 고도
     sea = np.asarray(land, dtype=bool) & np.isfinite(ground) & (ground <= L)
     newly = sea & ~was; g[newly] = z[newly]           # 새로 잠김: 지표 고도 보관
