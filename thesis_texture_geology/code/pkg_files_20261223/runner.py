@@ -1130,21 +1130,13 @@ def run(run_config: RunConfig, progress_callback: Optional[object] = None) -> Di
 _SEA = {"tab": None, "ground": None, "log": [], "masks": []}
 
 
-class _SeaBoundary:
-    """원래 경계 설정에 바다 칸을 열린 경계로 더한다."""
-    def __init__(self, base, extra):
-        self._base = base; self._extra = list(extra)
-
-    def all_open_cells(self):
-        seen = set(); out = []
-        for rc in list(self._base.all_open_cells()) + self._extra:
-            k = (int(rc[0]), int(rc[1]))
-            if k not in seen:
-                seen.add(k); out.append(k)
-        return out
-
-    def __getattr__(self, name):
-        return getattr(self._base, name)
+def _sea_boundary(base, sea):
+    """원래 경계 설정의 사본에 바다 칸을 열린 경계(OPEN_FREE)로 표시한다. 흐름, 사면, 고정 칸 계산이 모두 같은 경계를 쓴다."""
+    import dataclasses
+    from .boundary import BoundaryType
+    bt = np.array(base.boundary_type, dtype=np.uint8, copy=True)
+    bt[np.asarray(sea, dtype=bool)] = int(BoundaryType.OPEN_FREE)
+    return dataclasses.replace(base, boundary_type=bt)
 
 
 def _sea_level_m(ka):
@@ -1175,5 +1167,4 @@ def _sea_apply(ka, z, b, h, land, boundary_cfg, res_dir):
         np.savez_compressed(res_dir / "sea_mask_cube.npz", times_ka=np.array([r[0] for r in _SEA["log"]]), sea_level_m=np.array([r[1] for r in _SEA["log"]]), sea=np.stack(_SEA["masks"]))
     except Exception as e:  # 기록 실패가 계산을 멈추지 않게
         print("sea log 저장 실패:", e, flush=True)
-    cells = [(int(r), int(c)) for r, c in np.argwhere(sea)]
-    return z, b, (_SeaBoundary(boundary_cfg, cells) if cells else boundary_cfg)
+    return z, b, (_sea_boundary(boundary_cfg, sea) if np.any(sea) else boundary_cfg)
