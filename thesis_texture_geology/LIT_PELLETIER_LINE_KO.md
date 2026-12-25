@@ -337,3 +337,13 @@ CV: https://geo.arizona.edu/sites/default/files/pelletier_cv_25.pdf
 - 큰 하천 칸을 영역 안에서 고정 기준면으로 둔 선례는 찾지 못함. Pelletier 2013 의 고정 기준면은 영역 경계에 있음.
 - 본문을 못 읽은 것(출판사 유료): Pelletier 2007 EPSL (https://doi.org/10.1016/j.epsl.2007.04.030), McGuire and Pelletier 2016 ESPL (https://doi.org/10.1002/esp.3837), Stock and Montgomery 1999 본문.
 - Pelletier 2013 [42]와 프로젝트 기록 판정(131행): 0.1 kyr 시작값, 절반씩 줄이기, 0.025 m 기준은 원문에 없음.
+
+## 27. 해수면 변동과 동해안 석호의 형성 시기 (2026-12-25, 모두 초록 수준 확인: 본문 대조 필요)
+- Lambeck et al. 2014, PNAS 111(43): 15296–15303 (https://doi.org/10.1073/pnas.1411762111, 공개 PDF https://www.pnas.org/content/pnas/111/43/15296.full.pdf). 초록: "a slow fall to -134 m from 29 to 21 ka BP", "the main phase of deglaciation occurred from ∼16.5 ka BP to ∼8.2 ka BP at an average rate of rise of 12 m⋅ka(-1)", "a progressive decrease in the rate of rise from 8.2 ka to ∼2.5 ka BP, after which ocean volumes remained nearly constant".
+- Jo 1980, Geographical Review of Japan 53(5): 317–328 (https://doi.org/10.4157/grj.53.317, 공개 PDF https://www.jstage.jst.go.jp/article/grj1925/53/5/53_5_317/_pdf). 한국 동해안. 초록: "Sea-level was about -25m a. s. l, around 10, 000y. B. P. and it rose to about -10m a. s. l, around 7, 000y. B. P.. The sea nearly attained to its present level around 6000y. B. P.", 홀로세 지각 변동은 없다고 봄. 연대가 보정 연대인지 초록에 없음.
+- Katsuki et al. 2017, Island Arc 26(6) (https://doi.org/10.1111/iar.12214). 매호(포매호). 초록: "sediment accumulation began prior to 8300 cal. year BP, and that the lagoon formed around 8000 cal. year BP. The salinity level of the lagoon increased until 5000 cal. year BP, and then decreased."
+- Yum et al. 2015, in Earth Surface Processes and Environmental Changes in East Asia (https://doi.org/10.1007/978-4-431-55540-7_9). 화진포, 송지호 코어 HJ99, SJ99. 초록: "T-R diagram presents three cycles clearly since 7,800 14C yr BP. Highstand sea levels (transgressions) are appeared at about 7,400, 5,500, and 2,200 14C yr BP", 두 석호는 "known tectonically stable".
+- Lee and Yu 2011, 지질학회지 (송지호 코어 SJ99): 코어 길이 13.5 m, 깊이 831~885 cm 구간이 약 4,500년 전 퇴적. 곧 코어 자리의 석호 퇴적층은 13.5 m 이상.
+- Park et al. 2012, J. Paleolimnology 48 (https://doi.org/10.1007/s10933-012-9629-y). 순포개호. 초록: "Sea-level rise on the east coast slowed dramatically about 6,800 cal yr BP", 지난 8,000년 기록.
+- 화분 기록의 기간(site_area.shp): 봉포 0~3.2 ka(Park et al. 2012, Quaternary Research 78(2): 209–216), 점봉산 0~0.97 ka, 용늪 0~5.9 ka, 송지호 0~6.84 ka(Song et al. 2018), 포매호 0~7.0 ka(Constantine et al. 2019).
+- 판정: 포매호는 약 8,000 cal yr BP 에 석호가 됨(지점 문헌이 직접 줌). 송지호는 7,800 14C yr BP 부터 해침, 해퇴 기록(보정 연대 환산 필요). 봉포 습지의 형성 시기는 미확인(Park et al. 2012 QR 본문). 세 지점의 화분 기록은 모두 석호가 생긴 뒤의 기간.
