@@ -60,3 +60,22 @@ def final_table(Ld, runs, g=None, ka=0.0):
         print('%-22s %4d / %4d / %4d / %4.1f %% | %s | %.2f m, %4.1f %% | %4d | %s' % (label, (b & ch).sum(), (b & hs & (dist <= 90)).sum(), (b & far).sum(), 100 * (b & bas).sum() / bas.sum(), ', '.join('%+.2f' % x for x in inc), float(np.median(h[g['main']])), 100 * (b & g['main']).mean() * bas.size / max(g['main'].sum(), 1) if False else 100 * (b & g['main']).sum() / g['main'].sum(), (bas & (h > 5)).sum(), dict(zip(u.tolist(), n.tolist()))))
         out[label] = dict(h=h, dz=dz, pft=p)
     return out
+
+
+def rock_table(Ld, runs, g=None, ka=0.0, uplift=0.08, ratio=1.8):
+    """암석 기준 값(m/kyr). 하도 하강 = uplift − 하도 칸 고도 변화 중앙/기간 (단구 하각률과 같은 정의: 융기하는 암석에 대한 하상의 하강).
+    유역 삭박률 = uplift − (기반암면 변화 + 토심 변화/ratio)의 유역 평균/기간 (풍화 때 암석 1 이 흙 ratio 가 되는 것을 암석 두께로 되돌림)."""
+    g = g or setup(Ld); A = g['A']; bas, hs, dist = g['bas'], g['hs'], g['dist']
+    cls = [('10~100 ha', bas & (A >= 10) & (A < 100)), ('1~10 km2', bas & (A >= 100) & (A < 1000)), ('10 km2 이상', bas & (A >= 1000)), ('먼 사면', hs & (dist > 90))]
+    print('열: 암석 기준 하강 속도 m/kyr (%s) | 유역 삭박률(암석 두께) | 예전 식 (%.2f − 평균 고도 변화/기간) | 유역 평균 토심 변화 m' % (', '.join(n for n, _ in cls), uplift))
+    out = {}
+    for label, names in runs:
+        S = snaps(Ld, names)
+        if ka not in S: print(label, '없음'); continue
+        k0 = max(S); T = k0 - ka
+        dz = rd(S[ka], 'elevation_m') - rd(S[k0], 'elevation_m'); dh = rd(S[ka], 'soil_depth_m') - rd(S[k0], 'soil_depth_m')
+        inc = [uplift - float(np.median(dz[c])) / T for _, c in cls]
+        den = uplift - float((dz[bas] - dh[bas] + dh[bas] / ratio).mean()) / T; old = uplift - float(dz[bas].mean()) / T
+        print('%-24s %s | %.3f | %.3f | %+.2f' % (label, ', '.join('%.2f' % x for x in inc), den, old, float(dh[bas].mean())))
+        out[label] = (inc, den)
+    return out
