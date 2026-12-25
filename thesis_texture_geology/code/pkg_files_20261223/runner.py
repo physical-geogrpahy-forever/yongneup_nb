@@ -832,8 +832,11 @@ def run_single_case(
         if dynamic_on and i < len(times) - 1:
             next_ka = float(times[i + 1])
             interval_kyr = max(float(ka) - next_ka, 0.0)
+            _bc_t = boundary_cfg
+            if os.environ.get("PB4_SEA_LEVEL_CSV"):
+                z, b, _bc_t = _sea_apply(float(ka), z, b, h, igrid.land, boundary_cfg, res_dir)
             z, b, h, geomorph_stats = _advance_geomorph_interval_adaptive(
-                geomorph_cfg, z, b, h, igrid.land, boundary_cfg, eemt, agb,
+                geomorph_cfg, z, b, h, igrid.land, _bc_t, eemt, agb,
                 interval_kyr=interval_kyr,
                 dx_m=float(igrid.resolution_m),
                 max_substep_kyr=float(run_config.science.geomorph_substep_kyr),
@@ -1121,3 +1124,56 @@ def run(run_config: RunConfig, progress_callback: Optional[object] = None) -> Di
             results["validation_accuracy_rows"] = case_result["validation_accuracy_rows"]
 
     return results
+
+
+# ---- 시점별 해수면 경계 (PB4_SEA_LEVEL_CSV) ----
+_SEA = {"tab": None, "ground": None, "log": [], "masks": []}
+
+
+class _SeaBoundary:
+    """원래 경계 설정에 바다 칸을 열린 경계로 더한다."""
+    def __init__(self, base, extra):
+        self._base = base; self._extra = list(extra)
+
+    def all_open_cells(self):
+        seen = set(); out = []
+        for rc in list(self._base.all_open_cells()) + self._extra:
+            k = (int(rc[0]), int(rc[1]))
+            if k not in seen:
+                seen.add(k); out.append(k)
+        return out
+
+    def __getattr__(self, name):
+        return getattr(self._base, name)
+
+
+def _sea_level_m(ka):
+    if _SEA["tab"] is None:
+        t = np.genfromtxt(os.environ["PB4_SEA_LEVEL_CSV"], delimiter=",", names=True)
+        o = np.argsort(t["age_ka"]); _SEA["tab"] = (np.asarray(t["age_ka"], dtype="float64")[o], np.asarray(t["sea_level_m"], dtype="float64")[o])
+    a, v = _SEA["tab"]
+    return float(np.interp(ka, a, v))
+
+
+def _sea_apply(ka, z, b, h, land, boundary_cfg, res_dir):
+    L = _sea_level_m(ka)
+    z = np.array(z, dtype="float64", copy=True); b = np.array(b, dtype="float64", copy=True)
+    if _SEA["ground"] is None:
+        _SEA["ground"] = np.full(z.shape, np.nan)
+    g = _SEA["ground"]; was = np.isfinite(g)
+    ground = np.where(was, g, z)                      # 잠긴 칸은 잠기기 전 지표 고도
+    sea = np.asarray(land, dtype=bool) & np.isfinite(ground) & (ground <= L)
+    newly = sea & ~was; g[newly] = z[newly]           # 새로 잠김: 지표 고도 보관
+    back = was & ~sea                                 # 다시 드러남: 보관한 고도로 되돌림
+    if np.any(back):
+        z[back] = g[back]; b[back] = z[back] - np.asarray(h)[back]; g[back] = np.nan
+    if np.any(sea):
+        z[sea] = L; b[sea] = L - np.asarray(h)[sea]
+    _SEA["log"].append((float(ka), L, int(sea.sum()))); _SEA["masks"].append(sea.copy())
+    try:
+        np.savetxt(res_dir / "sea_level_log.csv", np.array(_SEA["log"]), delimiter=",", header="age_ka,sea_level_m,sea_cells", comments="", fmt="%.4f")
+        np.savez_compressed(res_dir / "sea_mask_cube.npz", times_ka=np.array([r[0] for r in _SEA["log"]]), sea_level_m=np.array([r[1] for r in _SEA["log"]]), sea=np.stack(_SEA["masks"]))
+    except Exception as e:  # 기록 실패가 계산을 멈추지 않게
+        print("sea log 저장 실패:", e, flush=True)
+    cells = [(int(r), int(c)) for r, c in np.argwhere(sea)]
+    return z, b, (_SeaBoundary(boundary_cfg, cells) if cells else boundary_cfg)
