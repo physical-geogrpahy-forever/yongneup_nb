@@ -13,10 +13,13 @@ def rd(out, mode, ka, v):
     t = f"{ka:.1f}".rstrip("0").rstrip(".") or "0"
     with rasterio.open(f"{O}/{out}/model_{mode}/snapshot_{t}ka/{v}.tif") as r: a = r.read(1).astype(float); nd = r.nodata
     return np.where(a == nd, np.nan, a) if nd is not None else a
+def sea_mask(tag, ka):   # 그 시점에 바다에 잠긴 칸(동적 실행의 기록을 정적에도 씀)
+    import glob; q = np.load(glob.glob(f"{O}/{tag[:2]}D_dynamic/**/sea_mask_cube.npz", recursive=True)[0]); return q["sea"][int(np.argmin(np.abs(q["times_ka"] - ka)))]
 def ser(tag, mode, a1):
     tw = twser(f"{LL}/pkg_{tag}/{PKN}/{IN}/YONGNEUP_CHELSA_TRACE21k_ENVICLOUD_RAW_WIDE.csv"); rows = []
     for ka in dn(10.0, 0.0):
         b, o, n3 = [rd(f"{tag}_{mode}", mode, ka, v) for v in ("biome4_native", "optpft", "pft03_npp")]
+        m = ~sea_mask(tag, ka); b, o, n3 = [np.where(m, x, np.nan) for x in (b, o, n3)]
         inc = (b == 7) & (a1 and tw[ka] > 21); b = np.where(inc, 4, b)
         rows.append(dict(ka=ka, nveg=int((o > 0).sum()), TBD=int(((b == 7) | (b == 4) | ((b == 9) & np.isin(o, [4, 6])) | ((b == 6) & (o == 4))).sum()), BDE=int((((b == 4) & (o == 7)) | ((b == 9) & np.isin(o, [5, 7])) | (b == 11)).sum()),
                          CON=int((inc | np.isin(b, [5, 7, 8, 10]) | ((b == 9) & np.isin(o, [4, 5, 6])) | ((b == 6) & (o == 5))).sum()), TBE=int(((b == 6) & (n3 > 0)).sum())))

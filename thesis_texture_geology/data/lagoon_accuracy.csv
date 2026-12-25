@@ -15,8 +15,8 @@ site,limits,terrain,threshold_pct,match,n,accuracy
 송지호,적용,static,3,113,138,0.819
 송지호,적용,static,5,113,138,0.819
 송지호,적용,dynamic,0,117,138,0.848
-송지호,적용,dynamic,1,117,138,0.848
-송지호,적용,dynamic,2,112,138,0.812
+송지호,적용,dynamic,1,118,138,0.855
+송지호,적용,dynamic,2,113,138,0.819
 송지호,적용,dynamic,3,113,138,0.819
 송지호,적용,dynamic,5,113,138,0.819
 봉포,원래,static,0,26,49,0.531
@@ -35,7 +35,7 @@ site,limits,terrain,threshold_pct,match,n,accuracy
 봉포,적용,static,3,39,49,0.796
 봉포,적용,static,5,39,49,0.796
 봉포,적용,dynamic,0,49,49,1.0
-봉포,적용,dynamic,1,49,49,1.0
+봉포,적용,dynamic,1,47,49,0.959
 봉포,적용,dynamic,2,39,49,0.796
 봉포,적용,dynamic,3,39,49,0.796
 봉포,적용,dynamic,5,39,49,0.796
@@ -55,7 +55,7 @@ site,limits,terrain,threshold_pct,match,n,accuracy
 순포개호,적용,static,3,55,71,0.775
 순포개호,적용,static,5,55,71,0.775
 순포개호,적용,dynamic,0,71,71,1.0
-순포개호,적용,dynamic,1,71,71,1.0
-순포개호,적용,dynamic,2,71,71,1.0
-순포개호,적용,dynamic,3,71,71,1.0
+순포개호,적용,dynamic,1,70,71,0.986
+순포개호,적용,dynamic,2,58,71,0.817
+순포개호,적용,dynamic,3,55,71,0.775
 순포개호,적용,dynamic,5,55,71,0.775
