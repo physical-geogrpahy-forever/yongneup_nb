@@ -347,3 +347,15 @@ CV: https://geo.arizona.edu/sites/default/files/pelletier_cv_25.pdf
 - Park et al. 2012, J. Paleolimnology 48 (https://doi.org/10.1007/s10933-012-9629-y). 순포개호. 초록: "Sea-level rise on the east coast slowed dramatically about 6,800 cal yr BP", 지난 8,000년 기록.
 - 화분 기록의 기간(site_area.shp): 봉포 0~3.2 ka(Park et al. 2012, Quaternary Research 78(2): 209–216), 점봉산 0~0.97 ka, 용늪 0~5.9 ka, 송지호 0~6.84 ka(Song et al. 2018), 포매호 0~7.0 ka(Constantine et al. 2019).
 - 판정: 포매호는 약 8,000 cal yr BP 에 석호가 됨(지점 문헌이 직접 줌). 송지호는 7,800 14C yr BP 부터 해침, 해퇴 기록(보정 연대 환산 필요). 봉포 습지의 형성 시기는 미확인(Park et al. 2012 QR 본문). 세 지점의 화분 기록은 모두 석호가 생긴 뒤의 기간.
+
+## 28. 한국 해안의 해수면 변동사 연구 (2026-12-25, 초록 수준; 본문 미확인)
+- Jo, W. (1980) Holocene sea-level changes on the east coast of Korea Peninsula. Geographical Review of Japan 53(5), 317-328. https://doi.org/10.4157/GRJ.53.317 (J-STAGE 무료 공개; PDF 는 자동 수집이 막혀 직접 못 받음)
+  - 초록: "Sea-level was about -25m a. s. 1, around 10, 000y. B. P. and it rose to about -10m a. s. 1, around 7, 000y. B. P.." 약 6,000 y BP 에 거의 현재 수준, 이후 작은 변동. 충적층 퇴적상과 방사성탄소 연대 근거. 동해안에서 홀로세 동안 활발한 지각운동은 없다고 봄. 포항 평야 −20 m 자갈층 언급. 6,000 y BP 이후 세 번의 비교적 높은 수위 때 사빈 능선 형성.
+  - 확인 안 된 것: 조사 지점 목록, 연대 표, 연대 보정 여부, 곡선 그림 값.
+- 황상일, 윤순옥 (2011) 해수면 변동으로 본 한반도 홀로세 기후변화. https://koreascience.kr/article/JAKO201131537093027.page?lang=ko
+  - 초록: 6,000~5,000년 전 한반도 해수면이 현재보다 0.8~1.0 m 높음, 2,000~1,800년 전 1.1~1.3 m 높음, 2,300년 전경에도 현재와 비슷한 고도. 해안충적평야의 연대, 미화석, 퇴적상 근거.
+- Yum 외 (2003) 동해안 화진포 외호의 홀로세 진화: 동해 해수면 변동과 관련된 환경변화. 한국제4기학회 학술대회 39-40. https://koreascience.kr/article/CFKO200311923080767.view (초록 없음)
+- Song 외 (2018) Holocene relative sea-level changes inferred from multiple proxies on the west coast of South Korea (Palaeo3): 서해안, 7~4 cal kyr BP 에 약 1~2 m 높은 수위, 홀로세 초기 약 1.4 cm/yr 상승. 서해안 자료임.
+- 서해안 곡선 검토(자원환경지질 51(5), 2018, doi 10.9719/EEG.2018.51.5.463): 서해안 곡선은 모두 상대해수면이며 "현재보다 높은 적 없음" 과 "중기 홀로세에 수 m 높았음" 두 학설.
+- Ryang 외 (2022) ESSD 14, 117: 마지막 간빙기 자료. 동해안은 융기 지역(해안단구 +9~+32 m), 한반도는 빙하 지각 평형 영향이 비교적 작다고 서술.
+- 찾지 못한 것: 동해안에서 10,000년 전보다 오래된 시기(21~10 ka)를 복원한 해수면 곡선.
