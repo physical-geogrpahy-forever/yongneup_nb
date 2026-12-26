@@ -1,6 +1,6 @@
 """본류 칸에도 모형의 임계경사 규칙을 적용한다.  쓰는 법: python patch_trunk_threshold.py <pb4studio 폴더> (patch_trunk_incision.py 다음)
 본류 칸은 고정 칸이라 threshold_slope_adjustment 가 낮추지 않는다. 옆 칸보다 Sc x 칸 크기 넘게 높은 본류 칸이 있으면 Eq.20/21 이 멈춘다.
-멈춘 그 순간에만 그런 칸을 이웃 고도 + Sc x 칸 크기 - 모형의 단계 허용값으로 낮추고 다시 계산한다. 멈추지 않는 조각의 계산은 비트까지 그대로."""
+멈춘 그 순간에만 그런 칸을 이웃 고도 + Sc x 칸 크기 - 모형의 단계 허용값으로 낮추고(낮춘 만큼 본류의 초기 고도에도 반영해 다음 시점에 되돌아가지 않음) 다시 계산한다. 멈추지 않는 조각의 계산은 비트까지 그대로."""
 import sys
 p = sys.argv[1].rstrip("/") + "/runner.py"; s = open(p, encoding="utf-8").read(); assert "_trunk_limit" not in s
 a = "            except (FloatingPointError, OverflowError) as exc:\n"; assert s.count(a) == 1
@@ -17,7 +17,7 @@ def _trunk_limit(cfg, z, b, h, land, bc, dx_m, step_tol):
         v = m & land & (z - lo > top + 1e-9)
         if not v.any():
             return z, b
-        z = np.array(z); b = np.array(b); z[v] = np.minimum(z[v], lo[v] + top); b[v] = z[v] - np.asarray(h)[v]
+        z = np.array(z); b = np.array(b); zo = z[v]; z[v] = np.minimum(zo, lo[v] + top); _TRUNK["z0"][v] -= zo - z[v]; b[v] = z[v] - np.asarray(h)[v]
         print("[trunk] 임계경사로 낮춘 본류 칸", int(v.sum()), flush=True)
     raise RuntimeError("본류 임계경사 조정이 끝나지 않음")
 '''

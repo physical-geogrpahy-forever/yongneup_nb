@@ -17,6 +17,23 @@ assert (back == m).all(), "다각형이 조각과 다름"
 CR = {"type": "name", "properties": {"name": "EPSG:5187"}}
 if U < 0 or PK == "-": print("확인", U, int(m.sum())); sys.exit()
 shutil.copytree(PK, OUT + "/pkg"); I = OUT + "/pkg/embedded_inputs/yongneup_exact20m"; z = f("dem"); tr = f("trunk") & m
+
+def unpin(z, tr, m, sc=.7):   # 옆 칸보다 임계경사 x 칸 크기 넘게 높은 본류 칸은 고정하지 않고 보통 칸으로 둠(더 없을 때까지)
+    q = 3; Z = np.pad(np.where(m, z.astype(float), np.inf), q, constant_values=np.inf); t = np.pad(tr, q); n0 = int(tr.sum())
+    N = [(a, b, sc * RES * np.hypot(a, b)) for a in range(-q, q + 1) for b in range(-q, q + 1) if a or b]
+    while True:
+        e = Z.copy()
+        while True:
+            w = e.copy()
+            for a, b, d in N: w = np.minimum(w, np.roll(e, (a, b), (0, 1)) + d)
+            w[~np.isfinite(Z)] = np.inf; w[t] = Z[t]
+            if np.array_equal(w, e): break
+            e = w
+        lo = np.minimum.reduce([np.roll(e, k, x) for k in (1, -1) for x in (0, 1)]); v = t & (np.where(t, Z, 0) - lo > sc * RES + 1e-6)
+        if not v.any(): break
+        t[v] = False
+    t = t[q:-q, q:-q]; print("고정에서 뺀 본류 칸", n0 - int(t.sum())); return t
+tr = unpin(z, tr, m)
 json.dump({"type": "FeatureCollection", "name": f"u{U}", "crs": CR, "features": feats}, open(I + "/basin_exact20m.geojson", "w"))
 from scipy.ndimage import label, binary_erosion
 edge = m & ~binary_erosion(m, np.ones((3, 3)))   # 출구는 유역 가장자리 칸이어야 함
