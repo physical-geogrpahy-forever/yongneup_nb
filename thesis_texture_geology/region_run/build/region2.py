@@ -19,7 +19,7 @@ for x in D: a,sT=rd("wv0010",x); c,_=rd("wv1500",x); q,k=near(rp(a-c,sT,igh,Resa
 def cls(s,c): return np.where(~np.isfinite(s+c),np.nan,np.where(c>35,3,np.where((c<18)&(s>65),1,2)))  # FAO-UNESCO 1974
 S=[rd("sand",x)[0]/10 for x in D]; C=[rd("clay",x)[0]/10 for x in D]
 sm=sum(a*t for a,t in zip(S,th))/200; cm=sum(a*t for a,t in zip(C,th))/200
-tex,n3=near(rp(cls(sm,cm),sT,igh,Resampling.nearest))
+tex,n3=near(rp(cls(S[0],C[0]),sT,igh,Resampling.nearest))
 print("빈 칸 채움 토심",n1,"유효수분",nf[0],"토성",n3,"| 기록 20502, 96659, 98933")
 print("토심 m",np.percentile(dep[tm],[0,50,100]).round(2),"유효수분 중앙",[float(np.median(a[tm]).round(1)) for a in awc],"토성",dict(zip(*[u.tolist() for u in np.unique(tex[tm],return_counts=True)])))
 for i,x in enumerate(D): print(x,dict(zip(*[u.tolist() for u in np.unique(near(rp(cls(S[i],C[i]),sT,igh,Resampling.nearest))[0][tm],return_counts=True)])))
