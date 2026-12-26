@@ -1,0 +1,24 @@
+{
+ "unit": "189",
+ "ok": true,
+ "seconds": 6261,
+ "max_mb": 370,
+ "cpu": "AMD EPYC 9V74 80-Core Processor",
+ "simultaneous": 4,
+ "cells": 6507,
+ "times": 22,
+ "sha": {
+  "optpft": "e3c801b41e",
+  "soil_depth_m": "412c3bed63",
+  "elevation_m": "57f8730e26",
+  "npp": "bbb87a7b03"
+ },
+ "mean_soil_0ka": 1.3385791778564453,
+ "pft_0ka": {
+  "0": 1033,
+  "4": 5155,
+  "7": 272,
+  "10": 47
+ },
+ "npz_mb": 3.4
+}
