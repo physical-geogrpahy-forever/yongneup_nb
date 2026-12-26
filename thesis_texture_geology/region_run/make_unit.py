@@ -18,8 +18,12 @@ CR = {"type": "name", "properties": {"name": "EPSG:5187"}}
 if U < 0 or PK == "-": print("확인", U, int(m.sum())); sys.exit()
 shutil.copytree(PK, OUT + "/pkg"); I = OUT + "/pkg/embedded_inputs/yongneup_exact20m"; z = f("dem"); tr = f("trunk") & m
 json.dump({"type": "FeatureCollection", "name": f"u{U}", "crs": CR, "features": feats}, open(I + "/basin_exact20m.geojson", "w"))
-k = np.where(tr, z, np.inf); oi, oj = np.unravel_index(k.argmin(), k.shape); assert np.isfinite(k[oi, oj])
-json.dump({"type": "FeatureCollection", "name": "outlet", "crs": CR, "features": [{"type": "Feature", "properties": {"boundary": "OPEN_FREE", "row": int(oi), "col": int(oj)}, "geometry": {"type": "Point", "coordinates": [T.c + (oj + .5) * RES, T.f - (oi + .5) * RES]}}]}, open(I + "/outlet_open_free_exact20m.geojson", "w"))
+from scipy.ndimage import label
+lab, nc = label(m, np.ones((3, 3))); pts = []   # 떨어진 덩어리마다 가장 낮은 본류 칸을 출구로
+for q in range(1, nc + 1):
+    k = np.where(tr & (lab == q), z, np.inf); a, b = np.unravel_index(k.argmin(), k.shape); assert np.isfinite(k[a, b]), "본류 칸이 없는 덩어리"; pts.append((int(a), int(b), float(k[a, b])))
+oi, oj, _ = min(pts, key=lambda q: q[2])
+json.dump({"type": "FeatureCollection", "name": "outlet", "crs": CR, "features": [{"type": "Feature", "properties": {"boundary": "OPEN_FREE", "row": a, "col": b}, "geometry": {"type": "Point", "coordinates": [T.c + (b + .5) * RES, T.f - (a + .5) * RES]}} for a, b, _ in pts]}, open(I + "/outlet_open_free_exact20m.geojson", "w"))
 for n, a in (("dem_20m_exact.tif", z), ("soil_depth_20m_exact_m.tif", f("depth")), ("soil_texture_20m_exact.tif", f("texture"))):
     with rasterio.open(I + "/" + n, "w", driver="GTiff", dtype="float32", nodata=np.nan, width=m.shape[1], height=m.shape[0], count=1, crs="EPSG:5187", transform=T) as d: d.write(a.astype("float32"), 1)
 h = f("depth"); J = json.load(open(I + "/PB4STUDIO_EXACT_GRID.json"))
