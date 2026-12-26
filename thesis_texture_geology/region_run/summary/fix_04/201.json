@@ -1,0 +1,25 @@
+{
+ "unit": "201",
+ "ok": true,
+ "seconds": 7010,
+ "max_mb": 360,
+ "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+ "simultaneous": 4,
+ "cells": 6973,
+ "times": 22,
+ "sha": {
+  "optpft": "70358ebf51",
+  "soil_depth_m": "efd18d6ad5",
+  "elevation_m": "1ec2d3ad7b",
+  "npp": "1fff35ed29"
+ },
+ "mean_soil_0ka": 1.0942437648773193,
+ "pft_0ka": {
+  "0": 1910,
+  "4": 4896,
+  "7": 135,
+  "8": 2,
+  "10": 30
+ },
+ "npz_mb": 3.6
+}
