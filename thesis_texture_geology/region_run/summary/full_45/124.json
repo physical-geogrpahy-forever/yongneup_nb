@@ -1,0 +1,26 @@
+{
+ "unit": "124",
+ "ok": true,
+ "seconds": 4307,
+ "max_mb": 364,
+ "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+ "simultaneous": 4,
+ "cells": 6180,
+ "times": 22,
+ "sha": {
+  "optpft": "0d4643ae69",
+  "soil_depth_m": "53b14c671a",
+  "elevation_m": "ef224c9aad",
+  "npp": "7c86f5ec85"
+ },
+ "mean_soil_0ka": 1.5963724851608276,
+ "pft_0ka": {
+  "0": 523,
+  "4": 5402,
+  "7": 167,
+  "8": 23,
+  "10": 35,
+  "14": 30
+ },
+ "npz_mb": 3.0
+}
