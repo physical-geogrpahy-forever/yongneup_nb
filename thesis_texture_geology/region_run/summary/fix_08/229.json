@@ -1,0 +1,27 @@
+{
+ "unit": "229",
+ "ok": true,
+ "seconds": 2993,
+ "max_mb": 344,
+ "cpu": "AMD EPYC 9V45 96-Core Processor",
+ "simultaneous": 4,
+ "cells": 6034,
+ "times": 22,
+ "sha": {
+  "optpft": "afef6d96b9",
+  "soil_depth_m": "7367d89316",
+  "elevation_m": "357c16fdf7",
+  "npp": "a180baa325"
+ },
+ "mean_soil_0ka": 1.7815247774124146,
+ "pft_0ka": {
+  "0": 94,
+  "4": 5775,
+  "6": 3,
+  "7": 115,
+  "8": 16,
+  "10": 5,
+  "14": 26
+ },
+ "npz_mb": 2.6
+}
