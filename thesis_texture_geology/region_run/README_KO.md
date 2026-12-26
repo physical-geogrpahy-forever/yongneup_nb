@@ -2,7 +2,7 @@
 
 - 실행: `jobs.json` 을 고쳐 이 브랜치에 올리면 `.github/workflows/thesis-region-run.yml` 이 돈다. 한 줄이 서버 한 대. n = 동시에 돌리는 조각 수, units = 조각 번호(0~335), yn = 용늪 논문 실행을 기준 결과와 비교, ynfast = 빠른 BIOME4 로 같은 비교.
 - 결과: 칸 값은 실행 화면의 artifact `region-<id>`(u 번호별 npz, 1 ka 간격 22시점, 90일 보관), 요약은 `summary/<id>/*.json`.
-- 모형: 용늪 꾸러미 + `code/pkg_files_20261223` + `patch_trunk_incision` + `patch_biome4_speed` + `patch_dallmeyer_limits`. 하천 퇴적 스위치는 켜지 않음(Pelletier et al. 2013 그대로). 설정 `cfg_region.json` 은 용늪 설정에서 저장 시점만 1 ka 간격. 융기 0.08 m/kyr.
+- 모형: 용늪 꾸러미 + `code/pkg_files_20261223` + `patch_trunk_incision` + `patch_biome4_speed` + `patch_dallmeyer_limits` + `patch_trunk_threshold`. 하천 퇴적 스위치는 켜지 않음(Pelletier et al. 2013 그대로). 설정 `cfg_region.json` 은 용늪 설정에서 저장 시점만 1 ka 간격. 융기 0.08 m/kyr.
 - 입력 만들기: `build/` (지형 dem.py, region.py, 토양 soil.py, region2.py, 기후 clim.py, two.py, cube.py). 조각 입력은 실행할 때 `make_unit.py` 가 만듦.
   - 지형 FABDEM V1-2, 토심 SoilGrids250m BDRICM, 유효수분 SoilGrids 2.0 wv0010 - wv1500, 구름 Beyer et al. 2020(북위 38도 이상 용늪 칸, 아래는 128.75E 37.75N 칸).
   - 토성 등급: SoilGrids 2.0 모래, 점토의 표토(0-5, 5-15 cm)를 FAO-UNESCO(1974) 구분으로 나누면 대상 전체가 2등급. 모형은 2등급만 받음(climate.py build_soil_arrays 가 다른 등급이면 멈춤). 0-200 cm 평균으로 나누면 10개 조각 2,959칸이 3등급이 되어 멈춤: 쓰지 말 것. 데스크톱의 BIOME4_Texture_250m.tif 로 돌린 송지호가 이 검사에 걸리지 않았으므로 그 자료도 2등급임. 원래 파일과 전체 대조는 아직 못함.
@@ -11,6 +11,7 @@
 - 메모리: 조각 하나 약 240 MB(기후를 조각에 필요한 칸만 잘라 넣음). 묶음 전체를 조각마다 읽게 하지 말 것.
 - 막혔던 점: 용늪 비교 실행은 검증 그림을 그리므로 matplotlib 이 필요함(requirements.txt 에 넣음).
 - 막혔던 점: 떨어진 덩어리가 여럿인 조각(24개)은 덩어리마다 출구가 있어야 함. 또 출구는 유역 가장자리 칸이어야 함(안쪽이면 boundary.py validate 가 멈춤). make_unit.py 가 덩어리마다 가장자리 본류 칸 가운데 가장 낮은 칸을 출구로 넣음. 336조각 모두 validate 통과(build/chk.py).
+- 막혔던 점: 고정 칸인 본류가 옆 칸보다 21 m(Sc 0.7 x 30 m) 넘게 높은 곳이 있으면 첫 단계에서 'materially supercritical face' 로 멈춤. `patch_trunk_threshold.py` 가 멈춘 순간에만 그 칸을 임계경사까지 낮춤. 그런 곳이 없는 조각(46, 91 번)은 결과가 그대로임을 확인. 해당 조각은 `trunk_*` 작업으로 돌림.
 - 전체 실행 51891919438 에서 옛 출구 규칙으로 멈춘 조각은 `fix_*` 작업으로 다시 돌림.
 - 전체 실행: `jobs_full.json` 을 `jobs.json` 에 복사해 올리면 시작(83개 작업, 이미 끝난 7조각 제외).
 

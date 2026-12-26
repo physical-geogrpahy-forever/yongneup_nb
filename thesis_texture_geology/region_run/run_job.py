@@ -25,6 +25,7 @@ def one(u):
     while p.poll() is None: mx = max(mx, rss(p.pid)); time.sleep(2)
     s = dict(unit=u, ok=p.returncode == 0, seconds=round(time.time() - t0), max_mb=round(mx), cpu=cpu, simultaneous=N)
     if p.returncode: s["log"] = open(w + "/log").read()[-1500:]; json.dump(s, open(f"{O}/{u}.json", "w"), ensure_ascii=False); print(s, flush=True); return s
+    s["trunk_lowered"] = [l.split()[-1] for l in open(w + "/log") if "[trunk]" in l][:20]
     m = glob.glob(w + "/out/**/model_dynamic", recursive=True)[0]; sn = sorted(glob.glob(m + "/snapshot_*ka"), key=lambda q: -float(q.split("_")[-1][:-2])); ka = np.array([float(q.split("_")[-1][:-2]) for q in sn]); names = sorted(os.path.basename(q)[:-4] for q in glob.glob(sn[0] + "/*.tif")); rd = lambda q: rasterio.open(q).read(1)
     if tag.startswith("yn"):
         c = np.load(FN + "/FINAL_STATE_CUBE.npz"); L = c["dynamic__land"][0]; cmp = {}
