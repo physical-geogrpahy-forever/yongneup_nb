@@ -1,0 +1,25 @@
+{
+ "unit": "84",
+ "ok": true,
+ "seconds": 2308,
+ "max_mb": 322,
+ "cpu": "Intel(R) Xeon(R) 6975P-C",
+ "simultaneous": 4,
+ "cells": 4178,
+ "times": 22,
+ "sha": {
+  "optpft": "b05a4f7d08",
+  "soil_depth_m": "8be5e35b9d",
+  "elevation_m": "08d79a5ae5",
+  "npp": "1fbbe4c512"
+ },
+ "mean_soil_0ka": 1.8711849451065063,
+ "pft_0ka": {
+  "0": 3,
+  "4": 4094,
+  "7": 56,
+  "8": 3,
+  "14": 22
+ },
+ "npz_mb": 1.7
+}
