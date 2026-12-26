@@ -1,0 +1,11 @@
+# 강원 동해안(고성~강릉) 전체 실행: GitHub 서버
+
+- 실행: `jobs.json` 을 고쳐 이 브랜치에 올리면 `.github/workflows/thesis-region-run.yml` 이 돈다. 한 줄이 서버 한 대. n = 동시에 돌리는 조각 수, units = 조각 번호(0~335), yn = 용늪 논문 실행을 기준 결과와 비교, ynfast = 빠른 BIOME4 로 같은 비교.
+- 결과: 칸 값은 실행 화면의 artifact `region-<id>`(u 번호별 npz, 1 ka 간격 22시점, 90일 보관), 요약은 `summary/<id>/*.json`.
+- 모형: 용늪 꾸러미 + `code/pkg_files_20261223` + `patch_trunk_incision` + `patch_biome4_speed` + `patch_dallmeyer_limits`. 하천 퇴적 스위치는 켜지 않음(Pelletier et al. 2013 그대로). 설정 `cfg_region.json` 은 용늪 설정에서 저장 시점만 1 ka 간격. 융기 0.08 m/kyr.
+- 입력 만들기: `build/` (지형 dem.py, region.py, 토양 soil.py, region2.py, 기후 clim.py, two.py, cube.py). 조각 입력은 실행할 때 `make_unit.py` 가 만듦.
+  - 지형 FABDEM V1-2, 토심 SoilGrids250m BDRICM, 유효수분 SoilGrids 2.0 wv0010 - wv1500, 구름 Beyer et al. 2020(북위 38도 이상 용늪 칸, 아래는 128.75E 37.75N 칸).
+  - 토성 등급: SoilGrids 2.0 모래, 점토의 0-200 cm 두께 가중 평균을 FAO-UNESCO(1974) 구분으로 나눔(2등급 2,224,427칸, 3등급 2,959칸). 사용자 컴퓨터의 BIOME4_Texture_250m.tif 와는 아직 대조하지 못함.
+  - 기후 CHELSA-TraCE21k 7,596장. 옛 서버(os.zhdk.cloud.switch.ch/chelsav1)에 없는 tasmin, tasmax 7월 시점 -13 은 공식 새 서버 https://zhc-c.s3.cloud.switch.ch/chelsa01/chelsa_trace21k/global/centennial/<변수>/CHELSA_TraCE21k_<변수>_07_-013_V.1.0.tif 에 있음.
+- 확인: 용늪 지점 기후는 논문 입력 표와 차 0(반올림), 용늪 구름 차 0. 대상 2,227,386칸(2,005 km2), 336조각. 사용자 컴퓨터에서 만든 것은 2,186,981칸(1,968 km2), 330조각이라 조각 번호가 서로 다르다.
+- 메모리: 조각 하나 약 240 MB(기후를 조각에 필요한 칸만 잘라 넣음). 묶음 전체를 조각마다 읽게 하지 말 것.
