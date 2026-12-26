@@ -1,0 +1,26 @@
+{
+ "unit": "100",
+ "ok": true,
+ "seconds": 5741,
+ "max_mb": 342,
+ "cpu": "AMD EPYC 7763 64-Core Processor",
+ "simultaneous": 4,
+ "cells": 6137,
+ "times": 22,
+ "sha": {
+  "optpft": "71b2c8d5f7",
+  "soil_depth_m": "8ebc711bcc",
+  "elevation_m": "5d529f1394",
+  "npp": "94bc3ea94f"
+ },
+ "mean_soil_0ka": 1.6601457595825195,
+ "pft_0ka": {
+  "0": 436,
+  "4": 5570,
+  "7": 85,
+  "8": 12,
+  "10": 15,
+  "14": 19
+ },
+ "npz_mb": 2.9
+}
