@@ -1,0 +1,40 @@
+{
+ "unit": "yn",
+ "ok": true,
+ "seconds": 390,
+ "max_mb": 280,
+ "cpu": "Intel(R) Xeon(R) 6975P-C",
+ "simultaneous": 4,
+ "compare_reference": {
+  "optpft_node": {
+   "max": 0.0,
+   "n_diff_gt_1e_6": 0,
+   "n_diff_gt_1cm": 0,
+   "n": 138416
+  },
+  "soil_depth_m": {
+   "max": 0.0,
+   "n_diff_gt_1e_6": 0,
+   "n_diff_gt_1cm": 0,
+   "n": 138416
+  },
+  "vegetation_code": {
+   "max": 0.0,
+   "n_diff_gt_1e_6": 0,
+   "n_diff_gt_1cm": 0,
+   "n": 138416
+  },
+  "npp_node": {
+   "max": 0.0,
+   "n_diff_gt_1e_6": 0,
+   "n_diff_gt_1cm": 0,
+   "n": 138416
+  },
+  "eemt_node": {
+   "max": 0.0,
+   "n_diff_gt_1e_6": 0,
+   "n_diff_gt_1cm": 0,
+   "n": 138416
+  }
+ }
+}
